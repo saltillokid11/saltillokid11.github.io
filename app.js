@@ -471,13 +471,13 @@
 
       try {
         const res = await fetch(
-          `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=15`
+          `https://api.github.com/users/${encodeURIComponent(username)}/repos?type=public&sort=updated&per_page=15`
         );
         if (!res.ok) throw new Error(`GitHub API returned ${res.status}`);
         const repos = await res.json();
 
         const extra = repos.filter(
-          (r) => !r.fork && !featuredNames.has(r.name.toLowerCase()) && r.name.toLowerCase() !== username.toLowerCase()
+          (r) => !r.private && !r.fork && !featuredNames.has(r.name.toLowerCase()) && r.name.toLowerCase() !== username.toLowerCase()
         );
 
         list.innerHTML = "";
@@ -575,8 +575,9 @@
       renderProfile(siteData);
       renderAbout(siteData.about || {});
       renderAccomplishments(siteData.accomplishments || []);
-      renderProjectFilters(siteData.projects || []);
-      renderProjects(siteData.projects || []);
+      const publicProjects = (siteData.projects || []).filter((p) => !p.private);
+      renderProjectFilters(publicProjects);
+      renderProjects(publicProjects);
       renderJourney(siteData.journey || []);
       renderCredentials(siteData.credentials);
       renderToolbox(siteData.toolbox || []);

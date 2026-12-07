@@ -175,19 +175,6 @@
       "demoUrl": ""
     },
     {
-      "name": "tatianalancaster",
-      "title": "Tatiana's Personal Website",
-      "category": "Web",
-      "status": "Shipped",
-      "year": "2016",
-      "featured": false,
-      "accent": "violet",
-      "description": "A custom personal website built from scratch with HTML & CSS for family—one of my early web design & publishing projects.",
-      "tags": ["HTML", "CSS", "Web Design"],
-      "repoUrl": "https://github.com/saltillokid11/tatianalancaster",
-      "demoUrl": ""
-    },
-    {
       "name": "bash_profile",
       "title": "Dotfiles & Terminal Setup",
       "category": "CLI & Tools",
