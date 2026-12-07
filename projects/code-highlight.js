@@ -160,8 +160,9 @@
     return out;
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function highlightAll() {
     document.querySelectorAll("code[data-lang]").forEach((codeEl) => {
+      if (codeEl.dataset.highlighted === "true") return;
       const lang = (codeEl.getAttribute("data-lang") || "").toLowerCase();
       const raw = codeEl.textContent || "";
 
@@ -174,6 +175,13 @@
       } else if (lang === "js" || lang === "javascript") {
         codeEl.innerHTML = highlightJavaScript(raw);
       }
+      codeEl.dataset.highlighted = "true";
     });
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", highlightAll);
+  } else {
+    highlightAll();
+  }
 })();
