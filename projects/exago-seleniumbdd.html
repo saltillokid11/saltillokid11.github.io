@@ -246,59 +246,101 @@ TestCore.ExecuteNQCmd(statement);</code></pre>
           </div>
         </article>
 
-        <!-- Feature 2: Linux / Mono Pre-Warming -->
+        <!-- Feature 2: Cross-Platform Linux / Mono Port -->
         <article class="details-card">
           <div class="feature-header">
             <div>
               <span class="section-eyebrow">Feature 02 · Cross-Platform Linux / Mono Port</span>
-              <h2>Doubling Coverage: MSTest → NUnit &amp; Linux Mono JIT Pre-Warming</h2>
+              <h2>Doubling Coverage: Windows IIS &rarr; Debian/Ubuntu Linux (Mono, Apache &amp; NUnit)</h2>
             </div>
-            <span class="mono-tag">Utilities/TestCore.cs • 60+ Files Ported</span>
+            <span class="mono-tag">TestCore.cs • Hooks.cs • Common.cs • 60+ Files Ported</span>
           </div>
 
           <div class="feature-problem">
             <div class="callout-box">
               <strong>The Problem</strong>
-              40–60% of Exago customers deployed on Linux, yet internal automation only ran on Windows IIS via MSTest. Once ported to NUnit on Debian/Ubuntu + Mono/Apache, the first browser test after a fresh install timed out because Mono took up to 60 seconds to JIT-compile each designer control.
+              40–60% of Exago customers deployed on Linux, yet internal automation only ran on Windows IIS via MSTest. Porting to Linux under Mono/Apache broke hardcoded backslash paths, DLL/JS resource provisioning, download folder verification, and caused 60-second Mono JIT cold-start timeouts on the first Jenkins test.
             </div>
             <div class="callout-box">
               <strong>What I Built</strong>
-              Ported 60+ files from MSTest to NUnit, added OS-aware path separators (<code>TestCore.isLinux</code>), authored <code>convert_to_linux.sh</code> for XML/Apache/systemd setup, and built <code>SpinUpExagoOnLinux()</code> to pre-compile ExpressView, Advanced Report, Dashboard, and Express Report designers before scenarios execute.
+              Ported 60+ files from MSTest to NUnit, wired OS-aware path &amp; Release-mode JS resource provisioning (<code>CopyPuppeteerDependentFiles</code>), orchestrated Linux JIT pre-warming &amp; known-issue gating in SpecFlow <code>[BeforeScenario]</code> hooks, and built cross-platform Windows/Linux file export verification (<code>CheckForFileDownloaded</code>).
             </div>
           </div>
 
-          <div class="code-window">
-            <div class="code-bar">
-              <span>Utilities/TestCore.cs — SpinUpExagoOnLinux()</span>
-              <span class="code-lang">C# / Selenium</span>
-            </div>
-            <pre><code data-lang="csharp">/// &lt;summary&gt;
-/// Give Linux Exago (Mono/Apache) up to 60s to JIT-compile UI controls before testing begins.
-/// &lt;/summary&gt;
-public static void SpinUpExagoOnLinux()
+          <div class="two-col-code">
+            <div class="code-window">
+              <div class="code-bar">
+                <span>TestCore.cs &amp; Hooks.cs — Linux Resource Provisioning &amp; SpecFlow Lifecycle</span>
+                <span class="code-lang">C# / .NET / Mono</span>
+              </div>
+              <pre><code data-lang="csharp">// Utilities/TestCore.cs — OS-aware DLL &amp; Release JS resource provisioning
+string sourceDllPath = AppPath + Common.DirectorySeparator("bin\\");
+foreach (var dll in dependentDlls)
 {
-    string url = RunSettings["appUrl"].EndsWith(@"/") ? RunSettings["appUrl"] : RunSettings["appUrl"] + @"/";
-    Common.Driver.Navigate().GoToUrl(url + "ExagoHome.aspx");
-    Common.WaitForElementVisible(By.XPath("//div[@id = 'wrWelcomeContent']"), 30);
+    string from = sourceDllPath + dll;
+    string to   = TestContext.CurrentContext.TestDirectory
+                  + Common.DirectorySeparator("\\") + Path.GetFileName(dll);
+    FileCopy(from, to);
+}
 
-    // 1. Pre-compile ExpressView Controls
-    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewReportBtn), 60).Click();
-    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewExpressViewBtn)).Click();
-    Common.WaitForElementVisible(By.XPath("//span[contains(@class, 'wrTabText') and contains(text(), 'New ExpressView')]"), 60);
-    Common.WaitForAsyncRequestComplete();
+string js6Resource = Common.DirectorySeparator(@"\js.es6.resource");
+string js5Resource = Common.DirectorySeparator(@"\js.es5.resource");
+if (TestCore.isLinux &amp;&amp; TestCore.RunSettings["appPath"].EndsWith(@"/"))
+{
+    js6Resource = js6Resource.Remove(0, 1);
+    js5Resource = js5Resource.Remove(0, 1);
+}
 
-    // 2. Pre-compile Advanced Report Controls (including Shadow DOM grid host)
-    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewReportBtn)).Click();
-    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewAdvancedReportBtn)).Click();
-    Common.WaitForElementVisible(By.XPath("//advanced-design-grid"), 60);
-    Common.WaitForAsyncRequestComplete();
+// Enforce minified Release JS bundles on Linux &amp; install runners
+if (TestCore.RunSettings["environment"] == "install" || isLinux)
+{
+    File.Copy(RunSettings["appPath"] + js6Resource, currentAppBinDir + js6Resource, true);
+    File.Copy(RunSettings["appPath"] + js5Resource, currentAppBinDir + js5Resource, true);
+}
 
-    // 3. Pre-compile Dashboard &amp; Express Report Designers
-    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewReportBtn)).Click();
-    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewDashboardBtn)).Click();
-    Common.WaitForElementVisible(By.XPath("//canvas[contains(@class, 'wrDashboardDesignCanvas')]"), 60);
-    Common.WaitForAsyncRequestComplete();
+// Utilities/Hooks.cs — [BeforeScenario] Linux JIT pre-warm + known-failure gate
+if (isLinux &amp;&amp; RunSettings["environment"] == "jenkins" &amp;&amp; !isDebugging &amp;&amp; orderLogger == 0)
+    SpinUpExagoOnLinux();
+
+orderLogger++;
+CheckKnownAndLogToDb(ScenarioContext.Current.ScenarioInfo.Title);</code></pre>
+            </div>
+
+            <div class="code-window">
+              <div class="code-bar">
+                <span>Utilities/Common.cs — Cross-Platform Export &amp; Download Verifier</span>
+                <span class="code-lang">C# / NUnit</span>
+              </div>
+              <pre><code data-lang="csharp">public static void CheckForFileDownloaded(string fileName, bool isExportInTab = true)
+{
+    if (TestCore.RunSettings["browser"] == "headless")
+        return;
+
+    string fileType = fileName.Substring(fileName.Length - 3);
+    if (isExportInTab &amp;&amp; fileType.ToLower() == "pdf")
+        return; // PDF exports render inline inside a browser tab
+
+    if (fileName.Substring(fileName.Length - 5) == "excel")
+        fileName = Path.ChangeExtension(fileName, ".xlsx");
+
+    // Resolve OS-specific Downloads directory on Linux vs. Windows
+    string userPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+    string fileInDownloads = TestCore.isLinux
+        ? Path.Combine(userPath, @"Downloads/" + fileName)
+        : Path.GetFullPath(Path.Combine(userPath, @"..\Downloads\" + fileName));
+
+    int maxTime = 50000, timeElapsed = 0;
+    while (!File.Exists(fileInDownloads))
+    {
+        if (timeElapsed &gt; maxTime)
+            Assert.Fail("FAIL: file did not download in " + fileInDownloads);
+        timeElapsed += 500;
+        Thread.Sleep(500);
+    }
+
+    File.Delete(fileInDownloads); // clean runner state after assertion
 }</code></pre>
+            </div>
           </div>
         </article>
 
