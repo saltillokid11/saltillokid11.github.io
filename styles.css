@@ -877,6 +877,42 @@ button {
   color: var(--coral-dark);
 }
 
+/* Syntax Highlighting Tokens (Code Breakdown Pages) */
+.tok-comment {
+  color: #8b949e;
+  font-style: italic;
+}
+.tok-string {
+  color: #86efac;
+}
+.tok-keyword {
+  color: #c084fc;
+  font-weight: 500;
+}
+.tok-type {
+  color: #67e8f9;
+}
+.tok-func {
+  color: #60a5fa;
+}
+.tok-number {
+  color: #fdba74;
+}
+.tok-sql {
+  color: #f472b6;
+  font-weight: 600;
+}
+.tok-gherkin {
+  color: #fb923c;
+  font-weight: 600;
+}
+.tok-table {
+  color: #fde047;
+}
+.tok-prop {
+  color: #fcd34d;
+}
+
 .filter-btn {
   padding: 9px 18px;
   border-radius: var(--radius-pill);
