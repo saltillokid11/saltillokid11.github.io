@@ -1088,6 +1088,66 @@ button {
   gap: 6px;
 }
 
+/* Education & Certifications */
+.credentials-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.credential-card {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.credential-card h3 {
+  margin: 0 0 18px;
+  font-size: 1.12rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.credential-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.credential-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.credential-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.credential-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.credential-sub {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+}
+
 /* Toolbox */
 .toolbox-grid {
   display: grid;
@@ -1331,6 +1391,7 @@ button {
   .accomplishments-grid,
   .projects-grid,
   .toolbox-grid,
+  .credentials-grid,
   .github-live-list {
     grid-template-columns: 1fr;
   }

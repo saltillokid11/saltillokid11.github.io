@@ -324,6 +324,82 @@
     });
   }
 
+  function renderCredentials(credentials) {
+    const grid = $("credentials-grid");
+    if (!grid || !credentials) return;
+    grid.innerHTML = "";
+
+    if (credentials.education && credentials.education.length > 0) {
+      const card = document.createElement("article");
+      card.className = "credential-card";
+
+      const h3 = document.createElement("h3");
+      const dot = document.createElement("span");
+      dot.className = "toolbox-dot dot-sky";
+      dot.setAttribute("aria-hidden", "true");
+      h3.append(dot, document.createTextNode("Education"));
+
+      const ul = document.createElement("ul");
+      ul.className = "credential-list";
+      credentials.education.forEach((edu) => {
+        const li = document.createElement("li");
+        li.className = "credential-item";
+
+        const left = document.createElement("div");
+        const title = document.createElement("span");
+        title.className = "credential-title";
+        title.textContent = edu.degree;
+        const sub = document.createElement("span");
+        sub.className = "credential-sub";
+        sub.textContent = edu.school;
+        left.append(title, sub);
+
+        const year = document.createElement("span");
+        year.className = "mono-tag";
+        year.textContent = edu.year || "";
+
+        li.append(left, year);
+        ul.appendChild(li);
+      });
+
+      card.append(h3, ul);
+      grid.appendChild(card);
+    }
+
+    if (credentials.certifications && credentials.certifications.length > 0) {
+      const card = document.createElement("article");
+      card.className = "credential-card";
+
+      const h3 = document.createElement("h3");
+      const dot = document.createElement("span");
+      dot.className = "toolbox-dot dot-amber";
+      dot.setAttribute("aria-hidden", "true");
+      h3.append(dot, document.createTextNode("Certifications"));
+
+      const ul = document.createElement("ul");
+      ul.className = "credential-list";
+      credentials.certifications.forEach((cert) => {
+        const li = document.createElement("li");
+        li.className = "credential-item";
+
+        const left = document.createElement("div");
+        const title = document.createElement("span");
+        title.className = "credential-title";
+        title.textContent = cert.name;
+        const sub = document.createElement("span");
+        sub.className = "credential-sub";
+        sub.textContent = cert.issuer;
+        left.append(title, sub);
+
+        li.appendChild(left);
+        ul.appendChild(li);
+      });
+
+      card.append(h3, ul);
+      grid.appendChild(card);
+    }
+  }
+
   function renderToolbox(groups) {
     const grid = $("toolbox-grid");
     grid.innerHTML = "";
@@ -502,6 +578,7 @@
       renderProjectFilters(siteData.projects || []);
       renderProjects(siteData.projects || []);
       renderJourney(siteData.journey || []);
+      renderCredentials(siteData.credentials);
       renderToolbox(siteData.toolbox || []);
       renderContact(siteData);
       setupGithubSync(siteData);

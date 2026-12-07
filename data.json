@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteTitle": "Tanner Lancaster — Builder & Automation Enthusiast",
-    "description": "Personal portfolio, accomplishments, and projects by Tanner Lancaster (@saltillokid11).",
+    "siteTitle": "Tanner Lancaster — Lead QA Engineer, QA Manager & Builder",
+    "description": "Personal portfolio, accomplishments, and projects by Tanner Lancaster (@saltillokid11) — 13+ years building QA teams, CI/CD gates, test tooling, and connected hardware quality.",
     "githubUsername": "saltillokid11"
   },
   "profile": {
@@ -9,13 +9,13 @@
     "shortName": "TL.",
     "handle": "@saltillokid11",
     "greeting": "Please wipe your feet before entering 👋",
-    "headlineStart": "Hi, I'm Tanner — I love building useful things and",
+    "headlineStart": "Hi, I'm Tanner — I build QA teams, tools, and love",
     "headlineAccent": "automating everything.",
-    "tagline": "Engineer, tinkerer, and proud believer that if you do something twice, you should probably write a script for it. This is my living corner of the internet—part resume, part digital workshop.",
+    "tagline": "Hands-on Lead QA Engineer & QA Manager with 13+ years of experience across web, cloud, AR, and connected VR hardware. Part resume, part digital workshop—built to grow with everything I ship next.",
     "avatar": "https://avatars.githubusercontent.com/u/13110825?v=4",
-    "avatarBadge": "Laptop = Best Friend 💻",
-    "location": "Pacific Northwest",
-    "availability": "Always building something new",
+    "avatarBadge": "13+ Yrs • QA & Automation 💻",
+    "location": "Seattle, WA",
+    "availability": "Building, mentoring & automating",
     "email": "tannerlancaster@gmail.com",
     "links": [
       {
@@ -38,14 +38,14 @@
   "about": {
     "heading": "Who I am",
     "paragraphs": [
-      "I'm Tanner — curious builder, test & workflow automation nerd, and occasional 'silhouette model for men at work signs.' I enjoy turning messy manual processes into clean, reliable software.",
-      "Whether it's crafting resilient end-to-end test frameworks, exploring local transit data, or hacking together a quick CLI tool to scratch my own itch, I love learning by building. This page is meant to grow right alongside every new project and milestone."
+      "I'm Tanner — a Seattle-based Lead QA Engineer, QA Manager, and chronic tinkerer (plus occasional 'silhouette model for men at work signs'). Growing up in Mexico for 14 years, I got my earliest taste of tech by helping assemble and set up donated PCs for local classrooms—a habit of solving real problems with technology that stuck with me.",
+      "Whenever there's a gap in testing, tooling, or documentation, I love digging into the root cause, collaborating across Engineering, Product, Design, and Art, and building durable tools and workflows that make everyone's life easier. I'm a big believer that finding bugs in documentation is the cheapest place to fix them, and my favorite part of leadership is mentoring teams and turning tribal knowledge into clear runbooks."
     ],
     "funFacts": [
-      { "emoji": "🤖", "label": "Automating daily workflows" },
-      { "emoji": "⛴️", "label": "Puget Sound ferries & trains" },
-      { "emoji": "⌨️", "label": "Terminal & Vim tinkerer" },
-      { "emoji": "🚀", "label": "Learning in public" }
+      { "emoji": "🌎", "label": "Bilingual (English & Spanish)" },
+      { "emoji": "🤖", "label": "Shift-left & AI test workflows" },
+      { "emoji": "🥽", "label": "Web, Cloud, AR & VR Hardware" },
+      { "emoji": "⛴️", "label": "Seattle / PNW ferries & trains" }
     ],
     "now": {
       "updated": "Updated Dec 2026",
@@ -55,52 +55,70 @@
           "value": "AI-assisted Playwright automation patterns & Sound Transit tools"
         },
         {
-          "label": "Learning",
-          "value": "Agentic workflows and ways to automate more of my everyday life"
+          "label": "Exploring",
+          "value": "Agentic QA workflows, PR-driven test generation & life automation"
         },
         {
-          "label": "Goal for this page",
-          "value": "Keep documenting projects, wins, and experiments as they happen"
+          "label": "Always excited about",
+          "value": "Mentoring QA teams, clean CI/CD gates & tricky root cause analysis"
         }
       ]
     }
   },
   "accomplishments": [
     {
-      "year": "2026",
-      "badge": "Automation",
+      "year": "2021–2026",
+      "badge": "Leadership & Scale",
       "color": "coral",
-      "icon": "sparkles",
-      "title": "AI-Assisted Playwright Test Architecture",
-      "summary": "Designed a TypeScript Playwright test framework combining Page Object Models, custom fixtures, and agent-friendly testing standards for resilient, user-centric E2E coverage.",
-      "highlight": "TypeScript • Playwright • AI Agents"
+      "icon": "trophy",
+      "title": "Built Axon's VR QA Org from Hire #1 to 8-Person Team",
+      "summary": "Joined as the first QA engineer for Axon's flagship VR software & connected hardware division, scaling to an 8-person team (5 FTEs + 3 near-shore contractors in Argentina). Served as primary GA publisher across 10,000+ client devices and 300+ internal devices, architected 3 Jira projects (~110 users), 10,000+ Zephyr Scale test cases, and ~56 Confluence runbooks & release notes.",
+      "highlight": "10,000+ Client Devices • 8-Person Team • 11 Languages"
     },
     {
-      "year": "2026",
-      "badge": "Side Project",
+      "year": "2021–2026",
+      "badge": "Hardware & Networking",
       "color": "sky",
       "icon": "compass",
-      "title": "Launched Sound Transit Seeker",
-      "summary": "Started an exploration project focused on Pacific Northwest ferries and trains to make local transit info easier and more fun to work with.",
-      "highlight": "Transit Data • PNW"
+      "title": "Raspberry Pi Kernel-Level Network Proxy & AI Stress Tester",
+      "summary": "Engineered a custom Raspberry Pi Wi-Fi router & Python GUI using Linux Traffic Control (tc/netem/ifb) and a 12-stage tshark PCAP analyzer. Verified zero unauthorized outbound calls for strict FedRAMP/CJIS compliance and simulated real-world agency Wi-Fi dropouts to harden conversational AI NPCs.",
+      "highlight": "Raspberry Pi • Linux tc/netem • Python • FedRAMP / CJIS"
     },
     {
-      "year": "Milestone",
-      "badge": "Career Highlight",
+      "year": "2026",
+      "badge": "AI & CI/CD Gates",
       "color": "teal",
-      "icon": "trophy",
-      "title": "Add Your Next Big Win Here",
-      "summary": "Swap this placeholder in data.json with a favorite work accomplishment, certification, talk, or personal milestone you're proud of.",
-      "highlight": "Editable in data.json"
+      "icon": "sparkles",
+      "title": "AI-Assisted Test Workflows (~50% Faster) & Pre-Release BVT Gates",
+      "summary": "Created a GitHub PR AI-agent workflow grounded in source code and templates that cut QA test prep by ~50%, alongside Jenkins/GitHub Actions Python BVT gates catching 2x download bloat, metadata regressions, and leaked keys before release—plus one-click ADB/Bash/PowerShell diagnostic tools.",
+      "highlight": "AI Agents • GitHub Actions • Jenkins • Python / ADB"
     },
     {
-      "year": "Milestone",
-      "badge": "Impact",
+      "year": "2017–2021",
+      "badge": "Automation & Linux",
       "color": "amber",
       "icon": "rocket",
-      "title": "Another Proud Moment or Metric",
-      "summary": "Great spot for a quantifiable win—like cutting test runtime by 60%, shipping a major feature, or mentoring teammates.",
-      "highlight": "Editable in data.json"
+      "title": "Doubled Automated Test Coverage Across Linux & Windows at Exago",
+      "summary": "Top contributor (1,164 commits) in Exago's C#/Selenium/SpecFlow framework. Ported the suite from MSTest/Windows IIS to NUnit on Debian/Ubuntu Linux (Mono, Apache, systemd), engineered an AWS MySQL test telemetry & known-failures database, and stabilized 10 concurrent Jenkins pipelines under 51k lines/sprint churn.",
+      "highlight": "1,164 Commits • 2x Coverage • C# / Selenium / Linux / SQL"
+    },
+    {
+      "year": "2016–2017",
+      "badge": "Creative Dev",
+      "color": "violet",
+      "icon": "star",
+      "title": "M&M's Times Square Billboard 3D AR Arcade Game",
+      "summary": "As an AR Developer at Blippar, converted physical Times Square billboards into scannable computer-vision markers launching an interactive 3D M&M's arcade game, built gyro/face-tracking prototypes, and tracked down core SDK math and resolution bugs with source-code engineers.",
+      "highlight": "JavaScript • Computer Vision • 3D AR • Core SDK RCA"
+    },
+    {
+      "year": "2013–2016",
+      "badge": "Global & Civic Impact",
+      "color": "coral",
+      "icon": "trophy",
+      "title": "Global AR QA Standards & 14-Person Municipal Court QA Team",
+      "summary": "Established Blippar NY's pre-sales AR image-recognition feasibility grading (adopted by London HQ) for major brand campaigns, and earlier led a 14-person onshore/offshore QA team (4 Houston, 10 India) validating the City of Houston's CSMART municipal court platform.",
+      "highlight": "14-Person Team • Pre-Sales QA Grading • Municipal Systems"
     }
   ],
   "projects": [
@@ -185,59 +203,127 @@
   ],
   "journey": [
     {
-      "period": "Present",
-      "role": "Your Current Role / Chapter",
-      "organization": "Company or Focus Area (edit in data.json)",
-      "type": "Work",
-      "summary": "Replace this with what you're doing today—your role, the problems you solve, and the things you enjoy most about your work.",
+      "period": "Jul 2021 – 2026",
+      "role": "Lead QA Engineer / QA Manager",
+      "organization": "Axon · Seattle, WA",
+      "type": "Leadership & Hardware/Cloud QA",
+      "summary": "First QA hire for Axon's flagship VR software & connected hardware division; grew into QA Manager leading an 8-person team while serving as Lead QA Architect across CI/CD build verification, MDM release delivery, and hardware/firmware validation.",
       "highlights": [
-        "Building reliable automation and developer tooling",
-        "Add a key project, team impact, or achievement here"
+        "Recruited, mentored, and led 5 FTEs + 3 near-shore contractors in Argentina (including onsite training, international hardware customs logistics, and D365 vendor/ZBB budget planning)",
+        "Engineered a Raspberry Pi Linux/Python transport-layer network proxy & impairment emulator for FedRAMP/CJIS compliance and conversational AI-NPC stress testing",
+        "Architected Jenkins/GitHub Actions Python BVT gates, Mixpanel telemetry dashboards, and an automated Unity CMS content lifecycle (CDLC) supporting 10,000+ ArborXR client devices",
+        "Led deep hardware/ROM/firmware RCA with HTC (EVT/DVT/PVT validation, raw UART byte-data verification, 20+ holster optical sensor calibration) and field testing with police instructors"
       ]
     },
     {
-      "period": "Earlier",
-      "role": "Previous Role or Big Milestone",
-      "organization": "Previous Company / School / Project",
-      "type": "Experience",
-      "summary": "Share a previous chapter that shaped how you think and build—whether it's a job, bootcamp, degree, or major pivot.",
+      "period": "Nov 2017 – Jul 2021",
+      "role": "Senior Test Automation Engineer",
+      "organization": "Exago Inc. · Kingston, NY (Remote)",
+      "type": "Test Automation & Infrastructure",
+      "summary": "Led test automation and quality engineering for an enterprise web-based BI and ad-hoc reporting platform, finishing as the #1 contributor (1,164 commits) in the C#/Selenium/SpecFlow repository.",
       "highlights": [
-        "Learned core engineering, QA, or automation foundations",
-        "Built tools and web projects to solve real problems"
+        "Ported the automation suite from MSTest/Windows IIS to NUnit on Debian/Ubuntu Linux (Mono, Apache, Nginx, systemd), doubling automated test coverage across both platforms",
+        "Built an AWS MySQL test execution & 'known failures' analytics database (14 telemetry fields/run) to solve Jenkins' 7-day log retention blind spot",
+        "Architected the REST Scheduler test suite & RESTFn.cs helper library, eliminated 10-second Debug JS timeouts, and stabilized 10 concurrent Jenkins pipelines under 51k lines/sprint churn"
       ]
     },
     {
-      "period": "The Spark",
-      "role": "Started Building on the Web & Automating Everything",
-      "organization": "GitHub (@saltillokid11)",
-      "type": "Personal",
-      "summary": "Published early web experiments, customized my terminal and Vim setup, and kicked off a long-running habit of turning curiosity into code.",
+      "period": "Oct 2016 – Oct 2017",
+      "role": "Augmented Reality Developer",
+      "organization": "Blippar · New York, NY",
+      "type": "Software Development",
+      "summary": "Developed interactive mobile Augmented Reality experiences in JavaScript using Blippar's internal AR framework, bridging creative design, computer vision, and core SDK engineering.",
       "highlights": [
-        "Shipped first static websites and GitHub Pages experiments",
-        "Fell in love with scripts, CLIs, and test automation"
+        "Converted physical Times Square billboards into scannable AR markers launching an interactive 3D M&M's arcade game, plus gyro, face-tracking, and Brick Breaker prototypes",
+        "Diagnosed underlying math and resolution tracking bugs in the core internal AR SDK and partnered with source-code engineers to fix them"
+      ]
+    },
+    {
+      "period": "Mar 2016 – Oct 2016",
+      "role": "QA Engineer",
+      "organization": "Flatiron School · New York, NY",
+      "type": "EdTech QA",
+      "summary": "Owned quality and bug-triage workflows for the Learn.co proprietary coding IDE, automated test-runner platform, and student curriculum releases.",
+      "highlights": [
+        "Designed an in-app student 'Log a Bug' to Jira triage pipeline routing issues directly to engineers and PMs to track escaped defects and unblock students",
+        "Debugged tricky macOS/Windows Bash profile and GitHub sync environment conflicts for students learning to code"
+      ]
+    },
+    {
+      "period": "Mar 2015 – Mar 2016",
+      "role": "QA Engineer",
+      "organization": "Blippar · New York, NY",
+      "type": "Mobile AR QA",
+      "summary": "Built the NY office's QA standards from scratch and tested high-profile mobile AR brand campaigns (Porsche, Kellogg's, Spider-Man, NYC Comic Con, Jaguar Land Rover, Hellmann's).",
+      "highlights": [
+        "Created a pre-sales AR image-recognition feasibility grading system to test physical packaging before client contracts were signed—later adopted by London HQ",
+        "Defined backward-scheduled art freeze, dev handoff, and QA milestone gates for immovable live-event campaigns"
+      ]
+    },
+    {
+      "period": "Jan 2013 – Mar 2015",
+      "role": "QA Analyst",
+      "organization": "Sogeti · Houston, TX",
+      "type": "Consulting & QA Leadership",
+      "summary": "Kicked off my QA career in enterprise consulting, leading onshore and offshore teams across municipal government and global manufacturing software.",
+      "highlights": [
+        "Trained a 4-person onshore team in Houston and led a 10-person offshore team in India validating the City of Houston's CSMART municipal court system",
+        "Served as QA Lead for Tenaris Global Manufacturing on a mobile QR-scanning app capturing real-time industrial equipment KPIs"
       ]
     }
   ],
+  "credentials": {
+    "education": [
+      {
+        "degree": "B.B.A. in Management Information Systems",
+        "school": "University of Houston",
+        "year": "2012"
+      },
+      {
+        "degree": "A.A.S. in Digital Imaging Technology",
+        "school": "Texas State Technical College",
+        "year": "2007"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "DevOps with Containers & Kubernetes",
+        "issuer": "University of Washington"
+      },
+      {
+        "name": "CJIS Security & Compliance Certified",
+        "issuer": "FBI Criminal Justice Information Services"
+      },
+      {
+        "name": "TMap Next Certified Test Engineer",
+        "issuer": "EXIN / Sogeti"
+      },
+      {
+        "name": "Corporate Entrepreneurship Certificate",
+        "issuer": "University of Houston"
+      }
+    ]
+  },
   "toolbox": [
     {
-      "group": "Automation & Testing",
+      "group": "Automation & AI Testing",
       "color": "coral",
-      "items": ["Playwright", "Cypress", "Page Object Model", "CI/CD Pipelines", "AI-Assisted Testing"]
+      "items": ["Playwright", "Selenium", "SpecFlow (BDD)", "AI Agent PR Workflows", "REST APIs", "NUnit", "Shift-Left PRD/TDD"]
     },
     {
-      "group": "Languages",
+      "group": "Languages & Data",
       "color": "sky",
-      "items": ["TypeScript", "JavaScript", "C# / .NET", "Bash", "HTML & CSS"]
+      "items": ["Python", "TypeScript", "JavaScript", "C# / .NET", "SQL (MySQL / SQL Server)", "Bash & PowerShell"]
     },
     {
-      "group": "Tools & Craft",
+      "group": "CI/CD, Hardware & Ops",
       "color": "teal",
-      "items": ["Git & GitHub", "Node.js", "CLI Tooling", "Vim", "GitHub Pages"]
+      "items": ["Jenkins", "GitHub Actions", "Docker", "Linux (Debian/Ubuntu)", "Raspberry Pi / tc-netem", "ADB & Android ROMs", "ArborXR MDM", "Jira & Zephyr Scale"]
     }
   ],
   "contact": {
     "heading": "Let's connect!",
-    "subheading": "Always happy to chat about automation, cool side projects, or new opportunities. Drop a note or check out what I'm tinkering with on GitHub.",
+    "subheading": "Always happy to chat about QA leadership, test automation, tricky hardware/cloud debugging, or cool side projects. Drop a note or check out what I'm tinkering with on GitHub.",
     "footerNote": "Built to grow — one project at a time."
   }
 }
