@@ -25,12 +25,15 @@
     rocket:
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
     star:
-      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    code:
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
   };
 
   const $ = (id) => document.getElementById(id);
 
   let siteData = null;
+  let activeOrigin = "All";
   let activeCategory = "All";
   let toastTimer = null;
 
@@ -185,12 +188,51 @@
     });
   }
 
+  function getOriginFilteredProjects(projects) {
+    if (activeOrigin === "All") return projects;
+    return projects.filter((p) => (p.codeOrigin || "hand-coded") === activeOrigin);
+  }
+
+  function renderOriginFilters(projects) {
+    const originBar = $("origin-filters");
+    if (!originBar) return;
+    originBar.innerHTML = "";
+
+    const handCodedCount = projects.filter((p) => (p.codeOrigin || "hand-coded") === "hand-coded").length;
+    const aiAssistedCount = projects.filter((p) => p.codeOrigin === "ai-assisted").length;
+
+    const options = [
+      { key: "All", label: `All Coded Work (${projects.length})` },
+      { key: "hand-coded", label: `Hand-Coded / Non-AI (${handCodedCount})` },
+      { key: "ai-assisted", label: `AI-Assisted (${aiAssistedCount})` },
+    ];
+
+    options.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.role = "tab";
+      btn.className = `origin-btn origin-${opt.key}${opt.key === activeOrigin ? " is-active" : ""}`;
+      btn.setAttribute("aria-selected", String(opt.key === activeOrigin));
+      btn.textContent = opt.label;
+      btn.addEventListener("click", () => {
+        activeOrigin = opt.key;
+        activeCategory = "All";
+        renderOriginFilters(projects);
+        renderProjectFilters(projects);
+        renderProjects(projects);
+      });
+      originBar.appendChild(btn);
+    });
+  }
+
   function renderProjectFilters(projects) {
+    renderOriginFilters(projects);
     const filterBar = $("project-filters");
     filterBar.innerHTML = "";
 
-    const counts = { All: projects.length };
-    projects.forEach((p) => {
+    const originScoped = getOriginFilteredProjects(projects);
+    const counts = { All: originScoped.length };
+    originScoped.forEach((p) => {
       const cat = p.category || "Other";
       counts[cat] = (counts[cat] || 0) + 1;
     });
@@ -215,22 +257,33 @@
     const grid = $("projects-grid");
     grid.innerHTML = "";
 
+    const originScoped = getOriginFilteredProjects(projects);
     const filtered =
       activeCategory === "All"
-        ? projects
-        : projects.filter((p) => (p.category || "Other") === activeCategory);
+        ? originScoped
+        : originScoped.filter((p) => (p.category || "Other") === activeCategory);
 
     filtered.forEach((project) => {
       const card = document.createElement("article");
       const accent = project.accent || "coral";
-      card.className = `project-card accent-${accent}`;
+      const isAi = project.codeOrigin === "ai-assisted";
+      card.className = `project-card accent-${accent}${project.detailUrl ? " has-detail" : ""}`;
 
       const top = document.createElement("div");
       top.className = "project-top";
 
+      const badgesWrap = document.createElement("div");
+      badgesWrap.className = "project-badges";
+
+      const originBadge = document.createElement("span");
+      originBadge.className = `origin-badge ${isAi ? "origin-badge-ai" : "origin-badge-hand"}`;
+      originBadge.textContent = isAi ? "AI-Assisted" : "Hand-Coded";
+
       const status = document.createElement("span");
       status.className = "project-status";
       status.textContent = project.status || project.category || "Project";
+
+      badgesWrap.append(originBadge, status);
 
       const year = document.createElement("span");
       year.className = "project-year";
@@ -238,7 +291,7 @@
       if (project.stars > 0) metaParts.push(`★ ${project.stars}`);
       year.textContent = metaParts.filter(Boolean).join(" • ");
 
-      top.append(status, year);
+      top.append(badgesWrap, year);
 
       const h3 = document.createElement("h3");
       h3.textContent = project.title || project.name;
@@ -246,6 +299,19 @@
       const desc = document.createElement("p");
       desc.className = "project-desc";
       desc.textContent = project.description;
+
+      card.append(top, h3, desc);
+
+      if (Array.isArray(project.highlights) && project.highlights.length > 0) {
+        const hlList = document.createElement("ul");
+        hlList.className = "project-highlights";
+        project.highlights.forEach((hl) => {
+          const li = document.createElement("li");
+          li.textContent = hl;
+          hlList.appendChild(li);
+        });
+        card.appendChild(hlList);
+      }
 
       const tagsWrap = document.createElement("div");
       tagsWrap.className = "tag-list";
@@ -258,6 +324,15 @@
 
       const linksWrap = document.createElement("div");
       linksWrap.className = "project-links";
+
+      if (project.detailUrl) {
+        const detailLink = document.createElement("a");
+        detailLink.className = "project-link project-link-primary";
+        detailLink.href = project.detailUrl;
+        detailLink.innerHTML = `${ICONS.code}<span></span>`;
+        detailLink.querySelector("span").textContent = project.detailLabel || "Architecture & Code";
+        linksWrap.appendChild(detailLink);
+      }
 
       if (project.repoUrl) {
         const repoLink = document.createElement("a");
@@ -279,7 +354,7 @@
         linksWrap.appendChild(demoLink);
       }
 
-      card.append(top, h3, desc, tagsWrap, linksWrap);
+      card.append(tagsWrap, linksWrap);
       grid.appendChild(card);
     });
   }
