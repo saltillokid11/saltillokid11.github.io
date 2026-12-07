@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blippar Mobile AR Development Portfolio — Tanner Lancaster</title>
-  <meta name="description" content="Hand-coded mobile Augmented Reality campaigns, BlippJS (JavaScript) &amp; BlippBasic architecture, and git-verified source snippets built by Tanner Lancaster at Blippar (2015–2017)." />
+  <meta name="description" content="Per-project architecture breakdowns and Monokai-highlighted BlippJS (JavaScript) &amp; BlippBasic code snippets across 9 hand-coded Blippar AR projects by Tanner Lancaster." />
 
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
 
@@ -14,7 +14,7 @@
 
   <link rel="stylesheet" href="../styles.css?v=monokai" />
   <style>
-    .case-hero { padding: 56px 0 36px; }
+    .case-hero { padding: 56px 0 32px; }
     .back-link {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 0.9rem; font-weight: 700; color: var(--ink-secondary);
@@ -23,17 +23,53 @@
     }
     .back-link:hover { color: var(--coral-dark); border-color: var(--coral); transform: translateX(-2px); }
     .case-title { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.12; letter-spacing: -0.025em; margin: 10px 0 18px; }
-    .case-lead { font-size: 1.08rem; color: var(--ink-secondary); max-width: 790px; margin: 0 0 24px; }
+    .case-lead { font-size: 1.08rem; color: var(--ink-secondary); max-width: 800px; margin: 0 0 24px; }
     .case-meta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .case-section { padding: 18px 0 56px; }
+    .case-section { padding: 14px 0 60px; }
     .stack-grid { display: grid; gap: 28px; }
+
+    .jump-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px;
+    }
+    .jump-pill {
+      font-size: 0.82rem; font-weight: 600; color: var(--ink-secondary);
+      padding: 6px 13px; border-radius: var(--radius-pill);
+      background: var(--surface); border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+    .jump-pill:hover {
+      color: var(--coral-dark); border-color: var(--coral); background: var(--surface-soft);
+    }
 
     .details-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 30px;
+      scroll-margin-top: 90px;
     }
     .details-card h2 { margin: 0 0 10px; font-size: 1.38rem; letter-spacing: -0.015em; }
-    .card-lead { margin: 0 0 18px; color: var(--ink-secondary); font-size: 0.97rem; }
+    .card-lead { margin: 0 0 16px; color: var(--ink-secondary); font-size: 0.97rem; line-height: 1.6; }
+
+    .project-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .project-head-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+
+    .how-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;
+    }
+    .callout-box {
+      padding: 14px 16px; border-radius: var(--radius-md);
+      background: var(--surface-soft); border: 1px solid var(--border);
+      font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.55;
+    }
+    .callout-box strong {
+      display: block; color: var(--ink); margin-bottom: 4px;
+      font-size: 0.79rem; font-family: var(--font-mono);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
 
     .arch-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px;
@@ -45,50 +81,44 @@
     .arch-box h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); }
     .arch-box p { margin: 0; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.5; }
 
-    .campaign-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px;
-    }
-    .campaign-box {
-      padding: 20px 22px; border-radius: var(--radius-md);
-      background: var(--surface-soft); border: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .campaign-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .campaign-box h3 { margin: 0; font-size: 1.05rem; }
-    .campaign-box p { margin: 0; font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.5; }
-
     .code-window {
       border-radius: var(--radius-md); overflow: hidden;
-      border: 1px solid #27272a; background: #18181b; color: #f4f4f5;
-      box-shadow: var(--shadow-sm); margin-top: 16px;
+      border: 1px solid #3e3d32; background: #272822; color: #f8f8f2;
+      box-shadow: var(--shadow-sm); margin-top: 12px;
     }
     .code-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 16px; background: #27272a; border-bottom: 1px solid #3f3f46;
-      font-family: var(--font-mono); font-size: 0.78rem; color: #d4d4d8;
+      padding: 10px 16px; background: #1e1f1c; border-bottom: 1px solid #3e3d32;
+      font-family: var(--font-mono); font-size: 0.78rem; color: #cfcfc2;
+      flex-wrap: wrap;
     }
     .code-lang {
-      padding: 2px 8px; border-radius: 6px; background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d; font-weight: 600;
+      padding: 2px 8px; border-radius: 6px; background: rgba(253, 151, 31, 0.18);
+      color: #fd971f; font-weight: 600;
     }
     .code-lang-js {
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
+      background: rgba(102, 217, 239, 0.16);
+      color: #66d9ef;
     }
     .code-window pre {
       margin: 0; padding: 18px 20px; overflow-x: auto;
-      font-family: var(--font-mono); font-size: 0.81rem; line-height: 1.62;
+      font-family: var(--font-mono); font-size: 0.81rem; line-height: 1.64;
+    }
+
+    .project-footer-links {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--surface-soft);
+      display: flex; flex-wrap: wrap; gap: 16px;
     }
 
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .details-list {
       margin: 0; padding-left: 20px; display: grid; gap: 10px;
-      color: var(--ink-secondary); font-size: 0.95rem;
+      color: var(--ink-secondary); font-size: 0.94rem;
     }
     .details-list strong { color: var(--ink); }
 
     @media (max-width: 880px) {
-      .arch-grid, .campaign-grid, .two-col { grid-template-columns: 1fr; }
+      .arch-grid, .how-grid, .two-col { grid-template-columns: 1fr; }
       .details-card { padding: 20px; }
     }
   </style>
@@ -127,7 +157,7 @@
           <span class="section-eyebrow">Blippar · Hand-Coded (Non-AI) · Mobile AR Development</span>
           <h1 class="case-title">Blippar Mobile AR Campaigns &amp; Prototypes</h1>
           <p class="case-lead">
-            A git-verified breakdown of the interactive mobile Augmented Reality experiences I <strong>personally coded</strong> at Blippar (2015–2017)—spanning <strong>500+ commits</strong> across <strong>BlippJS (JavaScript)</strong> and <strong>BlippBasic (<code>.blp</code>)</strong>—strictly separated from campaigns where I served in a QA-only role.
+            A project-by-project technical breakdown of the interactive mobile Augmented Reality experiences I <strong>personally coded</strong> at Blippar (2015–2017)—spanning <strong>500+ git-verified commits</strong> across <strong>BlippJS (JavaScript)</strong> and <strong>BlippBasic (<code>.blp</code>)</strong>—strictly separated from campaigns where I served in a QA-only role.
           </p>
 
           <div class="case-meta-row">
@@ -137,6 +167,18 @@
             <span class="fact-pill">🎯 Face Tracking, Gyro &amp; 3D AR</span>
             <span class="fact-pill">🗓️ 2015–2017</span>
           </div>
+
+          <nav class="jump-nav" aria-label="Jump to Blippar coded project">
+            <a class="jump-pill" href="#colgate-minions">01. Colgate Minions</a>
+            <a class="jump-pill" href="#star-wars-gogurt">02. Star Wars Go-Gurt</a>
+            <a class="jump-pill" href="#orville-wonder-woman">03. Orville × Wonder Woman</a>
+            <a class="jump-pill" href="#final-fantasy">04. Final Fantasy XV</a>
+            <a class="jump-pill" href="#fx-legion">05. FX "Legion" Murals</a>
+            <a class="jump-pill" href="#ariana-grande">06. Ariana Grande ARI</a>
+            <a class="jump-pill" href="#pinch-zoom">07. pinchZoom 3D Lib</a>
+            <a class="jump-pill" href="#mms-arcade">08. M&amp;M's ARcade</a>
+            <a class="jump-pill" href="#spider-man">09. Spider-Man AR Game</a>
+          </nav>
         </div>
       </div>
     </section>
@@ -157,99 +199,464 @@
             </div>
             <div class="arch-box">
               <h3>2. Marker-Space vs. Peel &amp; Gyro</h3>
-              <p>3D <code>.md2</code>/<code>.obj</code> models anchored to physical packaging, transitioning cleanly into screen-space ("peel") mode or 360&deg; gyroscope spheres so users could play games without holding the camera on the marker.</p>
+              <p>3D <code>.md2</code>/<code>.obj</code> models anchored to physical packaging, transitioning cleanly into screen-space ("peel") mode or 360&deg; gyroscope spheres so users could play without holding the camera on the marker.</p>
             </div>
             <div class="arch-box">
-              <h3>3. Reusable Gesture &amp; Media Libraries</h3>
-              <p>Custom modular JS &amp; <code>.lib.blp</code> utilities for multi-touch pinch/zoom/rotate (<code>pinch.js</code>), sprite collision &amp; timers, live Spotify playlist playback, AR camera photo-sharing, and telemetry.</p>
+              <h3>3. Reusable Gesture &amp; Media Modules</h3>
+              <p>Custom modular JS &amp; <code>.lib.blp</code> utilities for multi-touch pinch/zoom/rotate (<code>pinch.js</code>), dynamic runtime markers, live Spotify playlist playback, HTML5 WebView overlays, and telemetry.</p>
             </div>
           </div>
         </article>
 
-        <!-- Git-Verified Shipped Campaigns -->
-        <article class="details-card">
-          <h2>Git-Verified Campaigns I Coded (AR Developer Role)</h2>
-          <div class="campaign-grid">
-            <div class="campaign-box">
-              <div class="campaign-top">
-                <h3>Colgate Minions AR Brush Timer</h3>
-                <span class="mono-tag">BlippJS • 102 Commits</span>
-              </div>
-              <p>Interactive face-tracking AR tooth-brushing timer &amp; activity game with 120-second animated clock, multi-user profiles, bubble/tooth/star particle systems, device orientation checks, and live-vs-R&amp;D SDK rendering bug fixes (<code>BLBUGS-1677</code>/<code>1679</code>).</p>
+        <!-- 01. Colgate Minions -->
+        <article class="details-card" id="colgate-minions">
+          <div class="project-head">
+            <div>
+              <span class="section-eyebrow">Project 01 · Face Tracking &amp; Interactive Timer</span>
+              <h2>Colgate Minions AR Brush Timer</h2>
             </div>
-
-            <div class="campaign-box">
-              <div class="campaign-top">
-                <h3>Star Wars Go-Gurt Multi-Character 3D AR</h3>
-                <span class="mono-tag">BlippBasic • 105 Commits</span>
-              </div>
-              <p>Multi-marker 3D Star Wars experience spanning 8 characters (BB-8, Captain Phasma, Kylo Ren, Rey, Finn, Poe, Chewbacca, Droids). Built dynamic marker routing, 3D parent-cube rotation controls, touch-drag interaction, audio cues, and custom AR photo sharing.</p>
-            </div>
-
-            <div class="campaign-box">
-              <div class="campaign-top">
-                <h3>Orville Redenbacher's × Wonder Woman AR</h3>
-                <span class="mono-tag">BlippJS • 94 Commits</span>
-              </div>
-              <p>Primary developer (~96% of repo). Built the Wonder Woman AR selfie sticker experience using my custom <code>pinch.js</code> scale-clamping library, Peel 2.0 layout, trailers, recipes, social sharing (<code>blipp.share</code>), and Snack Hero telemetry.</p>
-              <a class="project-link project-link-primary" href="./orville-wonder-woman-ar.html">View Case Study &amp; Video &rarr;</a>
-            </div>
-
-            <div class="campaign-box">
-              <div class="campaign-top">
-                <h3>Mrs. Freshley's × Final Fantasy XV AR</h3>
-                <span class="mono-tag">BlippJS • 55 Commits</span>
-              </div>
-              <p>Contributed 40 commits to <code>msf_final_fantasy_us</code> and 15 commits to <code>us_mrs_freshleys_matchmg_1612_final_fantasy</code>—building interactive AR mini-games and branded packaging experiences.</p>
-            </div>
-
-            <div class="campaign-box">
-              <div class="campaign-top">
-                <h3>FX "Legion" AR Street Murals</h3>
-                <span class="mono-tag">BlippJS • 49 Commits</span>
-              </div>
-              <p>Primary developer (~96% of repo). Built 360&deg; gyroscope spheres with Android/iOS lightning effects, purple shard animations, photoshare, and multi-city mural markers (NYC Bleecker St, Brooklyn, LA).</p>
-            </div>
-
-            <div class="campaign-box">
-              <div class="campaign-top">
-                <h3>Ariana Grande "ARI" Perfume AR</h3>
-                <span class="mono-tag">BlippBasic • 36 Commits</span>
-              </div>
-              <p>Interactive 3D fragrance bottle reveal with sparkle animations, an embedded <strong>Spotify API playlist player</strong> (dynamic runtime song-title textures, client-side shuffle, 30s audio previews), swipeable wishlist panels, and AR selfie photoshare.</p>
-              <a class="project-link project-link-primary" href="./ariana-grande-ar.html">View Case Study, Demo &amp; Spotify API Code &rarr;</a>
-            </div>
-
-            <div class="campaign-box">
-              <div class="campaign-top">
-                <h3>M&amp;M's Times Square Interactive "ARcade"</h3>
-                <span class="mono-tag">BlippJS • 19 Commits</span>
-              </div>
-              <p>Coded the "Smash" caramel-drop arcade game logic, 45-second timer, pivot-scaled hills/clouds, and billboard <code>addMarker</code>/<code>activateMarker</code> tracking—plus core SDK math &amp; resolution bug RCA ahead of the live Times Square launch.</p>
-              <a class="project-link project-link-primary" href="./mms-times-square-arcade.html">View Case Study &amp; Video &rarr;</a>
-            </div>
-
-            <div class="campaign-box">
-              <div class="campaign-top">
-                <h3>Reusable <code>pinchZoom</code> Library &amp; Other Brand AR</h3>
-                <span class="mono-tag">BlippJS • 70+ Commits</span>
-              </div>
-              <p>Authored <code>pinchZoom</code> (31/31 commits — 100% mine) reused in production campaigns, plus dev contributions to <strong>General Mills Spider-Man</strong> (19 commits), <strong>NYC Comic Con Postcard</strong> (9/9), <strong>Frito-Lay Cracker Jack</strong> (7/7), and <strong>Purina Pro Plan</strong> (6).</p>
+            <div class="project-head-meta">
+              <span class="mono-tag">us_colgate_1605_minions</span>
+              <span class="mono-tag">102 Commits • BlippJS</span>
             </div>
           </div>
-        </article>
-
-        <!-- Real BlippJS (JavaScript) Code Snippets -->
-        <article class="details-card">
-          <span class="section-eyebrow">BlippJS (JavaScript) · 2016–2017</span>
-          <h2>Hand-Coded BlippJS Source Snippets</h2>
-          <p class="card-lead">
-            Direct excerpts from my BlippJS repositories showcasing multi-touch 3D math, real-time face tracking with smoothing cutoff filters, and procedural arcade game sprite spawning.
-          </p>
-
+          <div class="how-grid">
+            <div class="callout-box">
+              <strong>What the Project Does</strong>
+              Scanning Colgate Minions toothpaste packaging launched a kid-friendly AR tooth-brushing companion featuring multi-user profiles, a 2-minute animated brushing clock, interactive teeth/floss guides, and live bubble/star/tooth particle effects tracked onto the user's face.
+            </div>
+            <div class="callout-box">
+              <strong>How the Code Works</strong>
+              <code>brushtimer.js</code> disables marker peel so the camera stays locked on the face tracker (<code>blipp.setFacetracking('standard')</code>), tunes translation/rotation cutoff frequencies (<code>[4,4,4]</code> / <code>[1,5,1]</code>) to smooth head jitter, preloads 15 particle sprites, and wires a 120-second <code>TIMER</code> controller into the view state machine. I also isolated core SDK rendering bugs (<code>BLBUGS-1677</code>/<code>1679</code>) where the live app diverged from the R&amp;D app.
+            </div>
+          </div>
           <div class="code-window">
             <div class="code-bar">
-              <span>pinchZoom/blipp/javascript/pinch.js — Reusable 3D Multi-Touch Scale &amp; Rotate Library (31/31 Commits)</span>
+              <span>us_colgate_1605_minions/blipp/javascript/brushtimer.js</span>
+              <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
+            </div>
+            <pre><code data-lang="js">var blipp  = require('blippar').blipp;
+var TIMER  = require('./timer.lib.js');
+
+// Lock face-tracking marker and tune jitter-smoothing cutoff frequencies
+blipp.getMarker().setPeelable(false);
+blipp.addMarker('basicface1').setPeelable(false);
+blipp.getMarker().setTranslationCutoffFrequency([4, 4, 4]);
+blipp.getMarker().setRotationCutoffFrequency([1, 5, 1]);
+
+exports.init = function(sceneObj, sW, sH, viewsEnumObj, profilesReference, uiModels) {
+  UI_MODELS = uiModels;
+  PROFILES  = profilesReference;
+  scene     = sceneObj;
+
+  // Preload face-tracked particle assets (bubbles, stars, teeth, hearts)
+  scene.addRequiredAssets([
+    'particles_bubble.png', 'particles_bubblecolor1.png', 'particles_bubblecolor2.png',
+    'particles_smile.png',  'particles_tooth.png',        'particles_heart.png',
+    'particles_star1.png',  'particles_star2.png',        'particles_star3.png'
+  ]);
+
+  blipp.setFacetracking('standard');
+  scene.faceMarker = scene.getMarkerSpace('basicface1');
+
+  brushTimerModels = defineModels(scene, sW, sH);
+  controller = scene.controller;
+  VIEWS = viewsEnumObj;
+
+  // Initialize 120-second interactive brushing clock
+  TIMER.init(scene, 120, brushTimerModels.clock, true);
+  addEvents();
+  return brushTimerModels;
+};
+
+exports.hideView = function() {
+  switch (scene.currentView) {
+    case VIEWS.BrushTimerIntro:
+      timerModelsOutro();
+      break;
+    case VIEWS.BrushTimer:
+      timerModelsOutro();
+      stopActivity();
+      break;
+  }
+};</code></pre>
+          </div>
+        </article>
+
+        <!-- 02. Star Wars Go-Gurt -->
+        <article class="details-card" id="star-wars-gogurt">
+          <div class="project-head">
+            <div>
+              <span class="section-eyebrow">Project 02 · Multi-Marker 3D Character Viewer</span>
+              <h2>Star Wars Go-Gurt Multi-Character 3D AR</h2>
+            </div>
+            <div class="project-head-meta">
+              <span class="mono-tag">us_general-mills_go-gurt-_1510_star-wars</span>
+              <span class="mono-tag">105 Commits • BlippBasic</span>
+            </div>
+          </div>
+          <div class="how-grid">
+            <div class="callout-box">
+              <strong>What the Project Does</strong>
+              Scanning different Star Wars: The Force Awakens Go-Gurt boxes unlocked 8 interactive 3D characters (BB-8, Captain Phasma, Kylo Ren, Rey, Finn, Poe, Chewbacca, and Droids) that users could spin in 3D, trigger audio clips on, and pose with in an AR photo-share mode.
+            </div>
+            <div class="callout-box">
+              <strong>How the Code Works</strong>
+              Built in BlippBasic (<code>starWarsGoGurt.blp</code> — 2,700+ lines) using shared <code>.lib.blp</code> modules for easing, math, and animations. At launch it reads <code>marker.name</code> to determine which character box was scanned, maps each character's 3D pivot node inside <code>parentCubeRotate[]</code>, tracks touch-drag deltas (<code>changex</code>/<code>changey</code>) for smooth 3D rotation, and binds reusable fade animations.
+            </div>
+          </div>
+          <div class="code-window">
+            <div class="code-bar">
+              <span>us_general-mills_go-gurt-_1510_star-wars/.../starWarsGoGurt.blp</span>
+              <span class="code-lang">BlippBasic (.blp)</span>
+            </div>
+            <pre><code data-lang="blippbasic">blipp starWarsGoGurt
+    peel = yes;
+    peelParams = orient=portrait,scale=58,type=fit,dy=0,dx=0;
+    minimumVersion = 15;
+    trackerCloseMode = clear;
+
+    // Touch-drag delta state for interactive 3D character rotation
+    var x = 0; var y = 0;
+    var changex = 0; var changey = 0;
+    var newx = 0; var newy = 0;
+    var which3DModel = "";
+
+    scene default
+        include "library/classes.lib.blp"
+        include "library/easing.lib.blp"
+        include "library/classObjects.inc.blp"
+        include "library/functions.lib.blp"
+        include "library/math.inc.blp"
+        include "library/animations.lib.blp"
+
+        files = [click.mp3, scan.mp3, starWarsAudio.mp3, starWarsAudioFull.mp3];
+
+        // Detect which character packaging was scanned &amp; map 8-character 3D pivot rig
+        var whichMarker   = marker.name;
+        var whichDevice   = system.device;
+        var whichPlatform = system.platform;
+        var parentCubeRotate[] = [
+            "c3poParentCube", "phasmaParentCube", "pdParentCubee",
+            "finnParentCube", "mFalconParentCube", "BB8ParentCube",
+            "kyloParentCube", "areyParentCube"
+        ];
+
+        animation FadeInFast
+            type = fade; start = 0; stop = 1; speed = 0.002;
+            function onStart
+                show();
+            end
+        end
+
+        animation FadeOut
+            type = fade; start = 1; stop = 0; direction = negative; speed = 0.001;
+            function onEnd
+                hide();
+            end
+        end</code></pre>
+          </div>
+        </article>
+
+        <!-- 03. Orville Redenbacher x Wonder Woman -->
+        <article class="details-card" id="orville-wonder-woman">
+          <div class="project-head">
+            <div>
+              <span class="section-eyebrow">Project 03 · Dynamic Runtime Computer-Vision Markers</span>
+              <h2>Orville Redenbacher's &times; Wonder Woman AR</h2>
+            </div>
+            <div class="project-head-meta">
+              <span class="mono-tag">us_orville_redenbacher_1611_bespoke</span>
+              <span class="mono-tag">94 Commits • BlippJS</span>
+            </div>
+          </div>
+          <div class="how-grid">
+            <div class="callout-box">
+              <strong>What the Project Does</strong>
+              Nationwide retail tie-in turning Orville Redenbacher popcorn packaging into an interactive Wonder Woman AR experience with scalable AR selfie stickers (powered by my <code>pinch.js</code> library), trailers, recipes, social sharing, and a dynamic marker fallback.
+            </div>
+            <div class="callout-box">
+              <strong>How the Code Works</strong>
+              <code>dynamicMaker.js</code> implements a runtime computer-vision marker generator: it first releases/deletes any leftover cached textures, captures a live photo of the popcorn box via <code>blipp.takePhoto()</code>, runs a two-stage <code>cropAndResizeTexture()</code> pipeline (rotate 270&deg; &rarr; crop to 606&times;450), registers it on the fly via <code>blipp.addMarker()</code> and <code>blipp.activateMarker()</code>, and kicks off live AR tracking.
+            </div>
+          </div>
+          <div class="code-window">
+            <div class="code-bar">
+              <span>us_orville_redenbacher_1611_bespoke/main/blipp/javascript/dynamicMaker.js</span>
+              <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
+            </div>
+            <pre><code data-lang="js">// Clean up previous dynamic marker textures from device memory
+function checkAndRemoveAssets() {
+  var assetsToCheck = ['new_marker_base.png', 'new_marker_mid.jpg', 'new_marker_final.jpg'];
+  assetsToCheck.forEach(function(asset) {
+    if (blipp.checkAsset(asset) > 0) {
+      try { blipp.releaseAsset(asset); } catch (err) { console.log(err); }
+      try { blipp.deleteAsset(asset);  } catch (err) { console.log(err); }
+    }
+  });
+}
+
+// Capture live camera frame -> rotate -> crop -> register as active CV marker
+function addEvents(scene, models) {
+  models.rectanlge.on('touchEnd', function() {
+    models.rectanlge.setClickable(false).setHidden(true);
+    models.text.setText('Processing...').setFontSize(75).setHidden(true);
+
+    blipp.takePhoto({
+      saveToAssets: true, saveToGallery: false, saveToServer: false,
+      size: 800, filename: 'new_marker_base.png', mode: 'screen'
+    }, function(result) {
+      if (result === 'OK') {
+        models.text.setHidden(false);
+        blipp.cropAndResizeTexture('new_marker_base.png', [0], [0, 0], false, 270, false, false, 'new_marker_mid.jpg', false);
+        scene.animate().duration(300).on('end', function() {
+          blipp.cropAndResizeTexture('new_marker_mid.jpg', [97, 0, 606, 450], [0, 0], false, 0, false, false, 'new_marker_final.jpg', false);
+          scene.animate().duration(300).on('end', function() {
+            blipp.addMarker('new_marker_final', 'new_marker_final.jpg', [606, 450]);
+            scene.animate().duration(750).on('end', function() {
+              blipp.activateMarker('new_marker_final');
+              blipp.setTracking(true);
+              models.root.destroy();
+              scene.runScene();
+            });
+          });
+        });
+      }
+    });
+  });
+}</code></pre>
+          </div>
+          <div class="project-footer-links">
+            <a class="project-link project-link-primary" href="./orville-wonder-woman-ar.html">View Orville &times; Wonder Woman Case Study &amp; Video &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 04. Mrs. Freshley's x Final Fantasy XV -->
+        <article class="details-card" id="final-fantasy">
+          <div class="project-head">
+            <div>
+              <span class="section-eyebrow">Project 04 · Hybrid Native AR + HTML5 WebView Overlay</span>
+              <h2>Mrs. Freshley's &times; Final Fantasy XV AR</h2>
+            </div>
+            <div class="project-head-meta">
+              <span class="mono-tag">us_mrs_freshleys_matchmg_1612_final_fantasy</span>
+              <span class="mono-tag">55 Commits • BlippJS</span>
+            </div>
+          </div>
+          <div class="how-grid">
+            <div class="callout-box">
+              <strong>What the Project Does</strong>
+              Consumer packaging AR promotion for Final Fantasy XV on Mrs. Freshley's snacks. Scanning the packaging played a branded full-screen video intro with a skip option, then launched an interactive web-based Final Fantasy XV match game directly inside the Blippar app.
+            </div>
+            <div class="callout-box">
+              <strong>How the Code Works</strong>
+              <code>main.js</code> orchestrates a hybrid AR-to-WebView handoff: it configures the WebView aspect ratio (<code>setHTMLAspectRatio</code>), animates in layered draw-order video planes (<code>ff_vid_final.mp4</code> + <code>.ogg</code> audio), listens for <code>videoTextureEnd</code> or <code>skipTapped</code>, and calls <code>blipp.overlayHTML()</code> with the device's unique ID (<code>getUniqueId()</code>) while pausing CV tracking (<code>blipp.setTracking(false)</code>) to maximize mobile performance.
+            </div>
+          </div>
+          <div class="code-window">
+            <div class="code-bar">
+              <span>us_mrs_freshleys_matchmg_1612_final_fantasy/blipp/javascript/main.js</span>
+              <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
+            </div>
+            <pre><code data-lang="js">scene.on('show', function() {
+  scene.animate().duration(700).delay(0).on('end', function() {
+    scene.models.bg.setDrawOrder(1001).animate().duration(500).alpha(0.6);
+    scene.models.videoPlane.setDrawOrder(1005).animate().duration(500).alpha(1);
+    scene.models.skipBtn.setDrawOrder(1004).animate().duration(500).alpha(1);
+    scene.models.videoPlane.playVideo('ff_vid_final.mp4', 'ff_audio_final.ogg', false, false, false);
+  });
+
+  scene.models.videoPlane.on('videoTextureEnd', function() {
+    if (scene.videoIsPlaying) {
+      scene.models.videoPlane.animate().duration(100).alpha(0);
+      scene.models.bg.animate().duration(100).alpha(0);
+      scene.models.skipBtn.setHidden(true);
+      scene.launchHTML();
+    }
+  });
+});
+
+// Seamless handoff from native AR video into interactive HTML5 game overlay
+scene.launchHTML = function() {
+  blipp.setHTMLInteractive(true);
+  if (scene.myOverlay) {
+    blipp.closeHTML();
+  } else {
+    var baseURL = "https://cust-solution.blippar.com/mrs-freshlys/frontend/build/";
+    var url = baseURL + "?udid=" + blipp.getSystem().getUniqueId();
+    blipp.overlayHTML(url, true, true, '');
+    blipp.setTracking(false);
+  }
+  scene.myOverlay = !scene.myOverlay;
+};</code></pre>
+          </div>
+        </article>
+
+        <!-- 05. FX Legion -->
+        <article class="details-card" id="fx-legion">
+          <div class="project-head">
+            <div>
+              <span class="section-eyebrow">Project 05 · 360&deg; Gyroscope Spheres &amp; Multi-City Murals</span>
+              <h2>FX "Legion" AR Street Murals</h2>
+            </div>
+            <div class="project-head-meta">
+              <span class="mono-tag">us_fx_legion</span>
+              <span class="mono-tag">49 Commits • BlippJS</span>
+            </div>
+          </div>
+          <div class="how-grid">
+            <div class="callout-box">
+              <strong>What the Project Does</strong>
+              Large-scale outdoor AR street murals painted across NYC (Bleecker St, Brooklyn), LA, Chicago, and SF for FX's X-Men series <em>Legion</em>. Scanning the murals triggered floating 3D purple shards, a 360&deg; gyroscopic lightning sphere, video sequences, and an AR photoshare mode.
+            </div>
+            <div class="callout-box">
+              <strong>How the Code Works</strong>
+              <code>main.js</code> wires modular sub-scenes (<code>photoshare.js</code>, <code>buttonLights.js</code>, <code>shardsOnly.js</code>, <code>gyro.lib.js</code>). On <code>scene.on('show')</code> it launches the looping lightning video texture on the 360&deg; gyro sphere and staggers 3D shard fade-ins by 5.3 seconds; on <code>scene.on('track')</code> it applies platform-specific coordinate scaling (<code>0.55</code> Android multiplier) so 3D overlays align identically on both iOS and Android cameras.
+            </div>
+          </div>
+          <div class="code-window">
+            <div class="code-bar">
+              <span>us_fx_legion/blipp/javascript/main.js</span>
+              <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
+            </div>
+            <pre><code data-lang="js">var gyro     = blipp.getSensor().getGyro();
+var platform = blipp.getSystem().getPlatform();
+
+// Modular scene composition: photoshare, lit buttons, and 3D shard meshes
+var photoshare = require('./photoshare.js').initialise(scene, sW, sH, mW, mH, blipp);
+var buttons    = require('./buttonLights.js').addButtons(scene, sW, sH, mW, mH, blipp);
+var shards     = require('./shardsOnly.js').addShards(scene, sW, sH, mW, mH);
+
+scene.on('show', function() {
+  scene.SphereFX.setHidden(false);
+  scene.SphereLightning.setHidden(false);
+  scene.SphereBlack.setHidden(false);
+
+  scene.playMuralVideo();
+  scene.playShards();
+  scene.shardsGrp1.forEach(function(group) {
+    utils.fadeInAllDescendantsWithDelay(group, 5300, 200);
+  });
+  // Map looping lightning video directly onto the 360-degree gyro sphere
+  scene.SphereLightning.playVideo('video_lightning_4.mp4', '', true, false, false);
+});
+
+// Platform-aware 3D coordinate calibration when mural marker locks on
+scene.on('track', function() {
+  var TransA = [-0.2284 * sW,  0.0520 * sH, (0.1671 * sH) * 0.8];
+  var TransB = [ 0.1647 * sW,  0.0336 * sH, (0.1681 * sH) * 0.8];
+  var TransC = [ 0.0125 * sW, -0.0822 * sH, (0.2010 * sH) * 0.8];
+
+  if (platform === 'ANDROID') {
+    TransA = [(-0.2284 * sW) * 0.55, ( 0.0520 * sH) * 0.55, (0.1671 * sH) * 0.5];
+    TransB = [( 0.1647 * sW) * 0.55, ( 0.0336 * sH) * 0.55, (0.1681 * sH) * 0.5];
+    TransC = [( 0.0125 * sW) * 0.55, (-0.0822 * sH) * 0.55, (0.2010 * sH) * 0.5];
+  }
+});</code></pre>
+          </div>
+        </article>
+
+        <!-- 06. Ariana Grande ARI Perfume -->
+        <article class="details-card" id="ariana-grande">
+          <div class="project-head">
+            <div>
+              <span class="section-eyebrow">Project 06 · Spotify API Player &amp; AR Camera Photoshare</span>
+              <h2>Ariana Grande "ARI" Perfume AR</h2>
+            </div>
+            <div class="project-head-meta">
+              <span class="mono-tag">ariana-grande</span>
+              <span class="mono-tag">36 Commits • BlippBasic</span>
+            </div>
+          </div>
+          <div class="how-grid">
+            <div class="callout-box">
+              <strong>What the Project Does</strong>
+              Turned physical ARI by Ariana Grande fragrance packaging into a 3D bottle reveal with sparkle particles, swipeable product wishlist panels, a front/back camera AR selfie photoshare flow, and an embedded Spotify playlist player with live album art and 30-second audio previews.
+            </div>
+            <div class="callout-box">
+              <strong>How the Code Works</strong>
+              Authored across modular BlippBasic files (<code>repositioned.blp</code>, <code>ariPhotoshare.blp</code>, <code>ariWishshare.blp</code>, <code>arianaSpotify.blp</code>). Handles device-specific peel scaling (<code>iPad</code> vs <code>WINPHONE</code>), toggles front/rear cameras with timed UI hiding during photo capture, and dynamically renders Spotify song titles onto 512&times;128 PNG textures at runtime.
+            </div>
+          </div>
+          <div class="code-window">
+            <div class="code-bar">
+              <span>ariana-grande/assets/repositioned/_src/repositioned.blp &amp; ariPhotoshare.blp</span>
+              <span class="code-lang">BlippBasic (.blp)</span>
+            </div>
+            <pre><code data-lang="blippbasic">// Device-responsive peel scaling &amp; staggered clickable unlock on marker scan
+function onShow
+    if (system.device == "iPad")
+        set(peelParams,,[orient=portrait,scale=32,type=fit,dy=-25,dx=0]);
+        set(muteBtn.scaleFactor,,iPadMuteBtn);
+    end
+    if (system.platform == "WINPHONE")
+        set(peelParams,,[orient=portrait,scale=45,type=fit,dy=-25,dx=0]);
+        hide(muteBtn);
+        iamWindows = 1;
+    end
+
+    telemetry({{blippID}}, "A marker has been scanned");
+    call(animaterepositioned);
+    set(buyNowBtnGEO.clickable,8000,yes);
+    set(takePhotoBtnGEO.clickable,8000,yes);
+    bindAnimation(FadeIn, ariPhotoPlane, 1500);
+end
+
+// AR Photoshare shutter &amp; front/back camera toggle
+model shutterBtn : SS
+    function onClick
+        telemetry({{blippID}}, "User took a picture with Ariana");
+        hide(cameraBtnGrp);
+        call(takePhoto, 0.3);
+        show(cameraBtnGrp, 600);
+    end
+end
+
+model reverseBtn : SS
+    function onClick
+        switch
+            case (cameraState == 0)
+                camera(back);
+                cameraState = 1;
+            end
+            case (cameraState == 1)
+                camera(front);
+                cameraState = 0;
+            end
+        end
+    end
+end</code></pre>
+          </div>
+          <div class="project-footer-links">
+            <a class="project-link project-link-primary" href="./ariana-grande-ar.html">View Full Ariana Grande Case Study, Video Demo &amp; Spotify API Code &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 07. pinchZoom 3D Touch Library -->
+        <article class="details-card" id="pinch-zoom">
+          <div class="project-head">
+            <div>
+              <span class="section-eyebrow">Project 07 · Reusable 3D Multi-Touch Gesture Engine</span>
+              <h2><code>pinchZoom</code> — 3D Rotate &amp; Pinch-to-Scale Library</h2>
+            </div>
+            <div class="project-head-meta">
+              <span class="mono-tag">pinchZoom</span>
+              <span class="mono-tag">31/31 Commits (100% Mine) • BlippJS</span>
+            </div>
+          </div>
+          <div class="how-grid">
+            <div class="callout-box">
+              <strong>What the Project Does</strong>
+              A standalone, reusable JavaScript touch-gesture library I wrote from scratch for Blippar's 3D AR SDK—and later imported directly into production campaigns like Orville Redenbacher &times; Wonder Woman so users could rotate and resize 3D AR stickers smoothly.
+            </div>
+            <div class="callout-box">
+              <strong>How the Code Works</strong>
+              Tracks active touch IDs on <code>touchStart</code>, <code>touchMove</code>, and <code>touchEnd</code>. One finger maps screen X/Y deltas to global 3D X/Y rotation (<code>setGlobalRotationX</code>/<code>Y</code>); two fingers compute the Euclidean distance (<code>Math.sqrt(dx^2 + dy^2)</code>) between touch points each frame, scale the model proportionally, and clamp bounds between <code>0.3x</code> and <code>3.75x</code> of its initial scale via <code>clampThis()</code>.
+            </div>
+          </div>
+          <div class="code-window">
+            <div class="code-bar">
+              <span>pinchZoom/blipp/javascript/pinch.js</span>
               <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
             </div>
             <pre><code data-lang="js">var minClampVal = 0.3;   // minimum scalable size for 3D model
@@ -293,44 +700,38 @@ function clampThis(scene, myModelScale) {
   return myModelScale[0] &lt;= min ? min : myModelScale[0] &gt;= max ? max : myModelScale[0];
 }</code></pre>
           </div>
+        </article>
 
-          <div class="two-col">
-            <div class="code-window">
-              <div class="code-bar">
-                <span>us_colgate_1605_minions/.../brushtimer.js</span>
-                <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
-              </div>
-              <pre><code data-lang="js">// Tune face-tracking jitter cutoff filters
-blipp.getMarker().setPeelable(false);
-blipp.addMarker('basicface1').setPeelable(false);
-blipp.getMarker().setTranslationCutoffFrequency([4, 4, 4]);
-blipp.getMarker().setRotationCutoffFrequency([1, 5, 1]);
-
-exports.init = function(sceneObj, sW, sH, viewsEnumObj, profilesRef, uiModels) {
-  scene = sceneObj;
-  scene.addRequiredAssets([
-    'particles_bubble.png', 'particles_smile.png',
-    'particles_tooth.png',  'particles_star1.png'
-  ]);
-  blipp.setFacetracking('standard');
-  scene.faceMarker = scene.getMarkerSpace('basicface1');
-
-  // 120-second interactive AR brushing clock
-  brushTimerModels = defineModels(scene, sW, sH);
-  TIMER.init(scene, 120, brushTimerModels.clock, true);
-  addEvents();
-  return brushTimerModels;
-};</code></pre>
+        <!-- 08. M&M's Times Square ARcade -->
+        <article class="details-card" id="mms-arcade">
+          <div class="project-head">
+            <div>
+              <span class="section-eyebrow">Project 08 · Playable Mobile AR Arcade Game</span>
+              <h2>M&amp;M's Times Square Interactive "ARcade"</h2>
             </div>
-
-            <div class="code-window">
-              <div class="code-bar">
-                <span>us_mms_timessquare_2017/.../smashGameElements.js</span>
-                <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
-              </div>
-              <pre><code data-lang="js">// Procedural caramel-drop arcade sprite spawner
+            <div class="project-head-meta">
+              <span class="mono-tag">us_mms_timessquare_2017</span>
+              <span class="mono-tag">19 Commits • BlippJS</span>
+            </div>
+          </div>
+          <div class="how-grid">
+            <div class="callout-box">
+              <strong>What the Project Does</strong>
+              Shorty Awards Finalist campaign turning Times Square billboards and retail M&amp;M's Caramel packs into scannable computer-vision triggers for playable retro AR arcade games. I built the "Smash" caramel-drop mini-game and configured billboard marker tracking (<code>addMarker</code>/<code>activateMarker</code>).
+            </div>
+            <div class="callout-box">
+              <strong>How the Code Works</strong>
+              <code>smashGameElements.js</code> procedurally spawns falling M&amp;M's and Caramel sprites across randomized X coordinates, attaches dual-state textures (character art &rarr; <code>+10</code> / <code>-10</code> score popups on tap), drives drop animations and tap scoring, and cleanly disables/fades all active sprites when the 45-second timer expires.
+            </div>
+          </div>
+          <div class="code-window">
+            <div class="code-bar">
+              <span>us_mms_timessquare_2017/blipp/javascript/smashGameElements.js</span>
+              <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
+            </div>
+            <pre><code data-lang="js">// Procedurally spawn falling Caramel targets with tap-to-score (+10) texture swap
 exports.releaseCaramelGuy = function(scene, parent) {
-  var randX = (Math.random() &lt; 0.5 ? -1 : 1) *
+  var randXStart = (Math.random() &lt; 0.5 ? -1 : 1) *
     Math.floor(Math.random() * (sWidth / 2) * 0.7);
 
   var caramelTextures = [
@@ -338,130 +739,118 @@ exports.releaseCaramelGuy = function(scene, parent) {
     ['SSgameCaramelChar2.jpg', 'SSgameCaramelChar2-A.jpg'],
     ['SSgameCaramelChar3.jpg', 'SSgameCaramelChar3-A.jpg']
   ];
-  var randTex = caramelTextures[Math.floor(Math.random() * 3)];
+  var randCaramelTexture = caramelTextures[Math.floor(Math.random() * 3)];
 
-  var caramelSprite = parent.addSprite()
-    .setTranslation(randX, sHeight / 2, 3)
-    .setScaleX(sHeight * 0.17).setScaleY(sHeight * 0.17)
-    .setTextures([randTex, ['SSgameplus10.jpg', 'SSgameplus10-A.jpg']])
-    .setActiveTexture(0).setType('phantom')
-    .setAlpha(0).setClickable(true);
+  var gameCaramelGuy = parent.addSprite()
+    .setTranslation(randXStart, sHeight / 2, 3)
+    .setScaleX(sHeight * 0.17)
+    .setScaleY(sHeight * 0.17)
+    .setTextures([
+      randCaramelTexture,
+      ['SSgameplus10.jpg', 'SSgameplus10-A.jpg']
+    ])
+    .setActiveTexture(0)
+    .setType('phantom')
+    .setAlpha(0)
+    .setClickable(true);
 
   parent.animate().delay(0).duration(50).on('end', function() {
-    dropAnimation(caramelSprite);
-    characterTapped(scene, parent, caramelSprite, 1);
+    dropAnimation(gameCaramelGuy);
+    characterTapped(scene, parent, gameCaramelGuy, 1);
+  });
+};
+
+// Cleanly lock input and fade out remaining sprites on game end
+exports.finalizeCharacters = function(node) {
+  node.applyToDescendants('setClickable', false);
+  node.getChildren().forEach(function(child) {
+    child.animate().delay(0).duration(200).alpha(0);
   });
 };</code></pre>
-            </div>
+          </div>
+          <div class="project-footer-links">
+            <a class="project-link project-link-primary" href="./mms-times-square-arcade.html">View M&amp;M's Times Square Case Study, Video &amp; Press &rarr;</a>
           </div>
         </article>
 
-        <!-- Real BlippBasic Code Snippets -->
-        <article class="details-card">
-          <span class="section-eyebrow">BlippBasic (.blp) · 2015–2016</span>
-          <h2>Hand-Coded BlippBasic Source Snippets</h2>
-          <p class="card-lead">
-            Earlier Blippar campaigns authored in BlippBasic (compiled to XML <code>.plist</code>) demonstrating cross-device peel scaling, front/back AR camera switching, and multi-marker 3D scene routing.
-          </p>
-
-          <div class="two-col">
-            <div class="code-window">
-              <div class="code-bar">
-                <span>ariana-grande/.../repositioned.blp &amp; ariPhotoshare.blp</span>
-                <span class="code-lang">BlippBasic (.blp)</span>
-              </div>
-              <pre><code data-lang="blippbasic">// Device-responsive peel scaling &amp; telemetry on marker scan
-function onShow
-    if (system.device == "iPad")
-        set(peelParams,,[orient=portrait,scale=32,type=fit,dy=-25,dx=0]);
-        set(muteBtn.scaleFactor,,iPadMuteBtn);
-    end
-    if (system.platform == "WINPHONE")
-        set(peelParams,,[orient=portrait,scale=45,type=fit,dy=-25,dx=0]);
-        hide(muteBtn);
-        iamWindows = 1;
-    end
-
-    telemetry({{blippID}}, "A marker has been scanned");
-    call(animaterepositioned);
-    bindAnimation(FadeIn, ariPhotoPlane, 1500);
-end
-
-// AR Photoshare front/back camera toggle
-model reverseBtn : SS
-    function onClick
-        switch
-            case (cameraState == 0)
-                camera(back);
-                cameraState = 1;
-            end
-            case (cameraState == 1)
-                camera(front);
-                cameraState = 0;
-            end
-        end
-    end
-end</code></pre>
+        <!-- 09. General Mills Spider-Man -->
+        <article class="details-card" id="spider-man">
+          <div class="project-head">
+            <div>
+              <span class="section-eyebrow">Project 09 · Event-Driven AR Combat UI</span>
+              <h2>General Mills Spider-Man AR Game</h2>
             </div>
-
-            <div class="code-window">
-              <div class="code-bar">
-                <span>us_general-mills_go-gurt-_1510_star-wars/.../starWarsGoGurt.blp</span>
-                <span class="code-lang">BlippBasic (.blp)</span>
-              </div>
-              <pre><code data-lang="blippbasic">blipp starWarsGoGurt
-    peel = yes;
-    peelParams = orient=portrait,scale=58,type=fit,dy=0,dx=0;
-    trackerCloseMode = clear;
-
-    // Touch-drag delta state for interactive 3D rotation
-    var x = 0; var y = 0;
-    var changex = 0; var changey = 0;
-
-    scene default
-        include "library/classes.lib.blp"
-        include "library/easing.lib.blp"
-        include "library/math.inc.blp"
-        include "library/animations.lib.blp"
-
-        // Dynamic marker detection + 8-character 3D rotation rig
-        var whichMarker = marker.name;
-        var parentCubeRotate[] = [
-            "c3poParentCube", "phasmaParentCube",
-            "pdParentCubee",  "finnParentCube",
-            "mFalconParentCube", "BB8ParentCube",
-            "kyloParentCube", "areyParentCube"
-        ];
-
-        animation FadeInFast
-            type = fade; start = 0; stop = 1; speed = 0.002;
-            function onStart
-                show();
-            end
-        end</code></pre>
+            <div class="project-head-meta">
+              <span class="mono-tag">us_generalmills_1610_spiderman</span>
+              <span class="mono-tag">19 Commits • BlippJS</span>
             </div>
+          </div>
+          <div class="how-grid">
+            <div class="callout-box">
+              <strong>What the Project Does</strong>
+              Interactive Spider-Man: Homecoming cereal-box AR combat game where players battled Vulture across Queens, bank, and high-school environments using touch-driven attack, dodge, and special-attack controls.
+            </div>
+            <div class="callout-box">
+              <strong>How the Code Works</strong>
+              <code>ui.js</code> manages combat controls, health-bar texture states, pause/unpause event emission (<code>controller.emit</code>), animated button cooldowns (2.5-second disable/fade lockout), a 1-second interval countdown overlay, and responsive iPad screen layout fixes for dodge/attack buttons.
+            </div>
+          </div>
+          <div class="code-window">
+            <div class="code-bar">
+              <span>us_generalmills_1610_spiderman/blipp/javascript/ui.js</span>
+              <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
+            </div>
+            <pre><code data-lang="js">// Animated 2.5s cooldown lockout for combat controller buttons
+exports.disableGameBtns = function() {
+  gameControllerButtons.forEach(function(btn) {
+    ANIM_LIB.fade(btn, 250, 0.5, 0).on('start', function() {
+      btn.setClickable(false);
+    });
+    ANIM_LIB.fade(btn, 250, 1, 2500).on('end', function() {
+      btn.setClickable(true);
+    });
+  });
+};
+
+// Pre-round countdown overlay emitting state event to main game controller
+exports.startCountDown = function(menu, timer, controller) {
+  ANIM_LIB.fadeIn(menu.countDown, 1000);
+  var flag = true;
+  var countTimer = setInterval(function() {
+    if (flag) {
+      if (timer > -1) {
+        menu.countDown.setActiveTexture(timer);
+        timer--;
+      } else {
+        flag = false;
+        try { clearInterval(countTimer); } catch (err) { console.log('unable to stop timer'); }
+        ANIM_LIB.fadeOut(menu.countDown, 750);
+        controller.emit('countDownFinished');
+      }
+    }
+  }, 1000);
+};</code></pre>
           </div>
         </article>
 
-        <!-- R&D Prototypes & Strict Dev vs QA Separation -->
+        <!-- Additional Repos & Strict Dev vs QA Separation -->
         <article class="details-card">
-          <h2>Git-Verified Dev vs. QA-Only Separation</h2>
+          <h2>Additional Coded Repos &amp; QA-Only Separation</h2>
           <div class="two-col">
             <div>
-              <h3 style="margin: 0 0 10px; font-size: 1.05rem;">Additional Prototypes &amp; Solo Repos Coded</h3>
+              <h3 style="margin: 0 0 10px; font-size: 1.05rem;">Additional Prototypes &amp; Smaller Dev Repos</h3>
               <ul class="details-list">
-                <li><strong>Touch &amp; AR Prototypes:</strong> <code>pinchZoom</code> (31/31), <code>akira</code> (7/7), <code>default_facetracking</code> (2/2), <code>3D Sphere Gyro (myGyro)</code>, <code>custom-solutions-us-campaigns</code> (10/35).</li>
-                <li><strong>Smaller Campaign Dev Commits:</strong> <code>US_COMICONNYC2016_POSTCARD</code> (9/9), <code>us_frito_lay_cracker_jack_1705_2017</code> (7/7), <code>us_purina_proplan_winter2016</code> (6/41), <code>us_mindshare_jlr</code> (2/2).</li>
-                <li><strong>Bot &amp; Tooling Experiments:</strong> <code>fb_bot_tut</code> (2/2), <code>lens-giffy</code> (2), <code>bielbot</code> (1).</li>
+                <li><strong>Solo / Campaign Dev Commits:</strong> <code>custom-solutions-us-campaigns</code> (10), <code>us_ge_services_group_1508_catalogue_phase_ii</code> (10), <code>US_COMICONNYC2016_POSTCARD</code> (9/9), <code>US_Deloitte_On-boarding</code> (8), <code>akira</code> (7/7), <code>us_frito_lay_cracker_jack_1705_2017</code> (7/7), <code>us_purina_proplan_winter2016</code> (6), <code>us_covergirl_1510_star-wars_phase02</code> (5).</li>
+                <li><strong>R&amp;D Prototypes:</strong> <code>3D Sphere Gyro (myGyro)</code>, <code>default_facetracking</code> (2/2), <code>us_mindshare_jlr</code> (2/2), <code>fb_bot_tut</code> (2/2), <code>lens-giffy</code> (2).</li>
               </ul>
             </div>
             <div>
               <h3 style="margin: 0 0 10px; font-size: 1.05rem;">QA-Only Brand Campaigns (Zero Dev Commits)</h3>
               <p style="margin: 0 0 10px; font-size: 0.9rem; color: var(--ink-secondary);">
-                Earlier at Blippar (Mar 2015 – Mar 2016), I served strictly as <strong>QA Engineer</strong>—building NY's pre-sales image-recognition grading system and testing campaigns without writing production code:
+                Earlier at Blippar (Mar 2015 – Mar 2016), I served strictly as <strong>QA Engineer</strong>—building NY's pre-sales image-recognition grading system (adopted by London HQ) and testing campaigns without writing production code:
               </p>
               <p style="margin: 0; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
-                Porsche (<code>us_porsche_js_summer_2016</code>) · Kellogg's March Madness (1 minor commit / QA lead) · Hellmann's · Kimberly-Clark · General Mills / Knorr / Beam / Deloitte / Heineken / Hennessy / McDonald's / Quaker Oats (QA &amp; marker testing).
+                Porsche (<code>us_porsche_js_summer_2016</code>) · Kellogg's March Madness · Hellmann's · Kimberly-Clark · Knorr · Barilla · Beam · Heineken · Hennessy · McDonald's · Quaker Oats.
               </p>
             </div>
           </div>
