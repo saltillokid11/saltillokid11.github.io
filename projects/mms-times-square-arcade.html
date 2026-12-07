@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M&amp;M's Times Square Interactive 'ARcade' — Tanner Lancaster</title>
+  <meta name="description" content="Interactive 3D Augmented Reality arcade game built in JavaScript on Blippar's SDK—turning Times Square billboards and M&amp;M's Caramel packs into scannable markers." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF6B4A'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='34' fill='white'%3ET%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .case-hero {
+      padding: 56px 0 36px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 24px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--coral-dark);
+      border-color: var(--coral);
+      transform: translateX(-2px);
+    }
+
+    .case-title {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 10px 0 18px;
+    }
+
+    .case-lead {
+      font-size: 1.1rem;
+      color: var(--ink-secondary);
+      max-width: 740px;
+      margin: 0 0 24px;
+    }
+
+    .case-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .case-section {
+      padding: 28px 0 44px;
+    }
+
+    .showcase-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+      align-items: stretch;
+    }
+
+    .media-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1.18rem;
+    }
+
+    .video-stage {
+      background: #111;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .video-stage video {
+      width: 100%;
+      max-height: 520px;
+      display: block;
+      background: #111;
+    }
+
+    .article-stage {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .article-stage img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .panel-note {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .panel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--surface-soft);
+    }
+
+    .details-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 32px;
+    }
+
+    .details-card h2 {
+      margin: 0 0 16px;
+      font-size: 1.35rem;
+    }
+
+    .details-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 12px;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+    }
+
+    .details-list strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 860px) {
+      .showcase-split {
+        grid-template-columns: 1fr;
+      }
+
+      .details-card,
+      .media-panel {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-coral"></div>
+    <div class="blob blob-sky"></div>
+    <div class="blob blob-mint"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="Back to Tanner Lancaster home">
+        <span class="brand-mark">TL.</span>
+        <span class="brand-name">Tanner Lancaster</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#showcase">In the Wild</a>
+        <a href="../index.html#journey">Journey</a>
+        <a href="../index.html#contact" class="nav-cta">Say Hi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#showcase" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Back to Portfolio</span>
+        </a>
+
+        <div>
+          <span class="section-eyebrow">Blippar × Mars · Augmented Reality Development</span>
+          <h1 class="case-title">M&amp;M's Times Square Interactive "ARcade"</h1>
+          <p class="case-lead">
+            Turned physical Times Square billboards and M&amp;M's Caramel packs nationwide into scannable computer-vision AR markers launching an interactive 3D retro arcade game inside the Blippar mobile app.
+          </p>
+
+          <div class="case-meta-row">
+            <span class="fact-pill">🕹️ 3D AR Arcade Game (JavaScript)</span>
+            <span class="fact-pill">🏙️ Times Square Live Activation</span>
+            <span class="fact-pill">🏆 Shorty Awards Finalist</span>
+            <span class="fact-pill">🗓️ May 2017</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <div class="showcase-split">
+          <article class="media-panel">
+            <div class="panel-header">
+              <h2>Times Square Campaign Video</h2>
+              <span class="mono-tag">@mmschocolate • Archived MP4</span>
+            </div>
+            <div class="video-stage">
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="../assets/showcase/mms-arcade/video-poster.jpg">
+                <source src="../assets/showcase/mms-arcade/mms-times-square-arcade.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video playback.
+              </video>
+            </div>
+            <p class="panel-note">
+              Official M&amp;M's launch video from the Times Square #UnsquareCaramel takeover—archived locally so it plays reliably even after older press embeds expired.
+            </p>
+            <div class="panel-links">
+              <a class="project-link" href="https://x.com/mmschocolate/status/862792753742319616" target="_blank" rel="noopener noreferrer">
+                <span>Original X Post</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="media-panel">
+            <div class="panel-header">
+              <h2>Press Coverage &amp; Awards</h2>
+              <span class="mono-tag">Marketing Dive • May 2017</span>
+            </div>
+            <a class="article-stage" href="https://www.marketingdive.com/news/mms-turns-times-square-into-an-interactive-arcade-for-new-flavor/442574/" target="_blank" rel="noopener noreferrer" aria-label="Read Marketing Dive article">
+              <img src="../assets/showcase/mms-times-square-arcade.png" alt="Marketing Dive article: M&M's turns Times Square into an interactive ARcade for new flavor" />
+            </a>
+            <p class="panel-note">
+              Featured in Marketing Dive and recognized at the 10th Annual Shorty Awards for turning outdoor Times Square billboards and retail candy packs into playable mobile AR games.
+            </p>
+            <div class="panel-links">
+              <a class="project-link" href="https://www.marketingdive.com/news/mms-turns-times-square-into-an-interactive-arcade-for-new-flavor/442574/" target="_blank" rel="noopener noreferrer">
+                <span>Read Marketing Dive Article</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+              <a class="project-link" href="https://shortyawards.com/10th/mms-caramel-launch-3" target="_blank" rel="noopener noreferrer">
+                <span>Shorty Awards Entry</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <article class="details-card">
+          <h2>What I Built</h2>
+          <ul class="details-list">
+            <li><strong>Interactive 3D ARcade Development:</strong> Coded the mobile AR experience in JavaScript using Blippar's internal AR framework, transforming physical Times Square billboards and M&amp;M's Caramel bags into scannable computer-vision triggers for the 3D arcade game.</li>
+            <li><strong>Core SDK Root Cause Analysis:</strong> Diagnosed underlying math and resolution tracking bugs in Blippar's internal AR SDK and partnered directly with source-code engineers to ship fixes ahead of the live event.</li>
+            <li><strong>Live-Event Delivery:</strong> Engineered and validated performance, touch responsiveness, and outdoor lighting resilience across iOS and Android devices for an immovable Times Square launch date.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tanner Lancaster. Built to grow — one project at a time.</p>
+      <a href="../index.html#showcase" class="back-to-top">&larr; Back to In the Wild</a>
+    </div>
+  </footer>
+</body>
+</html>

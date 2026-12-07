@@ -322,20 +322,20 @@
       "title": "M&M's Times Square Interactive 'ARcade'",
       "organization": "Blippar × Mars",
       "year": "2017",
-      "mediaType": "News & Award",
+      "mediaType": "Video, News & Award",
       "accent": "amber",
-      "image": "./assets/showcase/mms-times-square-arcade.png",
+      "image": "./assets/showcase/mms-arcade/video-poster.jpg",
       "summary": "Converted physical Times Square billboards and M&M's Caramel packaging into scannable computer-vision AR markers launching an interactive 3D retro arcade game in the Blippar mobile app.",
       "links": [
+        {
+          "label": "Project Page & Video",
+          "url": "./projects/mms-times-square-arcade.html",
+          "icon": "external"
+        },
         {
           "label": "Marketing Dive Article",
           "url": "https://www.marketingdive.com/news/mms-turns-times-square-into-an-interactive-arcade-for-new-flavor/442574/",
           "icon": "newspaper"
-        },
-        {
-          "label": "Shorty Awards Entry",
-          "url": "https://shortyawards.com/10th/mms-caramel-launch-3",
-          "icon": "external"
         }
       ]
     },
@@ -364,15 +364,20 @@
       "title": "Orville Redenbacher's × Wonder Woman AR",
       "organization": "Blippar × Conagra / DC",
       "year": "2017",
-      "mediaType": "Campaign Showcase",
+      "mediaType": "AR Case Study & Video",
       "accent": "coral",
-      "image": "./assets/showcase/orville-wonder-woman-ar.png",
-      "summary": "Interactive movie tie-in allowing fans to scan Orville Redenbacher's popcorn boxes with Blippar to unlock a Wonder Woman augmented reality selfie experience, trailers, and recipes.",
+      "image": "./assets/showcase/orville-wonder-woman-ar/youtube-thumb.jpg",
+      "summary": "Interactive mobile AR movie tie-in built on Blippar's SDK—scanning Orville Redenbacher's popcorn boxes nationwide unlocked a Wonder Woman augmented reality selfie experience, trailers, and recipes.",
       "links": [
         {
-          "label": "Campaign Case Study",
-          "url": "http://www.henrikblix.com/orville-redenbachers",
-          "icon": "globe"
+          "label": "View Project Page",
+          "url": "./projects/orville-wonder-woman-ar.html",
+          "icon": "external"
+        },
+        {
+          "label": "Watch on YouTube",
+          "url": "https://www.youtube.com/watch?v=cRd1Maaduus",
+          "icon": "youtube"
         }
       ]
     },
