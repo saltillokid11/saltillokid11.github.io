@@ -510,7 +510,62 @@ if (!text.Contains(keysToSend))
           </div>
         </article>
 
-        <!-- Feature 5: Feature Coverage & CI Stabilization -->
+        <!-- Feature 5: Configuration-Driven Architecture (RunSettings & Admin XMLs) -->
+        <article class="details-card">
+          <div class="feature-header">
+            <div>
+              <span class="section-eyebrow">Feature 05 · Configuration-Driven Test Architecture</span>
+              <h2>Dynamic Web App &amp; Pipeline Control via <code>.RunSettings</code> &amp; Admin XML Configs</h2>
+            </div>
+            <span class="mono-tag">RunSettings/ • Configs/*.xml</span>
+          </div>
+
+          <div class="feature-problem">
+            <div class="callout-box">
+              <strong>How <code>.RunSettings</code> Drives the Framework</strong>
+              Swapping a single <code>.RunSettings</code> XML file reconfigured the entire test suite without touching C# code—toggling OS mode (<code>isLinux</code>), browser mode (<code>chrome</code> vs <code>headless</code>), Release vs. Debug JS provisioning (<code>environment</code>), SQLite/Scheduler ports, WebFarm cluster URLs, and AWS MySQL telemetry logging (<code>logTestDataToDB</code>).
+            </div>
+            <div class="callout-box">
+              <strong>Manipulating the Web App via <code>Configs/*.xml</code></strong>
+              Before each scenario, <code>Hooks.cs</code> injected the selected Exago Admin XML (e.g., <code>mssql.xml</code>, <code>mysql.xml</code>, <code>postgres.xml</code>, <code>oracle.xml</code>, <code>db2.xml</code>, <code>informix.xml</code>, <code>sqlite.xml</code>, <code>NorthwindHuge.xml</code>, <code>OnDataCombinedActivated.xml</code>) directly into the live app—and supported per-scenario <code>@CustomConfig=&lt;name&gt;</code> Gherkin tags to toggle feature flags on the fly.
+            </div>
+          </div>
+
+          <div class="code-window">
+            <div class="code-bar">
+              <span>RunSettings/Example.RunSettings — Runtime Parameter Matrix (Sanitized)</span>
+              <span class="code-lang">XML</span>
+            </div>
+            <pre><code data-lang="xml">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;RunSettings&gt;
+  &lt;!-- Runtime parameters controlling both the test runner and the Exago web app --&gt;
+  &lt;TestRunParameters&gt;
+    &lt;!-- Execution &amp; Browser Controls --&gt;
+    &lt;Parameter name="browser" value="headless" /&gt;             &lt;!-- 'chrome' or 'headless' --&gt;
+    &lt;Parameter name="isLinux" value="true" /&gt;                 &lt;!-- Linux/Mono vs. Windows IIS --&gt;
+    &lt;Parameter name="environment" value="jenkins" /&gt;          &lt;!-- 'jenkins', 'install', or 'source' --&gt;
+    &lt;Parameter name="maximizeWindow" value="true" /&gt;
+
+    &lt;!-- Exago Web App &amp; Database Backend Injection --&gt;
+    &lt;Parameter name="configfile" value="mssql.xml" /&gt;         &lt;!-- Swaps active DB &amp; Admin XML --&gt;
+    &lt;Parameter name="appPath" value="/opt/Exago/" /&gt;
+    &lt;Parameter name="appUrl" value="http://localhost/Exago/" /&gt;
+    &lt;Parameter name="apiPath" value="http://localhost/ExagoWebApi/" /&gt;
+    &lt;Parameter name="workingReportsDirectory" value="/tmp/AstroReports/" /&gt;
+    &lt;Parameter name="sqliteDB" value="/opt/Exago/NorthwindUnitTest.sqlite" /&gt;
+    &lt;Parameter name="schedulerPort" value="2001" /&gt;
+
+    &lt;!-- CI Telemetry &amp; AWS MySQL Known-Failures Gate --&gt;
+    &lt;Parameter name="logTestDataToDB" value="true" /&gt;
+    &lt;Parameter name="CIRunner" value="Jenkins" /&gt;
+    &lt;Parameter name="version" value="v2021.1" /&gt;
+    &lt;Parameter name="reportingDatabaseConnection" value="&lt;aws-mysql-conn-string&gt;" /&gt;
+  &lt;/TestRunParameters&gt;
+&lt;/RunSettings&gt;</code></pre>
+          </div>
+        </article>
+
+        <!-- Feature 6: Feature Coverage & CI Stabilization -->
         <article class="details-card">
           <h2>Feature Suites, Multi-DB Validation &amp; CI Stabilization</h2>
           <ul class="details-list">

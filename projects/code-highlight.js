@@ -160,6 +160,41 @@
     return out;
   }
 
+  function highlightXml(code) {
+    const tokenRegex =
+      /(<!--[\s\S]*?-->)|(<\?[\s\S]*?\?>)|(<\/?[A-Za-z_][A-Za-z0-9_:-]*)|(\/?>)|(\b[A-Za-z_][A-Za-z0-9_:-]*(?=\s*=))|("[^"]*")/g;
+
+    let out = "";
+    let lastIndex = 0;
+    let match;
+
+    while ((match = tokenRegex.exec(code)) !== null) {
+      if (match.index > lastIndex) {
+        out += escapeHtml(code.slice(lastIndex, match.index));
+      }
+
+      const [full, comment, pi, tag, closeTag, attr, val] = match;
+      if (comment || pi) {
+        out += `<span class="tok-comment">${escapeHtml(full)}</span>`;
+      } else if (tag || closeTag) {
+        out += `<span class="tok-keyword">${escapeHtml(full)}</span>`;
+      } else if (attr) {
+        out += `<span class="tok-func">${escapeHtml(attr)}</span>`;
+      } else if (val) {
+        out += `<span class="tok-string">${escapeHtml(val)}</span>`;
+      } else {
+        out += escapeHtml(full);
+      }
+
+      lastIndex = tokenRegex.lastIndex;
+    }
+
+    if (lastIndex < code.length) {
+      out += escapeHtml(code.slice(lastIndex));
+    }
+    return out;
+  }
+
   function highlightAll() {
     document.querySelectorAll("code[data-lang]").forEach((codeEl) => {
       if (codeEl.dataset.highlighted === "true") return;
@@ -174,6 +209,8 @@
         codeEl.innerHTML = highlightBlippBasic(raw);
       } else if (lang === "js" || lang === "javascript") {
         codeEl.innerHTML = highlightJavaScript(raw);
+      } else if (lang === "xml") {
+        codeEl.innerHTML = highlightXml(raw);
       }
       codeEl.dataset.highlighted = "true";
     });
