@@ -378,11 +378,14 @@
       card.className = `showcase-card accent-${accent} reveal`;
 
       const primaryUrl = item.links?.[0]?.url || "#";
+      const isExternalPrimary = /^https?:\/\//i.test(primaryUrl);
       const thumbLink = document.createElement("a");
       thumbLink.className = "showcase-thumb";
       thumbLink.href = primaryUrl;
-      thumbLink.target = "_blank";
-      thumbLink.rel = "noopener noreferrer";
+      if (isExternalPrimary) {
+        thumbLink.target = "_blank";
+        thumbLink.rel = "noopener noreferrer";
+      }
       thumbLink.setAttribute("aria-label", `Open ${item.title}`);
 
       const img = document.createElement("img");
@@ -425,8 +428,10 @@
         const a = document.createElement("a");
         a.className = "project-link";
         a.href = lnk.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
+        if (/^https?:\/\//i.test(lnk.url)) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
         a.innerHTML = `${ICONS[lnk.icon] || ICONS.external}<span></span>`;
         a.querySelector("span").textContent = lnk.label;
         linksWrap.appendChild(a);

@@ -377,18 +377,18 @@
       ]
     },
     {
-      "title": "Ariana Grande Perfume AR Experience",
+      "title": "Ariana Grande \"ARI\" Perfume AR Experience",
       "organization": "Blippar",
       "year": "2016–2017",
       "mediaType": "AR Case Study",
       "accent": "amber",
-      "image": "./assets/showcase/ariana-grande-ar.png",
-      "summary": "Interactive Blippar augmented reality experience for Ariana Grande's fragrance line, turning physical perfume packaging into a 3D experience with Spotify integration and custom AR photo sharing.",
+      "image": "./assets/showcase/ariana-grande-ar/bottle-ar.png",
+      "summary": "Coded an interactive mobile AR experience in JavaScript on Blippar's SDK—turning physical ARI perfume packaging into a 3D bottle reveal with Spotify integration, video, and custom AR photo sharing.",
       "links": [
         {
-          "label": "Project Showcase",
-          "url": "https://iamhermes.myportfolio.com/ariana-grande-perfume-ar",
-          "icon": "globe"
+          "label": "View Project Page & Demo",
+          "url": "./projects/ariana-grande-ar.html",
+          "icon": "external"
         }
       ]
     },
