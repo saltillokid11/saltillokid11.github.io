@@ -1,0 +1,193 @@
+{
+  "syncedAt": "2026-12-07T03:24:27.070Z",
+  "username": "saltillokid11",
+  "profile": {
+    "name": "Tanner Lancaster",
+    "publicRepos": 10,
+    "followers": 1,
+    "htmlUrl": "https://github.com/saltillokid11"
+  },
+  "currentlyWorkingOn": [
+    {
+      "name": "bash_profile",
+      "title": "Dotfiles & Terminal Setup",
+      "description": "My personal shell environment configuration featuring Vim + Janus setup and custom prompt theming for a comfortable daily terminal.",
+      "language": "Roff",
+      "stars": 0,
+      "pushedAt": "2026-12-07T03:15:50Z",
+      "htmlUrl": "https://github.com/saltillokid11/bash_profile",
+      "homepage": "",
+      "topics": [],
+      "latestCommit": {
+        "sha": "0a5d5c7",
+        "message": "updated local copy to latest",
+        "date": "2026-12-07T03:15:46Z",
+        "url": "https://github.com/saltillokid11/bash_profile/commit/0a5d5c745ad80009f829b140d8c4380669fae460"
+      }
+    },
+    {
+      "name": "ChokePoint",
+      "title": "ChokePoint — Inline Wi-Fi Network Emulator & PCAP Analyzer",
+      "description": "Turn a Raspberry Pi or Linux machine into an inline Wi-Fi Access Point for kernel-level network shaping (tc/netem), Wi-Fi blackout simulation, raw PCAP capture, and automated Markdown/PDF traffic analysis via a FastAPI Web UI.",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-07T02:17:16Z",
+      "htmlUrl": "https://github.com/saltillokid11/ChokePoint",
+      "homepage": "",
+      "topics": [],
+      "latestCommit": {
+        "sha": "d0f740a",
+        "message": "Add Web UI screenshots (dark & light mode) to README",
+        "date": "2026-12-07T02:17:14Z",
+        "url": "https://github.com/saltillokid11/ChokePoint/commit/d0f740aff666ce5a75c614c8ed4d5f3725fe05f8"
+      }
+    },
+    {
+      "name": "playwright_ai",
+      "title": "Playwright AI Test Framework",
+      "description": "A modern Playwright + TypeScript automation suite structured with Page Object Models, custom fixtures, and strict accessibility-first locator standards built to collaborate cleanly with AI coding agents.",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-07T01:51:41Z",
+      "htmlUrl": "https://github.com/saltillokid11/playwright_ai",
+      "homepage": "",
+      "topics": [],
+      "latestCommit": {
+        "sha": "75a3380",
+        "message": "added readme and updated scripts",
+        "date": "2026-12-07T01:51:38Z",
+        "url": "https://github.com/saltillokid11/playwright_ai/commit/75a3380824788d50d3bde327f3428026c97eee47"
+      }
+    },
+    {
+      "name": "soundtransitseeker",
+      "title": "Sound Transit Seeker",
+      "description": "let's see what we can do with the ferry and train",
+      "language": "",
+      "stars": 0,
+      "pushedAt": "2026-11-15T06:35:39Z",
+      "htmlUrl": "https://github.com/saltillokid11/soundtransitseeker",
+      "homepage": "",
+      "topics": [],
+      "latestCommit": {
+        "sha": "802fc2e",
+        "message": "added .gitignore",
+        "date": "2026-11-15T06:35:33Z",
+        "url": "https://github.com/saltillokid11/soundtransitseeker/commit/802fc2e5f94a895531af8f6d1d694db0a9e95b3b"
+      }
+    }
+  ],
+  "recentUpdates": [
+    {
+      "type": "Push",
+      "repo": "saltillokid11.github.io",
+      "fullRepo": "saltillokid11/saltillokid11.github.io",
+      "summary": "Pushed 1 commit",
+      "url": "https://github.com/saltillokid11/saltillokid11.github.io",
+      "createdAt": "2026-12-07T01:06:43Z"
+    },
+    {
+      "type": "Create",
+      "repo": "soundtransitseeker",
+      "fullRepo": "saltillokid11/soundtransitseeker",
+      "summary": "Created branch (main)",
+      "url": "https://github.com/saltillokid11/soundtransitseeker",
+      "createdAt": "2026-11-15T06:35:40Z"
+    },
+    {
+      "type": "PR",
+      "repo": "playwright_ai",
+      "fullRepo": "saltillokid11/playwright_ai",
+      "summary": "Merged PR: pull request",
+      "url": "https://github.com/saltillokid11/playwright_ai",
+      "createdAt": "2026-11-15T05:37:07Z"
+    },
+    {
+      "type": "Open Source",
+      "repo": "playwright_ai",
+      "fullRepo": "saltillokid11/playwright_ai",
+      "summary": "Open-sourced playwright_ai",
+      "url": "https://github.com/saltillokid11/playwright_ai",
+      "createdAt": "2026-11-15T05:22:20Z"
+    }
+  ],
+  "repos": [
+    {
+      "name": "bash_profile",
+      "description": "",
+      "language": "Roff",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-07T03:15:50Z",
+      "htmlUrl": "https://github.com/saltillokid11/bash_profile",
+      "homepage": "",
+      "topics": []
+    },
+    {
+      "name": "ChokePoint",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-07T02:17:16Z",
+      "htmlUrl": "https://github.com/saltillokid11/ChokePoint",
+      "homepage": "",
+      "topics": []
+    },
+    {
+      "name": "playwright_ai",
+      "description": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-07T01:51:41Z",
+      "htmlUrl": "https://github.com/saltillokid11/playwright_ai",
+      "homepage": "",
+      "topics": []
+    },
+    {
+      "name": "soundtransitseeker",
+      "description": "let's see what we can do with the ferry and train",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-11-15T06:35:39Z",
+      "htmlUrl": "https://github.com/saltillokid11/soundtransitseeker",
+      "homepage": "",
+      "topics": []
+    },
+    {
+      "name": "ytd",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2023-01-09T14:39:35Z",
+      "htmlUrl": "https://github.com/saltillokid11/ytd",
+      "homepage": "",
+      "topics": []
+    },
+    {
+      "name": "thingstoknow",
+      "description": "",
+      "language": "Pug",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2021-12-12T04:32:19Z",
+      "htmlUrl": "https://github.com/saltillokid11/thingstoknow",
+      "homepage": "",
+      "topics": []
+    },
+    {
+      "name": "DirectoryCompare",
+      "description": "",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2021-06-01T17:35:25Z",
+      "htmlUrl": "https://github.com/saltillokid11/DirectoryCompare",
+      "homepage": "",
+      "topics": []
+    }
+  ]
+}

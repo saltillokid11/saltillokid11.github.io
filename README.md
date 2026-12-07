@@ -4,7 +4,11 @@ A bright, airy, zero-build personal website & living portfolio designed to grow 
 
 ## Project Structure
 
-- `data.json` — **The only file you need to edit** to update your bio, "Right Now" status, accomplishments, projects, timeline, and skills.
+- `data.json` — **The main file to edit** for your bio, "Right Now" status, accomplishments, projects, featured work showcase, timeline, and skills.
+- `github-activity.json` — Auto-generated daily by `.github/workflows/sync-github.yml` with your latest public repos, commits, and recent GitHub activity.
+- `scripts/sync-github.mjs` — Zero-dependency Node.js script that syncs GitHub repos & activity without overwriting your hand-curated project details.
+- `.github/workflows/sync-github.yml` — Scheduled daily GitHub Action (plus manual `workflow_dispatch` trigger) that runs the sync and commits updates automatically.
+- `assets/showcase/` — Screenshots for featured work, press articles, case studies, and demos.
 - `index.html` — Page layout & semantic structure.
 - `styles.css` — Bright, airy, responsive styling.
 - `app.js` — Renders everything from `data.json` + handles category filters, copy-to-clipboard, and live GitHub repo lookup.

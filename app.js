@@ -10,6 +10,12 @@
       '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
     external:
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
+    globe:
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
+    youtube:
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>',
+    newspaper:
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>',
     sparkles:
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>',
     compass:
@@ -227,7 +233,9 @@
 
       const year = document.createElement("span");
       year.className = "project-year";
-      year.textContent = project.year || "";
+      const metaParts = [project.year || ""];
+      if (project.stars > 0) metaParts.push(`★ ${project.stars}`);
+      year.textContent = metaParts.filter(Boolean).join(" • ");
 
       top.append(status, year);
 
@@ -271,6 +279,161 @@
       }
 
       card.append(top, h3, desc, tagsWrap, linksWrap);
+      grid.appendChild(card);
+    });
+  }
+
+  function formatShortDate(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function renderGithubActivity(activity) {
+    const wrap = $("github-activity-wrap");
+    const workingList = $("github-working-list");
+    const updatesWrap = $("github-updates-wrap");
+    const updatesList = $("github-updates-list");
+    const syncedTag = $("github-synced-at");
+    if (!wrap || !workingList || !activity) return;
+
+    if (syncedTag && activity.syncedAt) {
+      syncedTag.textContent = `Synced ${formatShortDate(activity.syncedAt)}`;
+      syncedTag.hidden = false;
+    }
+
+    const activeRepos = activity.currentlyWorkingOn || [];
+    workingList.innerHTML = "";
+    activeRepos.slice(0, 3).forEach((repo) => {
+      const card = document.createElement("a");
+      card.className = "gh-mini-card";
+      card.href = repo.htmlUrl;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+
+      const title = document.createElement("strong");
+      title.textContent = repo.name;
+
+      const desc = document.createElement("span");
+      desc.textContent =
+        repo.latestCommit?.message
+          ? `Latest: ${repo.latestCommit.message}`
+          : repo.description || "Public repository on GitHub";
+
+      const meta = document.createElement("div");
+      meta.className = "gh-mini-meta";
+      const updated = formatShortDate(repo.pushedAt);
+      meta.textContent = [
+        repo.language,
+        repo.stars > 0 ? `★ ${repo.stars}` : "",
+        updated ? `Pushed ${updated}` : "",
+      ]
+        .filter(Boolean)
+        .join(" • ");
+
+      card.append(title, desc, meta);
+      workingList.appendChild(card);
+    });
+
+    const updates = activity.recentUpdates || [];
+    if (updatesWrap && updatesList && updates.length > 0) {
+      updatesList.innerHTML = "";
+      updates.slice(0, 5).forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "activity-item";
+
+        const badge = document.createElement("span");
+        badge.className = "activity-type";
+        badge.textContent = item.type;
+
+        const link = document.createElement("a");
+        link.className = "activity-link";
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = `${item.repo} — ${item.summary}`;
+
+        const date = document.createElement("span");
+        date.className = "activity-date";
+        date.textContent = formatShortDate(item.createdAt);
+
+        li.append(badge, link, date);
+        updatesList.appendChild(li);
+      });
+      updatesWrap.hidden = false;
+    }
+
+    wrap.hidden = activeRepos.length === 0 && updates.length === 0;
+  }
+
+  function renderShowcase(items) {
+    const grid = $("showcase-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+
+    (items || []).forEach((item) => {
+      const card = document.createElement("article");
+      const accent = item.accent || "coral";
+      card.className = `showcase-card accent-${accent} reveal`;
+
+      const primaryUrl = item.links?.[0]?.url || "#";
+      const thumbLink = document.createElement("a");
+      thumbLink.className = "showcase-thumb";
+      thumbLink.href = primaryUrl;
+      thumbLink.target = "_blank";
+      thumbLink.rel = "noopener noreferrer";
+      thumbLink.setAttribute("aria-label", `Open ${item.title}`);
+
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = `${item.title} preview`;
+      img.loading = "lazy";
+
+      const badge = document.createElement("span");
+      badge.className = "showcase-badge";
+      badge.textContent = item.mediaType || "Showcase";
+
+      thumbLink.append(img, badge);
+
+      const body = document.createElement("div");
+      body.className = "showcase-body";
+
+      const meta = document.createElement("div");
+      meta.className = "showcase-meta";
+
+      const org = document.createElement("span");
+      org.className = "showcase-org";
+      org.textContent = item.organization || "";
+
+      const year = document.createElement("span");
+      year.className = "mono-tag";
+      year.textContent = item.year || "";
+
+      meta.append(org, year);
+
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title;
+
+      const summary = document.createElement("p");
+      summary.className = "showcase-summary";
+      summary.textContent = item.summary || "";
+
+      const linksWrap = document.createElement("div");
+      linksWrap.className = "showcase-links";
+      (item.links || []).forEach((lnk) => {
+        const a = document.createElement("a");
+        a.className = "project-link";
+        a.href = lnk.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.innerHTML = `${ICONS[lnk.icon] || ICONS.external}<span></span>`;
+        a.querySelector("span").textContent = lnk.label;
+        linksWrap.appendChild(a);
+      });
+
+      body.append(meta, h3, summary, linksWrap);
+      card.append(thumbLink, body);
       grid.appendChild(card);
     });
   }
@@ -568,9 +731,14 @@
     setupNavigation();
 
     try {
-      const res = await fetch("./data.json", { cache: "no-cache" });
+      const [res, activityRes] = await Promise.all([
+        fetch("./data.json", { cache: "no-cache" }),
+        fetch("./github-activity.json", { cache: "no-cache" }).catch(() => null),
+      ]);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       siteData = await res.json();
+      const activityData =
+        activityRes && activityRes.ok ? await activityRes.json().catch(() => null) : null;
 
       renderProfile(siteData);
       renderAbout(siteData.about || {});
@@ -578,6 +746,8 @@
       const publicProjects = (siteData.projects || []).filter((p) => !p.private);
       renderProjectFilters(publicProjects);
       renderProjects(publicProjects);
+      renderGithubActivity(activityData);
+      renderShowcase(siteData.featuredWork || []);
       renderJourney(siteData.journey || []);
       renderCredentials(siteData.credentials);
       renderToolbox(siteData.toolbox || []);
