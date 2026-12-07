@@ -227,59 +227,58 @@
             </div>
             <div class="callout-box">
               <strong>How the Code Works</strong>
-              <code>brushtimer.js</code> disables marker peel so the camera stays locked on the face tracker (<code>blipp.setFacetracking('standard')</code>), tunes translation/rotation cutoff frequencies (<code>[4,4,4]</code> / <code>[1,5,1]</code>) to smooth head jitter, preloads 15 particle sprites, and wires a 120-second <code>TIMER</code> controller into the view state machine. I also isolated core SDK rendering bugs (<code>BLBUGS-1677</code>/<code>1679</code>) where the live app diverged from the R&amp;D app.
+              <code>brushtimer.js</code> runs a real-time device orientation guard (<code>checkDeviceOrientation</code>) that pauses face-tracked mouth particles if the phone isn't held in landscape, paired with a 6-stage brushing state machine (<code>startParticles</code>) that synchronizes zone-by-zone voice audio prompts (top right, top left, front teeth, bottom, tongue), multi-texture particle emitters, and structured analytics telemetry. I also isolated core SDK rendering bugs (<code>BLBUGS-1677</code>/<code>1679</code>).
             </div>
           </div>
           <div class="code-window">
             <div class="code-bar">
-              <span>us_colgate_1605_minions/blipp/javascript/brushtimer.js</span>
+              <span>us_colgate_1605_minions/blipp/javascript/brushtimer.js — Orientation Guard &amp; 6-Stage Brushing State Machine</span>
               <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
             </div>
-            <pre><code data-lang="js">var blipp  = require('blippar').blipp;
-var TIMER  = require('./timer.lib.js');
+            <pre><code data-lang="js">// Real-time orientation guard: pause face-tracked particles if held upright
+function checkDeviceOrientation() {
+  controller.animate().duration(500).on('end', function() {
+    var orientationValue = blipp.getSystem().getScreenOrientation();
+    if (orientationValue == 0) {
+      brushTimerModels.rotateCheck.setHidden(false).setAlpha(1);
+      brushTimerModels.mouthParticles.stop();
+    } else {
+      brushTimerModels.rotateCheck.setHidden(true).setAlpha(0);
+      brushTimerModels.mouthParticles.start();
+    }
+  });
+}
 
-// Lock face-tracking marker and tune jitter-smoothing cutoff frequencies
-blipp.getMarker().setPeelable(false);
-blipp.addMarker('basicface1').setPeelable(false);
-blipp.getMarker().setTranslationCutoffFrequency([4, 4, 4]);
-blipp.getMarker().setRotationCutoffFrequency([1, 5, 1]);
+// 6-stage guided brushing loop: syncs voice cues, particle textures &amp; analytics
+function startParticles() {
+  var currentParticleTexture = [];
+  var currentInstructionActiveTexture = 0;
 
-exports.init = function(sceneObj, sW, sH, viewsEnumObj, profilesReference, uiModels) {
-  UI_MODELS = uiModels;
-  PROFILES  = profilesReference;
-  scene     = sceneObj;
-
-  // Preload face-tracked particle assets (bubbles, stars, teeth, hearts)
-  scene.addRequiredAssets([
-    'particles_bubble.png', 'particles_bubblecolor1.png', 'particles_bubblecolor2.png',
-    'particles_smile.png',  'particles_tooth.png',        'particles_heart.png',
-    'particles_star1.png',  'particles_star2.png',        'particles_star3.png'
-  ]);
-
-  blipp.setFacetracking('standard');
-  scene.faceMarker = scene.getMarkerSpace('basicface1');
-
-  brushTimerModels = defineModels(scene, sW, sH);
-  controller = scene.controller;
-  VIEWS = viewsEnumObj;
-
-  // Initialize 120-second interactive brushing clock
-  TIMER.init(scene, 120, brushTimerModels.clock, true);
-  addEvents();
-  return brushTimerModels;
-};
-
-exports.hideView = function() {
-  switch (scene.currentView) {
-    case VIEWS.BrushTimerIntro:
-      timerModelsOutro();
+  switch (particleSet) {
+    case 0:
+      scene.playSound('audio_top_right.ogg');
+      currentInstructionActiveTexture = 0;
+      currentParticleTexture = ['particles_bubble.png'];
+      blipp.sendAnalytics({ action: 'show', name: 'brushing', section: 'Brush Timer', instructions: 'top_right' });
       break;
-    case VIEWS.BrushTimer:
-      timerModelsOutro();
-      stopActivity();
+    case 2:
+      scene.playSound('audio_front_teeth.ogg');
+      currentInstructionActiveTexture = 2;
+      currentParticleTexture = ['particles_bubblecolor1.png', 'particles_bubblecolor2.png',
+                                'particles_bubblecolor3.png', 'particles_bubblecolor4.png'];
+      blipp.sendAnalytics({ action: 'show', name: 'brushing', section: 'Brush Timer', instructions: 'front_teeth' });
+      break;
+    case 5:
+      scene.playSound('audio_tongue.ogg');
+      currentInstructionActiveTexture = 5;
+      currentParticleTexture = ['particles_star1.png', 'particles_star2.png', 'particles_star3.png'];
+      blipp.sendAnalytics({ action: 'show', name: 'brushing', section: 'Brush Timer', instructions: 'brush_tongue' });
       break;
   }
-};</code></pre>
+
+  playParticleTextures(currentParticleTexture, currentInstructionActiveTexture);
+  particleSet++;
+}</code></pre>
           </div>
         </article>
 
@@ -302,59 +301,63 @@ exports.hideView = function() {
             </div>
             <div class="callout-box">
               <strong>How the Code Works</strong>
-              Built in BlippBasic (<code>starWarsGoGurt.blp</code> — 2,700+ lines) using shared <code>.lib.blp</code> modules for easing, math, and animations. At launch it reads <code>marker.name</code> to determine which character box was scanned, maps each character's 3D pivot node inside <code>parentCubeRotate[]</code>, tracks touch-drag deltas (<code>changex</code>/<code>changey</code>) for smooth 3D rotation, and binds reusable fade animations.
+              In <code>starWarsGoGurt.blp</code> (2,700+ lines), I wrote a custom 1-finger and 2-finger 3D touch-manipulation engine in BlippBasic: <code>onTouchMove()</code> calculates two-finger midpoints and pinch distance via <code>math.distance()</code>, then passes deltas into <code>movedCenter()</code> to rotate the active character's 3D pivot (<code>localRotation0</code>/<code>1</code>) and apply platform-specific scale clamping (<code>0.5–1.1</code> on Android vs. <code>0.5–1.45</code> on iOS).
             </div>
           </div>
           <div class="code-window">
             <div class="code-bar">
-              <span>us_general-mills_go-gurt-_1510_star-wars/.../starWarsGoGurt.blp</span>
+              <span>us_general-mills_go-gurt-_1510_star-wars/.../starWarsGoGurt.blp — 3D Multi-Touch Rotation &amp; Scale Engine</span>
               <span class="code-lang">BlippBasic (.blp)</span>
             </div>
-            <pre><code data-lang="blippbasic">blipp starWarsGoGurt
-    peel = yes;
-    peelParams = orient=portrait,scale=58,type=fit,dy=0,dx=0;
-    minimumVersion = 15;
-    trackerCloseMode = clear;
+            <pre><code data-lang="blippbasic">function onTouchMove(id, x, y)
+    getTouchIDs(allTouches);
 
-    // Touch-drag delta state for interactive 3D character rotation
-    var x = 0; var y = 0;
-    var changex = 0; var changey = 0;
-    var newx = 0; var newy = 0;
-    var which3DModel = "";
-
-    scene default
-        include "library/classes.lib.blp"
-        include "library/easing.lib.blp"
-        include "library/classObjects.inc.blp"
-        include "library/functions.lib.blp"
-        include "library/math.inc.blp"
-        include "library/animations.lib.blp"
-
-        files = [click.mp3, scan.mp3, starWarsAudio.mp3, starWarsAudioFull.mp3];
-
-        // Detect which character packaging was scanned &amp; map 8-character 3D pivot rig
-        var whichMarker   = marker.name;
-        var whichDevice   = system.device;
-        var whichPlatform = system.platform;
-        var parentCubeRotate[] = [
-            "c3poParentCube", "phasmaParentCube", "pdParentCubee",
-            "finnParentCube", "mFalconParentCube", "BB8ParentCube",
-            "kyloParentCube", "areyParentCube"
-        ];
-
-        animation FadeInFast
-            type = fade; start = 0; stop = 1; speed = 0.002;
-            function onStart
-                show();
+    if (math.inside(sizeof(allTouches), 1, 2))
+        if (sizeof(allTouches) == 1)
+            if (currTouches &lt; 1)
+                touchCenter[] = [x, y];
+            else
+                movedCenter([x, y], 1, parentCubeRotate[{{whichModelActive}}]);
             end
+            currTouches = 1;
+        else
+            var touch1[]; var touch2[];
+            getTouch(allTouches[0], touch1);
+            getTouch(allTouches[1], touch2);
+
+            // Compute two-finger midpoint &amp; pinch ratio
+            var twoFingerCentre = [(touch1[4] + touch2[4]), (touch1[5] + touch2[5])] / 2;
+            var theDistance     = math.distance(touch1[4:5], touch2[4:5]);
+
+            if (currTouches &lt; 2)
+                touchCenter[] = twoFingerCentre;
+                touchDistance = theDistance;
+            else
+                movedCenter(twoFingerCentre, theDistance / touchDistance, parentCubeRotate[{{whichModelActive}}]);
+                touchDistance = theDistance;
+            end
+            currTouches = 2;
         end
+    end
+end
 
-        animation FadeOut
-            type = fade; start = 1; stop = 0; direction = negative; speed = 0.001;
-            function onEnd
-                hide();
-            end
-        end</code></pre>
+function movedCenter(newLoc, scaleMult=1, modelToMove)
+    var delta = newLoc - touchCenter;
+    touchCenter = newLoc;
+
+    // Apply incremental 3D axis rotation &amp; OS-calibrated scale clamping
+    var rot0 = modelToMove.localRotation0;
+    var rot1 = modelToMove.localRotation1;
+    modelToMove.localRotation0 = [1, 0, 0, rot0[3] + delta[0]];
+    modelToMove.localRotation1 = [0, 1, 0, rot1[3] + delta[1]];
+    modelToMove.scaleFactor    = (modelToMove.scaleFactor * [scaleMult, scaleMult, scaleMult, scaleMult]);
+
+    if (system.platform == "ANDROID")
+        modelToMove.scaleFactor = math.clamp(modelToMove.scaleFactor, 0.5, 1.1);
+    else
+        modelToMove.scaleFactor = math.clamp(modelToMove.scaleFactor, 0.5, 1.45);
+    end
+end</code></pre>
           </div>
         </article>
 
@@ -511,46 +514,46 @@ scene.launchHTML = function() {
             </div>
             <div class="callout-box">
               <strong>How the Code Works</strong>
-              <code>main.js</code> wires modular sub-scenes (<code>photoshare.js</code>, <code>buttonLights.js</code>, <code>shardsOnly.js</code>, <code>gyro.lib.js</code>). On <code>scene.on('show')</code> it launches the looping lightning video texture on the 360&deg; gyro sphere and staggers 3D shard fade-ins by 5.3 seconds; on <code>scene.on('track')</code> it applies platform-specific coordinate scaling (<code>0.55</code> Android multiplier) so 3D overlays align identically on both iOS and Android cameras.
+              <code>createSpheres()</code> constructs a nested 3-layer 360&deg; gyroscope sphere hierarchy anchored to the screen camera's Z-plane (<code>GLIB.create()</code>): an outer masked <code>SphereBlack</code>, a child additive-blended <code>SphereLightning</code> playing a looping video texture, and a <code>SphereFX</code> node that seamlessly re-parents the AR menu if outdoor mural tracking drops—plus Android vs. iOS coordinate calibration on <code>track</code>.
             </div>
           </div>
           <div class="code-window">
             <div class="code-bar">
-              <span>us_fx_legion/blipp/javascript/main.js</span>
+              <span>us_fx_legion/blipp/javascript/main.js — 3-Layer 360&deg; Gyro Sphere Rig &amp; Platform Calibration</span>
               <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
             </div>
-            <pre><code data-lang="js">var gyro     = blipp.getSensor().getGyro();
-var platform = blipp.getSystem().getPlatform();
+            <pre><code data-lang="js">// Build 3-layer 360-degree gyro sphere hierarchy anchored to camera Z-plane
+function createSpheres() {
+  scene.rootNode = GLIB.create();
+  scene.rootNode.setTranslation(0, 0, blipp.getCameraPosition('screen')[2]);
 
-// Modular scene composition: photoshare, lit buttons, and 3D shard meshes
-var photoshare = require('./photoshare.js').initialise(scene, sW, sH, mW, mH, blipp);
-var buttons    = require('./buttonLights.js').addButtons(scene, sW, sH, mW, mH, blipp);
-var shards     = require('./shardsOnly.js').addShards(scene, sW, sH, mW, mH);
+  // Outer transparent-masked sphere
+  scene.SphereBlack = scene.rootNode.addMesh('SphereBlack.md2')
+    .setName('SphereBlack').setType('phantom').setSides('both')
+    .setTranslation(0.0015 * sW, 0, 0.0015 * sW)
+    .setRotation(89.999992, 0, -180)
+    .setScale(1.02 * 5, 1.02 * 5, 1.02 * 5)
+    .setTexture(['color.jpg', 'mask.jpg'])
+    .setTextureEdges(['hWrap', 'vWrap']);
 
-scene.on('show', function() {
-  scene.SphereFX.setHidden(false);
-  scene.SphereLightning.setHidden(false);
-  scene.SphereBlack.setHidden(false);
+  // Child additive-blended sphere playing looping lightning video texture
+  scene.SphereLightning = scene.SphereBlack.addMesh('SphereFX.md2')
+    .setName('SphereLightning').setType('phantom').setSides('both')
+    .setBlend('add2').setScale(0.013 * sW, 0.013 * sW, 0.013 * sW)
+    .setTexture('color.jpg').setTextureEdges(['hWrap', 'vWrap']);
 
-  scene.playMuralVideo();
-  scene.playShards();
-  scene.shardsGrp1.forEach(function(group) {
-    utils.fadeInAllDescendantsWithDelay(group, 5300, 200);
-  });
-  // Map looping lightning video directly onto the 360-degree gyro sphere
-  scene.SphereLightning.playVideo('video_lightning_4.mp4', '', true, false, false);
-});
+  // Fallback gyro parent for interactive menu models when mural tracking is lost
+  scene.SphereFX = scene.rootNode.addMesh('SphereFX.md2')
+    .setName('SphereFX').setType('phantom').setSides('both')
+    .setBlend('add2').setScale(0.009 * sW, 0.009 * sW, 0.009 * sW)
+    .setTexture('color.jpg').setTextureEdges(['hWrap', 'vWrap']);
+}
 
-// Platform-aware 3D coordinate calibration when mural marker locks on
+// Calibrate 3D button coordinates between iOS and Android camera matrices
 scene.on('track', function() {
   var TransA = [-0.2284 * sW,  0.0520 * sH, (0.1671 * sH) * 0.8];
-  var TransB = [ 0.1647 * sW,  0.0336 * sH, (0.1681 * sH) * 0.8];
-  var TransC = [ 0.0125 * sW, -0.0822 * sH, (0.2010 * sH) * 0.8];
-
   if (platform === 'ANDROID') {
-    TransA = [(-0.2284 * sW) * 0.55, ( 0.0520 * sH) * 0.55, (0.1671 * sH) * 0.5];
-    TransB = [( 0.1647 * sW) * 0.55, ( 0.0336 * sH) * 0.55, (0.1681 * sH) * 0.5];
-    TransC = [( 0.0125 * sW) * 0.55, (-0.0822 * sH) * 0.55, (0.2010 * sH) * 0.5];
+    TransA = [(-0.2284 * sW) * 0.55, (0.0520 * sH) * 0.55, (0.1671 * sH) * 0.5];
   }
 });</code></pre>
           </div>
@@ -721,52 +724,49 @@ function clampThis(scene, myModelScale) {
             </div>
             <div class="callout-box">
               <strong>How the Code Works</strong>
-              <code>smashGameElements.js</code> procedurally spawns falling M&amp;M's and Caramel sprites across randomized X coordinates, attaches dual-state textures (character art &rarr; <code>+10</code> / <code>-10</code> score popups on tap), drives drop animations and tap scoring, and cleanly disables/fades all active sprites when the 45-second timer expires.
+              <code>smashGameElements.js</code> runs the arcade gameplay loop: <code>dropAnimation()</code> drives a 2.1s fall trajectory and auto-destroys missed sprites to prevent memory leaks, while <code>characterTapped()</code> freezes a hit sprite mid-air (<code>model.anim.stop()</code>), locks its impact coordinates, swaps to a <code>+10</code> / <code>-10</code> popup texture, emits <code>POINT_SCORED</code> or <code>POINT_REMOVED</code> events, plays impact audio, and cleans up after 800ms.
             </div>
           </div>
           <div class="code-window">
             <div class="code-bar">
-              <span>us_mms_timessquare_2017/blipp/javascript/smashGameElements.js</span>
+              <span>us_mms_timessquare_2017/blipp/javascript/smashGameElements.js — Mid-Air Tap Scoring &amp; Lifecycle Loop</span>
               <span class="code-lang code-lang-js">JavaScript (BlippJS)</span>
             </div>
-            <pre><code data-lang="js">// Procedurally spawn falling Caramel targets with tap-to-score (+10) texture swap
-exports.releaseCaramelGuy = function(scene, parent) {
-  var randXStart = (Math.random() &lt; 0.5 ? -1 : 1) *
-    Math.floor(Math.random() * (sWidth / 2) * 0.7);
-
-  var caramelTextures = [
-    ['SSgameCaramelChar1.jpg', 'SSgameCaramelChar1-A.jpg'],
-    ['SSgameCaramelChar2.jpg', 'SSgameCaramelChar2-A.jpg'],
-    ['SSgameCaramelChar3.jpg', 'SSgameCaramelChar3-A.jpg']
-  ];
-  var randCaramelTexture = caramelTextures[Math.floor(Math.random() * 3)];
-
-  var gameCaramelGuy = parent.addSprite()
-    .setTranslation(randXStart, sHeight / 2, 3)
-    .setScaleX(sHeight * 0.17)
-    .setScaleY(sHeight * 0.17)
-    .setTextures([
-      randCaramelTexture,
-      ['SSgameplus10.jpg', 'SSgameplus10-A.jpg']
-    ])
-    .setActiveTexture(0)
-    .setType('phantom')
-    .setAlpha(0)
-    .setClickable(true);
-
-  parent.animate().delay(0).duration(50).on('end', function() {
-    dropAnimation(gameCaramelGuy);
-    characterTapped(scene, parent, gameCaramelGuy, 1);
+            <pre><code data-lang="js">// Drive 2.1s falling trajectory and auto-destroy missed sprites to prevent leaks
+function dropAnimation(model) {
+  model.animate().delay(0).alpha(1).duration(500);
+  model.anim = model.animate().translationY(-sHeight * 0.272).delay(0).duration(2100);
+  model.anim.on('end', function() {
+    model.setClickable(false);
+    model.animate().delay(380).duration(100).alpha(0).on('end', function() {
+      model.destroy();
+    });
   });
-};
+}
 
-// Cleanly lock input and fade out remaining sprites on game end
-exports.finalizeCharacters = function(node) {
-  node.applyToDescendants('setClickable', false);
-  node.getChildren().forEach(function(child) {
-    child.animate().delay(0).duration(200).alpha(0);
+// Freeze target mid-flight on tap, swap to +10/-10 score popup &amp; emit game event
+function characterTapped(scene, parent, model, which) {
+  model.on('touchStart', function() {
+    model.setClickable(false);
+    var splashLoc = model.getTranslation();
+    model.setActiveTexture(1); // swap character texture to +10 / -10 score popup
+
+    try { model.anim.stop(); } catch (err) { /* safely ignore */ }
+    model.setTranslation(splashLoc);
+
+    if (which === 0) {
+      controller.emit('POINT_REMOVED');
+      scene.playSound('hittingMMs_01.ogg');
+    } else if (which === 1) {
+      controller.emit('POINT_SCORED');
+      scene.playSound('hittingCaramel_Character_01.ogg');
+    }
+
+    parent.animate().delay(0).duration(800).on('end', function() {
+      model.destroy();
+    });
   });
-};</code></pre>
+}</code></pre>
           </div>
           <div class="project-footer-links">
             <a class="project-link project-link-primary" href="./mms-times-square-arcade.html">View M&amp;M's Times Square Case Study, Video &amp; Press &rarr;</a>
