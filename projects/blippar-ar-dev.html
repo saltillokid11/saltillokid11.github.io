@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blippar Mobile AR Development Portfolio — Tanner Lancaster</title>
+  <meta name="description" content="Hand-coded mobile Augmented Reality campaigns, BlippBasic &amp; BlippJS architecture, and real source snippets built by Tanner Lancaster at Blippar (2015–2017)." />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .case-hero { padding: 56px 0 36px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.9rem; font-weight: 700; color: var(--ink-secondary);
+      margin-bottom: 24px; padding: 8px 14px; border-radius: var(--radius-pill);
+      background: var(--surface); border: 1px solid var(--border); transition: all 0.2s ease;
+    }
+    .back-link:hover { color: var(--coral-dark); border-color: var(--coral); transform: translateX(-2px); }
+    .case-title { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.12; letter-spacing: -0.025em; margin: 10px 0 18px; }
+    .case-lead { font-size: 1.08rem; color: var(--ink-secondary); max-width: 780px; margin: 0 0 24px; }
+    .case-meta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .case-section { padding: 18px 0 56px; }
+    .stack-grid { display: grid; gap: 28px; }
+
+    .details-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 30px;
+    }
+    .details-card h2 { margin: 0 0 10px; font-size: 1.38rem; letter-spacing: -0.015em; }
+    .card-lead { margin: 0 0 18px; color: var(--ink-secondary); font-size: 0.97rem; }
+
+    .arch-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px;
+    }
+    .arch-box {
+      padding: 18px 20px; border-radius: var(--radius-md);
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .arch-box h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); }
+    .arch-box p { margin: 0; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.5; }
+
+    .campaign-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px;
+    }
+    .campaign-box {
+      padding: 20px 22px; border-radius: var(--radius-md);
+      background: var(--surface-soft); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .campaign-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .campaign-box h3 { margin: 0; font-size: 1.06rem; }
+    .campaign-box p { margin: 0; font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.5; }
+
+    .code-window {
+      border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid #27272a; background: #18181b; color: #f4f4f5;
+      box-shadow: var(--shadow-sm); margin-top: 16px;
+    }
+    .code-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; background: #27272a; border-bottom: 1px solid #3f3f46;
+      font-family: var(--font-mono); font-size: 0.78rem; color: #d4d4d8;
+    }
+    .code-lang {
+      padding: 2px 8px; border-radius: 6px; background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d; font-weight: 600;
+    }
+    .code-window pre {
+      margin: 0; padding: 18px 20px; overflow-x: auto;
+      font-family: var(--font-mono); font-size: 0.81rem; line-height: 1.62;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .details-list {
+      margin: 0; padding-left: 20px; display: grid; gap: 10px;
+      color: var(--ink-secondary); font-size: 0.95rem;
+    }
+    .details-list strong { color: var(--ink); }
+
+    @media (max-width: 880px) {
+      .arch-grid, .campaign-grid, .two-col { grid-template-columns: 1fr; }
+      .details-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-coral"></div>
+    <div class="blob blob-sky"></div>
+    <div class="blob blob-mint"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="Back to Tanner Lancaster home">
+        <span class="brand-mark"><img src="../assets/logo.svg" alt="" width="38" height="38" /></span>
+        <span class="brand-name">Tanner Lancaster</span>
+      </a>
+      <nav class="primary-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#showcase">In the Wild</a>
+        <a href="../index.html#journey">Journey</a>
+        <a href="../index.html#contact" class="nav-cta">Say Hi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Back to Projects</span>
+        </a>
+
+        <div>
+          <span class="section-eyebrow">Blippar · Hand-Coded (Non-AI) · Mobile AR Development</span>
+          <h1 class="case-title">Blippar Mobile AR Campaigns &amp; Prototypes</h1>
+          <p class="case-lead">
+            A breakdown of the interactive mobile Augmented Reality experiences I <strong>personally coded</strong> at Blippar (2015–2017) using <strong>BlippBasic (<code>.blp</code>)</strong> and <strong>BlippJS (JavaScript)</strong>—strictly separated from the campaigns where I served in a QA-only role.
+          </p>
+
+          <div class="case-meta-row">
+            <span class="origin-badge origin-badge-hand">100% Hand-Coded (Non-AI)</span>
+            <span class="fact-pill">📱 BlippBasic (.blp) &amp; BlippJS (JavaScript)</span>
+            <span class="fact-pill">🎯 Computer Vision &amp; 3D AR</span>
+            <span class="fact-pill">🗓️ 2015–2017</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container stack-grid">
+
+        <!-- Architecture Overview -->
+        <article class="details-card">
+          <h2>Blippar AR Engineering Architecture</h2>
+          <p class="card-lead">
+            Every Blippar mobile AR experience ("Blipp") ran inside Blippar's native iOS/Android computer-vision engine. Earlier campaigns were authored in modular <strong>BlippBasic (<code>.blp</code>)</strong> compiled into XML <code>.plist</code> scene graphs, before transitioning to <strong>BlippJS (JavaScript)</strong> in 2016–2017.
+          </p>
+          <div class="arch-grid">
+            <div class="arch-box">
+              <h3>1. Computer-Vision Markers</h3>
+              <p>Physical billboards, perfume boxes, or yogurt packs mapped into <code>markers/</code> and matched via <code>marker.name</code> to dynamically load character-specific 3D scenes.</p>
+            </div>
+            <div class="arch-box">
+              <h3>2. Marker-Space vs. Peel</h3>
+              <p>3D <code>.md2</code>/<code>.obj</code> models anchored to physical packaging, transitioning cleanly into screen-space ("peel") mode with responsive iPhone/iPad/WinPhone scaling so users could play without holding the camera on the box.</p>
+            </div>
+            <div class="arch-box">
+              <h3>3. Reusable AR Libraries</h3>
+              <p>Modular <code>.lib.blp</code> &amp; JS utilities for swipeable panels, easing curves, pinch/zoom/rotate touch gestures, gyroscope stabilization, front/back camera AR photo-share, and telemetry.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Featured Coded Campaigns -->
+        <article class="details-card">
+          <h2>Shipped Campaigns I Coded (AR Developer Role)</h2>
+          <div class="campaign-grid">
+            <div class="campaign-box">
+              <div class="campaign-top">
+                <h3>M&amp;M's Times Square Interactive "ARcade"</h3>
+                <span class="mono-tag">BlippJS • May 2017</span>
+              </div>
+              <p>Converted physical Times Square billboards and M&amp;M's Caramel packs into scannable computer-vision triggers launching a playable 3D retro arcade game. Diagnosed core SDK math &amp; resolution tracking bugs with source-code engineers ahead of the live launch.</p>
+              <a class="project-link project-link-primary" href="./mms-times-square-arcade.html">View Case Study &amp; Video &rarr;</a>
+            </div>
+
+            <div class="campaign-box">
+              <div class="campaign-top">
+                <h3>Star Wars Go-Gurt Multi-Character 3D AR</h3>
+                <span class="mono-tag">BlippBasic • 105 Commits</span>
+              </div>
+              <p>Multi-marker 3D Star Wars experience spanning 8 characters (BB-8, Captain Phasma, Kylo Ren, Rey, Finn, Poe, Chewbacca, Droids). Built dynamic marker routing, 3D parent-cube rotation controls, touch-drag interaction, audio cues, and custom AR photo sharing.</p>
+            </div>
+
+            <div class="campaign-box">
+              <div class="campaign-top">
+                <h3>Ariana Grande "ARI" Perfume AR</h3>
+                <span class="mono-tag">BlippBasic • 36 Commits</span>
+              </div>
+              <p>Interactive 3D fragrance bottle reveal with sparkle animations, Spotify music integration, swipeable wishlist panels, device-responsive peel scaling, and a front/back camera AR selfie photoshare flow.</p>
+              <a class="project-link project-link-primary" href="./ariana-grande-ar.html">View Case Study &amp; Demo &rarr;</a>
+            </div>
+
+            <div class="campaign-box">
+              <div class="campaign-top">
+                <h3>Orville Redenbacher's × Wonder Woman &amp; FX Legion</h3>
+                <span class="mono-tag">BlippJS • 2017</span>
+              </div>
+              <p>Built interactive mobile AR tie-ins for Orville Redenbacher / DC Wonder Woman &amp; Justice League packaging, FX's <em>Legion</em> street murals, Colgate Minions, and Dixie—plus gyro, face-tracking, and Brick Breaker AR prototypes.</p>
+              <a class="project-link project-link-primary" href="./orville-wonder-woman-ar.html">View Orville × Wonder Woman Page &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Real BlippBasic Code Snippets -->
+        <article class="details-card">
+          <h2>Hand-Coded AR Source Snippets</h2>
+          <p class="card-lead">
+            Direct excerpts from my archived Blippar Git repositories showing how BlippBasic handled cross-device peel scaling, telemetry, multi-marker 3D scene routing, and AR camera photo-sharing.
+          </p>
+
+          <div class="two-col">
+            <div class="code-window">
+              <div class="code-bar">
+                <span>ariana-grande/.../repositioned.blp &amp; ariPhotoshare.blp</span>
+                <span class="code-lang">BlippBasic (.blp)</span>
+              </div>
+              <pre><code>// Device-responsive peel scaling &amp; telemetry on marker scan
+function onShow
+    if (system.device == "iPad")
+        set(peelParams,,[orient=portrait,scale=32,type=fit,dy=-25,dx=0]);
+        set(muteBtn.scaleFactor,,iPadMuteBtn);
+    end
+    if (system.platform == "WINPHONE")
+        set(peelParams,,[orient=portrait,scale=45,type=fit,dy=-25,dx=0]);
+        hide(muteBtn);
+        iamWindows = 1;
+    end
+
+    telemetry({{blippID}}, "A marker has been scanned");
+    call(animaterepositioned);
+    bindAnimation(FadeIn, ariPhotoPlane, 1500);
+end
+
+// AR Photoshare front/back camera toggle &amp; capture
+model reverseBtn : SS
+    function onClick
+        switch
+            case (cameraState == 0)
+                camera(back);
+                cameraState = 1;
+            end
+            case (cameraState == 1)
+                camera(front);
+                cameraState = 0;
+            end
+        end
+    end
+end</code></pre>
+            </div>
+
+            <div class="code-window">
+              <div class="code-bar">
+                <span>us_general-mills_go-gurt-_1510_star-wars/.../starWarsGoGurt.blp</span>
+                <span class="code-lang">BlippBasic (.blp)</span>
+              </div>
+              <pre><code>blipp starWarsGoGurt
+    peel = yes;
+    peelParams = orient=portrait,scale=58,type=fit,dy=0,dx=0;
+    trackerCloseMode = clear;
+
+    // Touch-drag delta state for interactive 3D rotation
+    var x = 0; var y = 0;
+    var changex = 0; var changey = 0;
+
+    scene default
+        include "library/classes.lib.blp"
+        include "library/easing.lib.blp"
+        include "library/math.inc.blp"
+        include "library/animations.lib.blp"
+
+        // Dynamic marker detection + 8-character 3D rotation rig
+        var whichMarker = marker.name;
+        var parentCubeRotate[] = [
+            "c3poParentCube", "phasmaParentCube",
+            "pdParentCubee",  "finnParentCube",
+            "mFalconParentCube", "BB8ParentCube",
+            "kyloParentCube", "areyParentCube"
+        ];
+
+        animation FadeInFast
+            type = fade; start = 0; stop = 1; speed = 0.002;
+            function onStart
+                show();
+            end
+        end</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- R&D Prototypes & Strict Dev vs QA Separation -->
+        <article class="details-card">
+          <h2>R&amp;D Prototypes &amp; Clear Dev vs. QA Separation</h2>
+          <div class="two-col">
+            <div>
+              <h3 style="margin: 0 0 10px; font-size: 1.05rem;">AR Prototypes &amp; Utilities Coded</h3>
+              <ul class="details-list">
+                <li><strong>Gyroscope &amp; 3D Spatial Prototypes:</strong> <code>3D Sphere Gyro (myGyro)</code>, <code>ardp_gyro_v3</code>, <code>blippjs-gyro</code>, <code>stable_gyro</code>.</li>
+                <li><strong>Face Tracking &amp; Games:</strong> <code>ardp_facetracking</code>, <code>Brick Breaker</code> mobile AR game, <code>threejs_simple_example</code>, <code>dynamic_marker</code>.</li>
+                <li><strong>Reusable Touch &amp; Photo Utilities:</strong> <code>blipp-library</code>, <code>pinchZoom</code>, <code>timerLib</code>, touch move/scale/rotate &amp; photo crop/resize libraries.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="margin: 0 0 10px; font-size: 1.05rem;">QA-Only Brand Campaigns (Not Coded by Me)</h3>
+              <p style="margin: 0 0 10px; font-size: 0.9rem; color: var(--ink-secondary);">
+                Earlier at Blippar (Mar 2015 – Mar 2016), I served strictly as <strong>QA Engineer</strong>—building NY's pre-sales image-recognition grading system and testing campaigns including:
+              </p>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--ink-muted); line-height: 1.6;">
+                Porsche · Kellogg's March Madness · General Mills Spider-Man · Frito-Lay Cracker Jack · Purina Pro Plan · Final Fantasy · NYC Comic Con · Jaguar Land Rover · Hellmann's · Kimberly-Clark
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tanner Lancaster. Built to grow — one project at a time.</p>
+      <a href="../index.html#projects" class="back-to-top">&larr; Back to Projects</a>
+    </div>
+  </footer>
+</body>
+</html>

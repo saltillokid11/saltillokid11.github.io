@@ -135,14 +135,80 @@
   ],
   "projects": [
     {
+      "name": "exago-seleniumbdd",
+      "title": "Exago BI Test Automation Suite (\"The Astros\")",
+      "category": "Automation",
+      "codeOrigin": "hand-coded",
+      "organization": "Exago Inc.",
+      "status": "Shipped • 1,164 Commits",
+      "year": "2017–2021",
+      "featured": true,
+      "accent": "teal",
+      "description": "Enterprise C# / Selenium / SpecFlow BDD automation framework for Exago's single-page ASPX BI platform. #1 contributor (1,164 commits): ported MSTest/Windows IIS to NUnit on Linux/Mono, built an AWS MySQL telemetry & known-failures DB, and architected the REST Scheduler test suite.",
+      "highlights": [
+        "Architecture: 6-module .NET solution (Utilities, UserInterface, Workflows, Integration/REST, Scheduler, Extensibility)",
+        "Cross-platform Linux/Mono port (SpinUpExagoOnLinux, Apache/systemd, NUnit)",
+        "AWS MySQL 14-column telemetry DB + AstrosKnown failure gate & RESTFn.cs library"
+      ],
+      "tags": [
+        "C# / .NET",
+        "Selenium",
+        "SpecFlow (BDD)",
+        "NUnit",
+        "MySQL",
+        "Linux / Mono",
+        "REST API"
+      ],
+      "repoUrl": "",
+      "demoUrl": "",
+      "detailUrl": "./projects/exago-seleniumbdd.html",
+      "detailLabel": "Architecture & Code Snippets",
+      "language": "C#"
+    },
+    {
+      "name": "blippar-ar-dev",
+      "title": "Blippar Mobile AR Campaigns & Prototypes",
+      "category": "AR / Creative Dev",
+      "codeOrigin": "hand-coded",
+      "organization": "Blippar",
+      "status": "Shipped • 150+ Commits",
+      "year": "2015–2017",
+      "featured": true,
+      "accent": "amber",
+      "description": "Hand-coded interactive mobile Augmented Reality experiences in BlippBasic (.blp) and BlippJS (JavaScript)—including M&M's Times Square 3D ARcade, Star Wars Go-Gurt (105 commits), Ariana Grande ARI perfume, Orville Redenbacher / Wonder Woman, and gyro/face-tracking prototypes.",
+      "highlights": [
+        "Architecture: Marker-space & screen-space (peel) 3D scenes, custom touch/swipe libraries, telemetry",
+        "Multi-character Star Wars Go-Gurt 3D viewer & Ariana Grande AR camera/photo-share",
+        "Core SDK math & resolution tracking RCA alongside source-code engineers"
+      ],
+      "tags": [
+        "JavaScript (BlippJS)",
+        "BlippBasic (.blp)",
+        "3D AR",
+        "Computer Vision",
+        "Gyroscope"
+      ],
+      "repoUrl": "",
+      "demoUrl": "",
+      "detailUrl": "./projects/blippar-ar-dev.html",
+      "detailLabel": "AR Dev Breakdown & Code",
+      "language": "JavaScript"
+    },
+    {
       "name": "ChokePoint",
       "title": "ChokePoint — Inline Wi-Fi Network Emulator & PCAP Analyzer",
       "category": "CLI & Tools",
+      "codeOrigin": "ai-assisted",
       "status": "Active",
       "year": "2026",
       "featured": true,
       "accent": "teal",
       "description": "Turn a Raspberry Pi or Linux machine into an inline Wi-Fi Access Point for kernel-level network shaping (tc/netem), Wi-Fi blackout simulation, raw PCAP capture, and automated Markdown/PDF traffic analysis via a FastAPI Web UI.",
+      "highlights": [
+        "Architecture: Linux hostapd/dnsmasq AP + tc/netem/ifb kernel shaping + FastAPI Web UI",
+        "12-stage tshark PCAP analyzer (DNS, TLS/QUIC SNI, allowlist compliance)",
+        "Preset VR/mobile impairment profiles & 5-second agency Wi-Fi blackout simulation"
+      ],
       "tags": [
         "Python",
         "Raspberry Pi",
@@ -160,11 +226,17 @@
       "name": "playwright_ai",
       "title": "Playwright AI Test Framework",
       "category": "Automation",
+      "codeOrigin": "ai-assisted",
       "status": "Active",
       "year": "2026",
       "featured": true,
       "accent": "coral",
       "description": "A modern Playwright + TypeScript automation suite structured with Page Object Models, custom fixtures, and strict accessibility-first locator standards built to collaborate cleanly with AI coding agents.",
+      "highlights": [
+        "Architecture: Modular Page Object Models + custom typed Playwright fixtures",
+        "Accessibility-first locator standards (getByRole/getByLabel) for resilient tests",
+        "Agent-ready repo conventions for AI-assisted test generation & PR review"
+      ],
       "tags": [
         "TypeScript",
         "Playwright",
@@ -181,11 +253,16 @@
       "name": "soundtransitseeker",
       "title": "Sound Transit Seeker",
       "category": "Experiments",
+      "codeOrigin": "ai-assisted",
       "status": "Active",
       "year": "2026",
       "featured": true,
       "accent": "sky",
       "description": "An experimental project exploring what can be built around Puget Sound ferries and train schedules—turning everyday PNW commuting into a fun coding playground.",
+      "highlights": [
+        "Live transit schedule & route exploration for Puget Sound ferries and rail",
+        "Rapid prototyping playground for transit APIs and commuter UX"
+      ],
       "tags": [
         "Transit",
         "APIs",
@@ -200,11 +277,15 @@
       "name": "ytd",
       "title": "Simple YouTube Downloader CLI",
       "category": "CLI & Tools",
+      "codeOrigin": "hand-coded",
       "status": "Shipped",
       "year": "2023",
-      "featured": true,
+      "featured": false,
       "accent": "amber",
       "description": "A lightweight Node.js command-line utility powered by Commander for grabbing YouTube audio tracks as MP3 files with a single clean terminal command.",
+      "highlights": [
+        "Commander-based CLI flags and streamlined audio-only extraction flow"
+      ],
       "tags": [
         "JavaScript",
         "Node.js",
@@ -217,9 +298,34 @@
       "language": "JavaScript"
     },
     {
+      "name": "DirectoryCompare",
+      "title": "Directory Compare Utility",
+      "category": "CLI & Tools",
+      "codeOrigin": "hand-coded",
+      "status": "Shipped",
+      "year": "2021",
+      "featured": false,
+      "accent": "teal",
+      "description": "A focused .NET / C# utility for comparing directory structures and files programmatically—built to take the guesswork out of folder diffs.",
+      "highlights": [
+        "Recursive directory traversal and deterministic file-level diffing in C#"
+      ],
+      "tags": [
+        "C#",
+        ".NET",
+        "Utilities"
+      ],
+      "repoUrl": "https://github.com/saltillokid11/DirectoryCompare",
+      "demoUrl": "",
+      "pushedAt": "2021-06-01T17:35:25Z",
+      "stars": 0,
+      "language": "C#"
+    },
+    {
       "name": "bash_profile",
       "title": "Dotfiles & Terminal Setup",
       "category": "CLI & Tools",
+      "codeOrigin": "hand-coded",
       "status": "Evergreen",
       "year": "2026",
       "featured": false,
@@ -240,6 +346,7 @@
       "name": "thingstoknow",
       "title": "Thingstoknow",
       "category": "Experiments",
+      "codeOrigin": "hand-coded",
       "status": "Shipped",
       "year": "2021",
       "featured": false,
@@ -254,25 +361,6 @@
       "stars": 0,
       "language": "Pug",
       "syncedFromGitHub": true
-    },
-    {
-      "name": "DirectoryCompare",
-      "title": "Directory Compare Utility",
-      "category": "CLI & Tools",
-      "status": "Shipped",
-      "year": "2021",
-      "featured": false,
-      "accent": "teal",
-      "description": "A focused .NET / C# utility for comparing directory structures and files programmatically—built to take the guesswork out of folder diffs.",
-      "tags": [
-        "C#",
-        ".NET",
-        "Utilities"
-      ],
-      "repoUrl": "https://github.com/saltillokid11/DirectoryCompare",
-      "demoUrl": "",
-      "pushedAt": "2021-06-01T17:35:25Z",
-      "stars": 0
     }
   ],
   "featuredWork": [
@@ -388,12 +476,17 @@
       "mediaType": "AR Case Study",
       "accent": "amber",
       "image": "./assets/showcase/ariana-grande-ar/bottle-ar.png",
-      "summary": "Coded an interactive mobile AR experience in JavaScript on Blippar's SDK—turning physical ARI perfume packaging into a 3D bottle reveal with Spotify integration, video, and custom AR photo sharing.",
+      "summary": "Coded an interactive mobile AR experience in BlippBasic (.blp) on Blippar's SDK—turning physical ARI perfume packaging into a 3D bottle reveal with Spotify integration, video, and custom AR photo sharing.",
       "links": [
         {
           "label": "View Project Page & Demo",
           "url": "./projects/ariana-grande-ar.html",
           "icon": "external"
+        },
+        {
+          "label": "Blippar AR Dev Portfolio",
+          "url": "./projects/blippar-ar-dev.html",
+          "icon": "code"
         }
       ]
     },
@@ -406,6 +499,11 @@
       "image": "./assets/showcase/exago-bi.png",
       "summary": "Enterprise web-based embedded business intelligence and ad-hoc reporting platform. Top contributor (1,164 commits) to the C#/Selenium/SpecFlow suite and ported automation from Windows IIS to Debian/Ubuntu Linux.",
       "links": [
+        {
+          "label": "Code & Architecture Breakdown",
+          "url": "./projects/exago-seleniumbdd.html",
+          "icon": "code"
+        },
         {
           "label": "Product Website",
           "url": "https://www.insightsoftware.com/exago-bi/",

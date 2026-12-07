@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exago BI Test Automation Suite ("The Astros") — Tanner Lancaster</title>
+  <meta name="description" content="Architecture, engineering breakdown, and hand-coded C#/Selenium/SpecFlow code snippets from Tanner Lancaster's 1,164-commit Exago BI automation framework." />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .case-hero { padding: 56px 0 36px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.9rem; font-weight: 700; color: var(--ink-secondary);
+      margin-bottom: 24px; padding: 8px 14px; border-radius: var(--radius-pill);
+      background: var(--surface); border: 1px solid var(--border); transition: all 0.2s ease;
+    }
+    .back-link:hover { color: var(--coral-dark); border-color: var(--coral); transform: translateX(-2px); }
+    .case-title { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.12; letter-spacing: -0.025em; margin: 10px 0 18px; }
+    .case-lead { font-size: 1.08rem; color: var(--ink-secondary); max-width: 780px; margin: 0 0 24px; }
+    .case-meta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .case-section { padding: 18px 0 56px; }
+    .stack-grid { display: grid; gap: 28px; }
+
+    .arch-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px;
+    }
+    .arch-box {
+      padding: 18px 20px; border-radius: var(--radius-md);
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .arch-box h3 { margin: 0 0 6px; font-size: 0.98rem; font-family: var(--font-mono); color: var(--ink); }
+    .arch-box p { margin: 0; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.5; }
+
+    .details-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 30px;
+    }
+    .details-card h2 { margin: 0 0 10px; font-size: 1.38rem; letter-spacing: -0.015em; }
+    .card-lead { margin: 0 0 18px; color: var(--ink-secondary); font-size: 0.97rem; }
+
+    .feature-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .feature-problem {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px;
+    }
+    .callout-box {
+      padding: 14px 16px; border-radius: var(--radius-md);
+      background: var(--surface-soft); border: 1px solid var(--border);
+      font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.55;
+    }
+    .callout-box strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 0.82rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .code-window {
+      border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid #27272a; background: #18181b; color: #f4f4f5;
+      box-shadow: var(--shadow-sm);
+    }
+    .code-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; background: #27272a; border-bottom: 1px solid #3f3f46;
+      font-family: var(--font-mono); font-size: 0.78rem; color: #d4d4d8;
+    }
+    .code-lang {
+      padding: 2px 8px; border-radius: 6px; background: rgba(20, 184, 166, 0.18);
+      color: #5eead4; font-weight: 600;
+    }
+    .code-window pre {
+      margin: 0; padding: 18px 20px; overflow-x: auto;
+      font-family: var(--font-mono); font-size: 0.81rem; line-height: 1.62;
+    }
+    .code-window code { font-family: inherit; }
+
+    .two-col-code { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    .details-list {
+      margin: 0; padding-left: 20px; display: grid; gap: 10px;
+      color: var(--ink-secondary); font-size: 0.95rem;
+    }
+    .details-list strong { color: var(--ink); }
+
+    @media (max-width: 880px) {
+      .arch-grid, .feature-problem, .two-col-code { grid-template-columns: 1fr; }
+      .details-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-coral"></div>
+    <div class="blob blob-sky"></div>
+    <div class="blob blob-mint"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="Back to Tanner Lancaster home">
+        <span class="brand-mark"><img src="../assets/logo.svg" alt="" width="38" height="38" /></span>
+        <span class="brand-name">Tanner Lancaster</span>
+      </a>
+      <nav class="primary-nav" aria-label="Project navigation">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#showcase">In the Wild</a>
+        <a href="../index.html#journey">Journey</a>
+        <a href="../index.html#contact" class="nav-cta">Say Hi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Back to Projects</span>
+        </a>
+
+        <div>
+          <span class="section-eyebrow">Exago Inc. · Hand-Coded (Non-AI) · Enterprise Test Automation</span>
+          <h1 class="case-title">Exago BI Test Automation Suite ("The Astros" / <code>ASTRO.sln</code>)</h1>
+          <p class="case-lead">
+            A 100% hand-coded C#, Selenium, SpecFlow (BDD), and NUnit automation suite built for Exago's enterprise single-page ASPX business intelligence platform. As the <strong>#1 contributor (1,164 commits)</strong> from 2018–2021, I ported the suite to Linux/Mono, built an AWS MySQL telemetry &amp; known-failures database, architected the REST Scheduler test project, and hardened Selenium waits against concurrent AJAX and Shadow DOM UIs.
+          </p>
+
+          <div class="case-meta-row">
+            <span class="origin-badge origin-badge-hand">100% Hand-Coded (Non-AI)</span>
+            <span class="fact-pill">🏆 1,164 Commits (#1 Contributor)</span>
+            <span class="fact-pill">⚙️ C# / .NET / Selenium / SpecFlow / NUnit</span>
+            <span class="fact-pill">🐧 Windows IIS + Linux / Mono / Apache</span>
+            <span class="fact-pill">🗓️ 2017–2021</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container stack-grid">
+
+        <!-- Solution Architecture -->
+        <article class="details-card">
+          <h2>Solution Structure &amp; Architecture (<code>ASTRO.sln</code>)</h2>
+          <p class="card-lead">
+            Unlike traditional multi-page web apps, Exago BI ran as one massive ASPX application where every designer tab, modal, and Shadow DOM grid remained loaded in the DOM behind simultaneous AJAX callbacks. The test framework was organized into modular .NET projects executed via NUnit Console Runner and 10 concurrent Jenkins pipelines.
+          </p>
+          <div class="arch-grid">
+            <div class="arch-box">
+              <h3>Utilities/</h3>
+              <p>Shared framework core: <code>TestCore.cs</code> (lifecycle, Linux/Windows paths, AWS MySQL telemetry), <code>Common.cs</code> (AJAX/Shadow DOM waits, console error gate, reliable input), <code>Hooks.cs</code>, and <code>Functions/RESTFn.cs</code>.</p>
+            </div>
+            <div class="arch-box">
+              <h3>UserInterface/ &amp; Workflows/</h3>
+              <p>Gherkin <code>.feature</code> specs &amp; C# step definitions covering Dashboards, Advanced Reports, ExpressView, Report Wizard, Custom SQL Objects (<code>AddSQL</code>), Chained Reports, and Storage Management.</p>
+            </div>
+            <div class="arch-box">
+              <h3>Scheduler/ &amp; Integration/</h3>
+              <p>Dedicated REST API test suites (<code>SchedulerREST.cs</code>, <code>RestApi.cs</code>) validating report scheduling jobs, session patching, JSON payloads (<code>JObject</code>/<code>JArray</code>), and NodaTime execution timestamps.</p>
+            </div>
+            <div class="arch-box">
+              <h3>Extensibility/ &amp; Configs/</h3>
+              <p>Multi-database test harness validating report execution across 7 backends: SQL Server, MySQL, Oracle, PostgreSQL, DB2, Informix, and SQLite (<code>SqliteDB</code> + <code>NorthwindUnitTest.sqlite</code>).</p>
+            </div>
+            <div class="arch-box">
+              <h3>Jenkinsfile &amp; RunSettings/</h3>
+              <p>Parameterized CI/CD pipelines across Windows IIS and Debian/Ubuntu Linux (Mono 6.8 + Apache2 + systemd <code>exago_schedulerd</code>), running Release-compiled JS builds to eliminate Debug timeout noise.</p>
+            </div>
+            <div class="arch-box">
+              <h3>InternalReporting (AWS MySQL)</h3>
+              <p>Persistent 14-column execution telemetry database and <code>AstrosKnown</code> lookup table—solving Jenkins' 7-day log retention blind spot and dogfooding Exago BI to visualize flakiness trends.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 1: MySQL Telemetry & Known Failures Gate -->
+        <article class="details-card">
+          <div class="feature-header">
+            <div>
+              <span class="section-eyebrow">Feature 01 · SQL Telemetry &amp; CI Signal Quality</span>
+              <h2>AWS MySQL Execution Telemetry &amp; "Known Failures" Gate</h2>
+            </div>
+            <span class="mono-tag">Utilities/TestCore.cs</span>
+          </div>
+
+          <div class="feature-problem">
+            <div class="callout-box">
+              <strong>The Problem</strong>
+              Jenkins only retained 7 days of build history—making historical regression and flake tracking impossible. Worse, tests failing due to already-triaged Jira bugs kept turning CI builds red every night.
+            </div>
+            <div class="callout-box">
+              <strong>What I Built</strong>
+              Migrated test telemetry to an AWS MySQL database (<code>InternalReporting</code>) logging 14 fields per scenario run, plus <code>CheckKnownIssues()</code> / <code>CheckKnownAndLogToDb()</code> to match against <code>AstrosKnown</code>, record <code>TestOutcome.KnownFailure</code>, and cleanly <code>Assert.Ignore()</code> in NUnit.
+            </div>
+          </div>
+
+          <div class="code-window">
+            <div class="code-bar">
+              <span>Utilities/TestCore.cs — CheckKnownIssues(), CheckKnownAndLogToDb() &amp; LogTestData()</span>
+              <span class="code-lang">C# / SQL</span>
+            </div>
+            <pre><code>public static Dictionary&lt;string, string&gt; CheckKnownIssues(string scenarioName)
+{
+    string statement = String.Format(
+        "SELECT TestName, Reason FROM InternalReporting.AstrosKnown ak WHERE TestName = '" + scenarioName + "'");
+    DataSet returnSQL = ExecuteReadCmd(statement);
+    var queryValues = new Dictionary&lt;string, string&gt;();
+
+    try
+    {
+        queryValues.Add("testName", returnSQL.Tables[0].Rows[0]["TestName"].ToString());
+        queryValues.Add("reason",   returnSQL.Tables[0].Rows[0]["Reason"].ToString());
+    }
+    catch (Exception) { }
+
+    return queryValues;
+}
+
+public void CheckKnownAndLogToDb(string scenarioName)
+{
+    Dictionary&lt;string, string&gt; knownAstroFailures = CheckKnownIssues(scenarioName);
+    if (knownAstroFailures.Count != 0)
+    {
+        if (LogTestDataToDB == "true")
+            LogTestData(knownAstroFailures);
+
+        Assert.Ignore("Scenario: " + knownAstroFailures["testName"]
+            + " is a known Failure because: " + knownAstroFailures["reason"]);
+    }
+}
+
+// Logs 14 telemetry columns per scenario to AWS MySQL for Exago BI trend dashboards
+string statement = String.Format(
+    "INSERT INTO {0} (Name, Result, Duration, RunDate, Exception, Message, StackTrace, " +
+    "Feature, Assembly, JobName, JobStart, OS, CIRunner, Version) " +
+    "VALUES ('{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}','{14}')",
+    TestCore.dbTableName, scenario, currentTestOutcome, duration, DateTime.Now.ToString("s"),
+    exception, message, stackTrace, feature, AssemblyName, astroJobName, astroJobStart,
+    OS, CIRunner, RunSettings["version"]);
+TestCore.ExecuteNQCmd(statement);</code></pre>
+          </div>
+        </article>
+
+        <!-- Feature 2: Linux / Mono Pre-Warming -->
+        <article class="details-card">
+          <div class="feature-header">
+            <div>
+              <span class="section-eyebrow">Feature 02 · Cross-Platform Linux / Mono Port</span>
+              <h2>Doubling Coverage: MSTest → NUnit &amp; Linux Mono JIT Pre-Warming</h2>
+            </div>
+            <span class="mono-tag">Utilities/TestCore.cs • 60+ Files Ported</span>
+          </div>
+
+          <div class="feature-problem">
+            <div class="callout-box">
+              <strong>The Problem</strong>
+              40–60% of Exago customers deployed on Linux, yet internal automation only ran on Windows IIS via MSTest. Once ported to NUnit on Debian/Ubuntu + Mono/Apache, the first browser test after a fresh install timed out because Mono took up to 60 seconds to JIT-compile each designer control.
+            </div>
+            <div class="callout-box">
+              <strong>What I Built</strong>
+              Ported 60+ files from MSTest to NUnit, added OS-aware path separators (<code>TestCore.isLinux</code>), authored <code>convert_to_linux.sh</code> for XML/Apache/systemd setup, and built <code>SpinUpExagoOnLinux()</code> to pre-compile ExpressView, Advanced Report, Dashboard, and Express Report designers before scenarios execute.
+            </div>
+          </div>
+
+          <div class="code-window">
+            <div class="code-bar">
+              <span>Utilities/TestCore.cs — SpinUpExagoOnLinux()</span>
+              <span class="code-lang">C# / Selenium</span>
+            </div>
+            <pre><code>/// &lt;summary&gt;
+/// Give Linux Exago (Mono/Apache) up to 60s to JIT-compile UI controls before testing begins.
+/// &lt;/summary&gt;
+public static void SpinUpExagoOnLinux()
+{
+    string url = RunSettings["appUrl"].EndsWith(@"/") ? RunSettings["appUrl"] : RunSettings["appUrl"] + @"/";
+    Common.Driver.Navigate().GoToUrl(url + "ExagoHome.aspx");
+    Common.WaitForElementVisible(By.XPath("//div[@id = 'wrWelcomeContent']"), 30);
+
+    // 1. Pre-compile ExpressView Controls
+    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewReportBtn), 60).Click();
+    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewExpressViewBtn)).Click();
+    Common.WaitForElementVisible(By.XPath("//span[contains(@class, 'wrTabText') and contains(text(), 'New ExpressView')]"), 60);
+    Common.WaitForAsyncRequestComplete();
+
+    // 2. Pre-compile Advanced Report Controls (including Shadow DOM grid host)
+    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewReportBtn)).Click();
+    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewAdvancedReportBtn)).Click();
+    Common.WaitForElementVisible(By.XPath("//advanced-design-grid"), 60);
+    Common.WaitForAsyncRequestComplete();
+
+    // 3. Pre-compile Dashboard &amp; Express Report Designers
+    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewReportBtn)).Click();
+    Common.WaitForElementClickable(By.XPath(ExagoUI.MainLeftToolBar.NewDashboardBtn)).Click();
+    Common.WaitForElementVisible(By.XPath("//canvas[contains(@class, 'wrDashboardDesignCanvas')]"), 60);
+    Common.WaitForAsyncRequestComplete();
+}</code></pre>
+          </div>
+        </article>
+
+        <!-- Feature 3: REST Scheduler & RESTFn.cs -->
+        <article class="details-card">
+          <div class="feature-header">
+            <div>
+              <span class="section-eyebrow">Feature 03 · REST API Automation Architecture</span>
+              <h2>REST Scheduler Test Suite &amp; <code>RESTFn.cs</code> Helper Library</h2>
+            </div>
+            <span class="mono-tag">Utilities/Functions/RESTFn.cs • Scheduler/</span>
+          </div>
+
+          <div class="feature-problem">
+            <div class="callout-box">
+              <strong>The Problem</strong>
+              Exago introduced a new REST API for its Report Scheduler alongside legacy .NET/SOAP scheduling. QA needed a clean, cross-platform REST helper layer and BDD scenarios integrated directly into Jenkins.
+            </div>
+            <div class="callout-box">
+              <strong>What I Built</strong>
+              Architected the <code>Scheduler</code> project (<code>SchedulerCore.cs</code>, <code>SchedulerREST.cs</code>, <code>SchedulerREST.feature</code>) and authored <code>RESTFn.cs</code> with OS-aware Storage Management session patching, typed <code>JObject</code>/<code>JArray</code> wrappers, and <code>NodaTime</code> schedule assertions.
+            </div>
+          </div>
+
+          <div class="two-col-code">
+            <div class="code-window">
+              <div class="code-bar">
+                <span>Utilities/Functions/RESTFn.cs</span>
+                <span class="code-lang">C# / REST</span>
+              </div>
+              <pre><code>public static void InitializeRESTApi()
+{
+    string result = MakeHTTPWebRequest(@"Rest/Sessions", "POST", null);
+    dynamic jObjectResponse = JObject.Parse(result);
+    Assert.IsNotNull(jObjectResponse.Id.ToString());
+
+    RestSessionId = jObjectResponse.Id.ToString();
+    string schedulerPort = "tcp://localhost:" + RunSettings["schedulerPort"];
+
+    // OS-aware Storage Management SQLite session patch
+    string sep = TestCore.isLinux ? @"//" : @"\\";
+    string conn = @"Data Source=" + workingDir + "AstroReports.sqlite";
+    MakeHTTPWebRequest("Rest/StorageMgmt?sid=", "PATCH",
+        "{\"Assembly\":\"" + assemblyLocation +
+        "\", \"Options\":{\"ConnectionString\":\"" + conn + "\"}}");
+}
+
+public static JObject RESTPostReturnObject(string endPoint, string payload)
+{
+    string response = MakeHTTPWebRequest(endPoint, "POST", payload);
+    return JObject.Parse(response);
+}
+
+public static void RESTPatch(string endPoint, string payload)
+{
+    MakeHTTPWebRequest("Rest/" + endPoint + "?sid=", "PATCH", payload);
+    Assert.AreEqual(HttpStatusCode.NoContent, HTTPStatusCodeReturned,
+        "FAIL: Response code was not 204 No Content");
+}</code></pre>
+            </div>
+
+            <div class="code-window">
+              <div class="code-bar">
+                <span>Scheduler/SchedulerREST.feature</span>
+                <span class="code-lang">Gherkin BDD</span>
+              </div>
+              <pre><code>Feature: SchedulerREST
+
+Scenario: User can Schedule a report Immediately using REST
+  Given The user schedules a report Immediately
+    | Key          | Value                              |
+    | reportName   | Advanced Reports/Advanced Report 1 |
+    | scheduleName | Immediately                        |
+    | exportType   | pdf                                |
+  When the user gets the response code 201
+  And the user verifies the scheduler job is Completed after 15 seconds
+  Then the user verifies the completed Immediate scheduler job contain these values
+    | Key          | Value                  |
+    | endpoint     | Schedulesv2            |
+    | LastExecDate | {DynamicallyGenerated} |
+    | NextExecDate | -9998-01-01T00:00:00Z  |
+    | ScheduleName | Immediately            |
+    | RunCount     | 1                      |
+  When the user deletes the current scheduled report
+  Then the user verifies the scheduled job is deleted</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 4: Selenium Stability -->
+        <article class="details-card">
+          <div class="feature-header">
+            <div>
+              <span class="section-eyebrow">Feature 04 · Hardening Single-Page DOM &amp; AJAX Flakiness</span>
+              <h2>Core Selenium Stability: Async Spinners, Console Error Gate, Shadow DOM &amp; Resilient Input</h2>
+            </div>
+            <span class="mono-tag">Utilities/Common.cs • 122 Commits</span>
+          </div>
+
+          <p class="card-lead">
+            Across 122 commits in <code>Utilities/Common.cs</code>, I solved the toughest sources of UI test flakiness in Exago's single-page ASPX DOM: chained AJAX spinners (<code>wrHourglassRing</code>), silent front-end JavaScript exceptions, Shadow DOM grids (<code>advanced-design-grid</code>), and dropped Selenium keystrokes.
+          </p>
+
+          <div class="two-col-code">
+            <div class="code-window">
+              <div class="code-bar">
+                <span>Bounded Async Wait &amp; Shadow DOM Helper</span>
+                <span class="code-lang">C# / Selenium</span>
+              </div>
+              <pre><code>// Prevents infinite hangs on chained AJAX callbacks
+public static void WaitForAsyncRequestComplete(int wait = 15, int elementCount = 0)
+{
+    for (int i = 0; i &lt; 10; i++)
+    {
+        try
+        {
+            IWebElement hgRing = Common.WaitForElement(
+                By.XPath("//div[contains(@class, 'wrHourglassRing')]"), 1);
+            if (hgRing != null)
+            {
+                var waitHourGlass = new WebDriverWait(
+                    Common.Driver, TimeSpan.FromSeconds(wait));
+                waitHourGlass.Until(ExpectedConditions.InvisibilityOfElementLocated(
+                    By.XPath("//div[contains(@class, 'wrHourglassRing')]")));
+            }
+        }
+        catch { break; }
+    }
+}
+
+public static IWebElement GetShadowRoot(string host)
+{
+    IWebElement shadowHost = Common.WaitForElement(By.CssSelector(host));
+    return (IWebElement)((IJavaScriptExecutor)Common.Driver)
+        .ExecuteScript("return arguments[0].shadowRoot", shadowHost);
+}</code></pre>
+            </div>
+
+            <div class="code-window">
+              <div class="code-bar">
+                <span>Browser Console Error Gate &amp; TrySendKeys()</span>
+                <span class="code-lang">C# / JS Executor</span>
+              </div>
+              <pre><code>// Hooked into every WaitForElement* call to fail fast on JS exceptions
+public static void CheckForConsoleErrors()
+{
+    var entries = Common.Driver.Manage().Logs.GetLog(LogType.Browser);
+    foreach (var entry in entries)
+    {
+        if (entry.ToString().Contains("TypeError")
+            || entry.ToString().Contains("ReferenceError")
+            || entry.ToString().Contains("Tree container"))
+        {
+            Assert.Fail("Console Error: " + entry.ToString());
+        }
+    }
+}
+
+// Verifies input value via JS fallback &amp; retries if Selenium drops keys
+if (!text.Contains(keysToSend))
+{
+    text = element.TagName == "input"
+        ? (string)js.ExecuteScript("return arguments[0].value;", element)
+        : (string)js.ExecuteScript("return arguments[0].innerText;", element);
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 5: Feature Coverage & CI Stabilization -->
+        <article class="details-card">
+          <h2>Feature Suites, Multi-DB Validation &amp; CI Stabilization</h2>
+          <ul class="details-list">
+            <li><strong>Interactive Feature Suites:</strong> Authored and maintained hundreds of SpecFlow scenarios across <code>Dashboards</code> (80 commits), <code>ReportWizard</code> (68 commits), <code>AdvancedReport</code> (62 commits), <code>ExpressView</code> (56 commits), <code>StorageManagement</code> (32 commits), and Custom SQL Objects (<code>AddSQL.feature</code> — 30 commits).</li>
+            <li><strong>7 Database Backends + SQLite Extensibility:</strong> Validated report generation across SQL Server, MySQL, Oracle, PostgreSQL, DB2, Informix, and initialized the <code>Extensibility/SqliteDB</code> module wired dynamically in <code>Hooks.cs</code>.</li>
+            <li><strong>Root Cause Analysis of 10-Second Timeouts:</strong> Profiled browser network waterfalls to uncover that unminified Debug JavaScript caused hundreds of individual HTTP requests per page load; enforced Release compilation with GZip caching and JS minification to stabilize 10 concurrent Jenkins pipelines under 51k lines/sprint code churn.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tanner Lancaster. Built to grow — one project at a time.</p>
+      <a href="../index.html#projects" class="back-to-top">&larr; Back to Projects</a>
+    </div>
+  </footer>
+</body>
+</html>
