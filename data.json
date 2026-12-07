@@ -340,6 +340,59 @@
       ]
     },
     {
+      "title": "FX 'Legion' Augmented Reality Murals",
+      "organization": "Blippar × FX Networks",
+      "year": "2017",
+      "mediaType": "YouTube & News",
+      "accent": "violet",
+      "image": "./assets/showcase/fx-legion-youtube.jpg",
+      "summary": "Large-scale interactive AR street murals across NYC, Chicago, LA, and SF for the premiere of FX's X-Men series Legion—scanning the murals in Blippar brought David Haller's surreal powers to life.",
+      "links": [
+        {
+          "label": "FX YouTube Video",
+          "url": "https://www.youtube.com/watch?v=rp9kVz4iClU",
+          "icon": "youtube"
+        },
+        {
+          "label": "IGN Coverage",
+          "url": "https://www.ign.com/articles/2017/01/24/legion-new-fx-x-men-series-gets-augmented-reality-and-immersive-art-experience",
+          "icon": "newspaper"
+        }
+      ]
+    },
+    {
+      "title": "Orville Redenbacher's × Wonder Woman AR",
+      "organization": "Blippar × Conagra / DC",
+      "year": "2017",
+      "mediaType": "Campaign Showcase",
+      "accent": "coral",
+      "image": "./assets/showcase/orville-wonder-woman-ar.png",
+      "summary": "Interactive movie tie-in allowing fans to scan Orville Redenbacher's popcorn boxes with Blippar to unlock a Wonder Woman augmented reality selfie experience, trailers, and recipes.",
+      "links": [
+        {
+          "label": "Campaign Case Study",
+          "url": "http://www.henrikblix.com/orville-redenbachers",
+          "icon": "globe"
+        }
+      ]
+    },
+    {
+      "title": "Ariana Grande Perfume AR Experience",
+      "organization": "Blippar",
+      "year": "2016–2017",
+      "mediaType": "AR Case Study",
+      "accent": "amber",
+      "image": "./assets/showcase/ariana-grande-ar.png",
+      "summary": "Interactive Blippar augmented reality experience for Ariana Grande's fragrance line, turning physical perfume packaging into a 3D experience with Spotify integration and custom AR photo sharing.",
+      "links": [
+        {
+          "label": "Project Showcase",
+          "url": "https://iamhermes.myportfolio.com/ariana-grande-perfume-ar",
+          "icon": "globe"
+        }
+      ]
+    },
+    {
       "title": "Exago BI Embedded Reporting Platform",
       "organization": "Exago Inc. (insightsoftware)",
       "year": "2017–2021",
