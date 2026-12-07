@@ -171,22 +171,22 @@
       "category": "AR / Creative Dev",
       "codeOrigin": "hand-coded",
       "organization": "Blippar",
-      "status": "Shipped • 150+ Commits",
+      "status": "Shipped • 500+ Commits",
       "year": "2015–2017",
       "featured": true,
       "accent": "amber",
-      "description": "Hand-coded interactive mobile Augmented Reality experiences in BlippBasic (.blp) and BlippJS (JavaScript)—including M&M's Times Square 3D ARcade, Star Wars Go-Gurt (105 commits), Ariana Grande ARI perfume, Orville Redenbacher / Wonder Woman, and gyro/face-tracking prototypes.",
+      "description": "Hand-coded interactive mobile Augmented Reality experiences in BlippJS (JavaScript) and BlippBasic (.blp)—including Colgate Minions (102 commits), Star Wars Go-Gurt (105), Orville Redenbacher × Wonder Woman (92), Final Fantasy (55), FX Legion (49), Ariana Grande (36), M&M's Times Square ARcade, and a reusable pinchZoom 3D touch library.",
       "highlights": [
-        "Architecture: Marker-space & screen-space (peel) 3D scenes, custom touch/swipe libraries, telemetry",
-        "Multi-character Star Wars Go-Gurt 3D viewer & Ariana Grande AR camera/photo-share",
-        "Core SDK math & resolution tracking RCA alongside source-code engineers"
+        "Architecture: BlippJS (JavaScript) & BlippBasic (.blp) 3D AR scenes, face tracking, gyro spheres & peel scaling",
+        "Reusable pinchZoom 3D multi-touch gesture engine + Spotify API in-AR music player",
+        "Core SDK math & live-vs-R&D rendering bug RCA alongside source-code engineers"
       ],
       "tags": [
         "JavaScript (BlippJS)",
         "BlippBasic (.blp)",
         "3D AR",
-        "Computer Vision",
-        "Gyroscope"
+        "Face Tracking",
+        "Computer Vision"
       ],
       "repoUrl": "",
       "demoUrl": "",

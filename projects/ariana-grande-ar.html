@@ -181,6 +181,50 @@
       color: var(--ink);
     }
 
+    .code-section {
+      margin-top: 28px;
+    }
+
+    .code-window {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid #27272a;
+      background: #18181b;
+      color: #f4f4f5;
+      box-shadow: var(--shadow-sm);
+      margin-top: 18px;
+    }
+
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: #27272a;
+      border-bottom: 1px solid #3f3f46;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #d4d4d8;
+    }
+
+    .code-lang {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    .code-window pre {
+      margin: 0;
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.62;
+    }
+
     @media (max-width: 780px) {
       .media-grid {
         grid-template-columns: 1fr;
@@ -294,6 +338,76 @@
             <li><strong>Cross-Device Mobile Polish:</strong> Tested and tuned marker tracking, touch targets, and aspect-ratio layouts across iOS and Android devices so the campaign worked smoothly in retail stores and at home. See the <a href="./blippar-ar-dev.html" style="color: var(--coral-dark); font-weight: 700;">Blippar AR Dev Portfolio</a> for code snippets and architecture.</li>
           </ul>
         </article>
+
+        <article class="details-card code-section">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px;">
+            <div>
+              <span class="section-eyebrow">Spotify API Integration · In-AR Music Player</span>
+              <h2 style="margin: 4px 0 0;">Live Spotify Playlist Player &amp; Dynamic Canvas Textures</h2>
+            </div>
+            <span class="mono-tag">library/arianaSpotify.blp</span>
+          </div>
+          <p style="margin: 0 0 14px; color: var(--ink-secondary); font-size: 0.96rem;">
+            Instead of just deep-linking out to Spotify, the AR experience embedded an interactive in-app music player powered by a Spotify playlist proxy endpoint. It shuffled tracks client-side, rendered each song's artist and title onto a dynamic 512&times;128 PNG texture at runtime, displayed a video loader while fetching album art and 30-second audio previews, and auto-advanced through the playlist with full Play/Stop and Previous/Next controls.
+          </p>
+          <ul class="details-list">
+            <li><strong>Dynamic Spotify Track Loading:</strong> Called <code>loadCommands()</code> against the Spotify playlist proxy endpoint per track ID, triggering the <code>dataDownloaded(songId, coverFileName, soundFileName)</code> callback when album art and audio were ready.</li>
+            <li><strong>Runtime 3D Text Rendering:</strong> Built <code>setSongTitle()</code> using Blippar's canvas APIs (<code>createTexture</code>, <code>drawRect</code>, <code>drawText</code>, <code>saveAsset</code>, <code>setTexture</code>) to draw each song's artist and title directly onto a 3D AR plane, with responsive iPad layout scaling.</li>
+            <li><strong>Client-Side Shuffle &amp; 30s Auto-Advance:</strong> Implemented a Fisher-Yates shuffle (<code>randomUnique</code>), animated loader video (<code>loader.mp4</code>), audio channel management (<code>playSound</code>/<code>stopSound</code> on channel <code>4242</code>), and automatic 30-second track progression.</li>
+          </ul>
+
+          <div class="code-window">
+            <div class="code-bar">
+              <span>ariana-grande/assets/repositioned/_src/library/arianaSpotify.blp</span>
+              <span class="code-lang">BlippBasic (.blp)</span>
+            </div>
+            <pre><code data-lang="blippbasic">// Render artist &amp; track title dynamically onto a 512x128 AR plane texture
+function setSongTitle(id, artist, title)
+    createTexture("{{id}}.png", 512, 128);
+    drawRect("{{id}}.png", [0,0,512,128], [0,0,0,0]);
+    drawText("{{id}}.png", "century_bold.ttf", [256,60], [1,1,1,1,32,1], artist);
+    drawText("{{id}}.png", "century.ttf",      [256,92], [1,1,1,1,32,1], title);
+    saveAsset("{{id}}.png");
+    setTexture(SongTitle, {{id}}.png);
+end
+
+// Wrap-around playlist navigation + async track fetch with video loader
+function playMusic(songId)
+    stopCall(playMusic);
+    currentSongId = songId;
+    if (currentSongId >= sizeof(tracksList))
+        currentSongId = 0;
+    end
+    if (currentSongId < 0)
+        currentSongId = sizeof(tracksList) - 1;
+    end
+
+    var cSongId = randomId[currentSongId];
+    stopCall(loadSong);
+    call(loadSong, 1, songId = cSongId);
+    setSongTitle(songId, artistsList[cSongId], tracksList[cSongId]);
+    showLoader();
+end
+
+// Fetch album cover &amp; 30s preview audio from Blippar's Spotify API proxy
+function loadSong(songId)
+    loadCommands("https://&lt;spotify-proxy-host&gt;/spotify/ari_by_ariana.grande/&lt;playlistId&gt;/{{songId}}");
+end
+
+// Swap cover texture, play 30s preview on channel 4242, and schedule next track
+function dataDownloaded(songId, coverFileName, soundFileName)
+    var cSongId = randomId[currentSongId];
+    if (songId = cSongId)
+        stopSound(4242);
+        setCoverTexture(coverFileName);
+        hideLoader();
+        playSound({{soundFileName}}, 0, no, 4242);
+        call(playMusic, 30, songId = songId + 1);
+        mutableSong = soundFileName;
+    end
+end</code></pre>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -304,5 +418,6 @@
       <a href="../index.html#showcase" class="back-to-top">&larr; Back to In the Wild</a>
     </div>
   </footer>
+  <script src="./code-highlight.js" defer></script>
 </body>
 </html>

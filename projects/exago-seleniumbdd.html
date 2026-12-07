@@ -204,7 +204,7 @@
               <span>Utilities/TestCore.cs — CheckKnownIssues(), CheckKnownAndLogToDb() &amp; LogTestData()</span>
               <span class="code-lang">C# / SQL</span>
             </div>
-            <pre><code>public static Dictionary&lt;string, string&gt; CheckKnownIssues(string scenarioName)
+            <pre><code data-lang="csharp">public static Dictionary&lt;string, string&gt; CheckKnownIssues(string scenarioName)
 {
     string statement = String.Format(
         "SELECT TestName, Reason FROM InternalReporting.AstrosKnown ak WHERE TestName = '" + scenarioName + "'");
@@ -272,7 +272,7 @@ TestCore.ExecuteNQCmd(statement);</code></pre>
               <span>Utilities/TestCore.cs — SpinUpExagoOnLinux()</span>
               <span class="code-lang">C# / Selenium</span>
             </div>
-            <pre><code>/// &lt;summary&gt;
+            <pre><code data-lang="csharp">/// &lt;summary&gt;
 /// Give Linux Exago (Mono/Apache) up to 60s to JIT-compile UI controls before testing begins.
 /// &lt;/summary&gt;
 public static void SpinUpExagoOnLinux()
@@ -329,7 +329,7 @@ public static void SpinUpExagoOnLinux()
                 <span>Utilities/Functions/RESTFn.cs</span>
                 <span class="code-lang">C# / REST</span>
               </div>
-              <pre><code>public static void InitializeRESTApi()
+              <pre><code data-lang="csharp">public static void InitializeRESTApi()
 {
     string result = MakeHTTPWebRequest(@"Rest/Sessions", "POST", null);
     dynamic jObjectResponse = JObject.Parse(result);
@@ -365,7 +365,7 @@ public static void RESTPatch(string endPoint, string payload)
                 <span>Scheduler/SchedulerREST.feature</span>
                 <span class="code-lang">Gherkin BDD</span>
               </div>
-              <pre><code>Feature: SchedulerREST
+              <pre><code data-lang="gherkin">Feature: SchedulerREST
 
 Scenario: User can Schedule a report Immediately using REST
   Given The user schedules a report Immediately
@@ -408,7 +408,7 @@ Scenario: User can Schedule a report Immediately using REST
                 <span>Bounded Async Wait &amp; Shadow DOM Helper</span>
                 <span class="code-lang">C# / Selenium</span>
               </div>
-              <pre><code>// Prevents infinite hangs on chained AJAX callbacks
+              <pre><code data-lang="csharp">// Prevents infinite hangs on chained AJAX callbacks
 public static void WaitForAsyncRequestComplete(int wait = 15, int elementCount = 0)
 {
     for (int i = 0; i &lt; 10; i++)
@@ -442,7 +442,7 @@ public static IWebElement GetShadowRoot(string host)
                 <span>Browser Console Error Gate &amp; TrySendKeys()</span>
                 <span class="code-lang">C# / JS Executor</span>
               </div>
-              <pre><code>// Hooked into every WaitForElement* call to fail fast on JS exceptions
+              <pre><code data-lang="csharp">// Hooked into every WaitForElement* call to fail fast on JS exceptions
 public static void CheckForConsoleErrors()
 {
     var entries = Common.Driver.Manage().Logs.GetLog(LogType.Browser);
@@ -488,5 +488,6 @@ if (!text.Contains(keysToSend))
       <a href="../index.html#projects" class="back-to-top">&larr; Back to Projects</a>
     </div>
   </footer>
+  <script src="./code-highlight.js" defer></script>
 </body>
 </html>
