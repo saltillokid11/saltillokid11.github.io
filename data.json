@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "siteTitle": "Tanner Lancaster — Builder & Automation Enthusiast",
+    "description": "Personal portfolio, accomplishments, and projects by Tanner Lancaster (@saltillokid11).",
+    "githubUsername": "saltillokid11"
+  },
+  "profile": {
+    "name": "Tanner Lancaster",
+    "shortName": "TL.",
+    "handle": "@saltillokid11",
+    "greeting": "Please wipe your feet before entering 👋",
+    "headlineStart": "Hi, I'm Tanner — I love building useful things and",
+    "headlineAccent": "automating everything.",
+    "tagline": "Engineer, tinkerer, and proud believer that if you do something twice, you should probably write a script for it. This is my living corner of the internet—part resume, part digital workshop.",
+    "avatar": "https://avatars.githubusercontent.com/u/13110825?v=4",
+    "avatarBadge": "Laptop = Best Friend 💻",
+    "location": "Pacific Northwest",
+    "availability": "Always building something new",
+    "email": "tannerlancaster@gmail.com",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/saltillokid11",
+        "icon": "github"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/tannerlancaster/",
+        "icon": "linkedin"
+      },
+      {
+        "label": "Email",
+        "url": "mailto:tannerlancaster@gmail.com",
+        "icon": "mail"
+      }
+    ]
+  },
+  "about": {
+    "heading": "Who I am",
+    "paragraphs": [
+      "I'm Tanner — curious builder, test & workflow automation nerd, and occasional 'silhouette model for men at work signs.' I enjoy turning messy manual processes into clean, reliable software.",
+      "Whether it's crafting resilient end-to-end test frameworks, exploring local transit data, or hacking together a quick CLI tool to scratch my own itch, I love learning by building. This page is meant to grow right alongside every new project and milestone."
+    ],
+    "funFacts": [
+      { "emoji": "🤖", "label": "Automating daily workflows" },
+      { "emoji": "⛴️", "label": "Puget Sound ferries & trains" },
+      { "emoji": "⌨️", "label": "Terminal & Vim tinkerer" },
+      { "emoji": "🚀", "label": "Learning in public" }
+    ],
+    "now": {
+      "updated": "Updated Dec 2026",
+      "items": [
+        {
+          "label": "Building",
+          "value": "AI-assisted Playwright automation patterns & Sound Transit tools"
+        },
+        {
+          "label": "Learning",
+          "value": "Agentic workflows and ways to automate more of my everyday life"
+        },
+        {
+          "label": "Goal for this page",
+          "value": "Keep documenting projects, wins, and experiments as they happen"
+        }
+      ]
+    }
+  },
+  "accomplishments": [
+    {
+      "year": "2026",
+      "badge": "Automation",
+      "color": "coral",
+      "icon": "sparkles",
+      "title": "AI-Assisted Playwright Test Architecture",
+      "summary": "Designed a TypeScript Playwright test framework combining Page Object Models, custom fixtures, and agent-friendly testing standards for resilient, user-centric E2E coverage.",
+      "highlight": "TypeScript • Playwright • AI Agents"
+    },
+    {
+      "year": "2026",
+      "badge": "Side Project",
+      "color": "sky",
+      "icon": "compass",
+      "title": "Launched Sound Transit Seeker",
+      "summary": "Started an exploration project focused on Pacific Northwest ferries and trains to make local transit info easier and more fun to work with.",
+      "highlight": "Transit Data • PNW"
+    },
+    {
+      "year": "Milestone",
+      "badge": "Career Highlight",
+      "color": "teal",
+      "icon": "trophy",
+      "title": "Add Your Next Big Win Here",
+      "summary": "Swap this placeholder in data.json with a favorite work accomplishment, certification, talk, or personal milestone you're proud of.",
+      "highlight": "Editable in data.json"
+    },
+    {
+      "year": "Milestone",
+      "badge": "Impact",
+      "color": "amber",
+      "icon": "rocket",
+      "title": "Another Proud Moment or Metric",
+      "summary": "Great spot for a quantifiable win—like cutting test runtime by 60%, shipping a major feature, or mentoring teammates.",
+      "highlight": "Editable in data.json"
+    }
+  ],
+  "projects": [
+    {
+      "name": "playwright_ai",
+      "title": "Playwright AI Test Framework",
+      "category": "Automation",
+      "status": "Active",
+      "year": "2026",
+      "featured": true,
+      "accent": "coral",
+      "description": "A modern Playwright + TypeScript automation suite structured with Page Object Models, custom fixtures, and strict accessibility-first locator standards built to collaborate cleanly with AI coding agents.",
+      "tags": ["TypeScript", "Playwright", "POM", "AI Workflows"],
+      "repoUrl": "https://github.com/saltillokid11/playwright_ai",
+      "demoUrl": ""
+    },
+    {
+      "name": "soundtransitseeker",
+      "title": "Sound Transit Seeker",
+      "category": "Experiments",
+      "status": "In Progress",
+      "year": "2026",
+      "featured": true,
+      "accent": "sky",
+      "description": "An experimental project exploring what can be built around Puget Sound ferries and train schedules—turning everyday PNW commuting into a fun coding playground.",
+      "tags": ["Transit", "APIs", "PNW"],
+      "repoUrl": "https://github.com/saltillokid11/soundtransitseeker",
+      "demoUrl": ""
+    },
+    {
+      "name": "ytd",
+      "title": "Simple YouTube Downloader CLI",
+      "category": "CLI & Tools",
+      "status": "Shipped",
+      "year": "2023",
+      "featured": true,
+      "accent": "amber",
+      "description": "A lightweight Node.js command-line utility powered by Commander for grabbing YouTube audio tracks as MP3 files with a single clean terminal command.",
+      "tags": ["JavaScript", "Node.js", "CLI"],
+      "repoUrl": "https://github.com/saltillokid11/ytd",
+      "demoUrl": ""
+    },
+    {
+      "name": "DirectoryCompare",
+      "title": "Directory Compare Utility",
+      "category": "CLI & Tools",
+      "status": "Shipped",
+      "year": "2021",
+      "featured": false,
+      "accent": "teal",
+      "description": "A focused .NET / C# utility for comparing directory structures and files programmatically—built to take the guesswork out of folder diffs.",
+      "tags": ["C#", ".NET", "Utilities"],
+      "repoUrl": "https://github.com/saltillokid11/DirectoryCompare",
+      "demoUrl": ""
+    },
+    {
+      "name": "tatianalancaster",
+      "title": "Tatiana's Personal Website",
+      "category": "Web",
+      "status": "Shipped",
+      "year": "2016",
+      "featured": false,
+      "accent": "violet",
+      "description": "A custom personal website built from scratch with HTML & CSS for family—one of my early web design & publishing projects.",
+      "tags": ["HTML", "CSS", "Web Design"],
+      "repoUrl": "https://github.com/saltillokid11/tatianalancaster",
+      "demoUrl": ""
+    },
+    {
+      "name": "bash_profile",
+      "title": "Dotfiles & Terminal Setup",
+      "category": "CLI & Tools",
+      "status": "Evergreen",
+      "year": "2020",
+      "featured": false,
+      "accent": "teal",
+      "description": "My personal shell environment configuration featuring Vim + Janus setup and custom prompt theming for a comfortable daily terminal.",
+      "tags": ["Bash", "Vim", "Dev Environment"],
+      "repoUrl": "https://github.com/saltillokid11/bash_profile",
+      "demoUrl": ""
+    }
+  ],
+  "journey": [
+    {
+      "period": "Present",
+      "role": "Your Current Role / Chapter",
+      "organization": "Company or Focus Area (edit in data.json)",
+      "type": "Work",
+      "summary": "Replace this with what you're doing today—your role, the problems you solve, and the things you enjoy most about your work.",
+      "highlights": [
+        "Building reliable automation and developer tooling",
+        "Add a key project, team impact, or achievement here"
+      ]
+    },
+    {
+      "period": "Earlier",
+      "role": "Previous Role or Big Milestone",
+      "organization": "Previous Company / School / Project",
+      "type": "Experience",
+      "summary": "Share a previous chapter that shaped how you think and build—whether it's a job, bootcamp, degree, or major pivot.",
+      "highlights": [
+        "Learned core engineering, QA, or automation foundations",
+        "Built tools and web projects to solve real problems"
+      ]
+    },
+    {
+      "period": "The Spark",
+      "role": "Started Building on the Web & Automating Everything",
+      "organization": "GitHub (@saltillokid11)",
+      "type": "Personal",
+      "summary": "Published early web experiments, customized my terminal and Vim setup, and kicked off a long-running habit of turning curiosity into code.",
+      "highlights": [
+        "Shipped first static websites and GitHub Pages experiments",
+        "Fell in love with scripts, CLIs, and test automation"
+      ]
+    }
+  ],
+  "toolbox": [
+    {
+      "group": "Automation & Testing",
+      "color": "coral",
+      "items": ["Playwright", "Cypress", "Page Object Model", "CI/CD Pipelines", "AI-Assisted Testing"]
+    },
+    {
+      "group": "Languages",
+      "color": "sky",
+      "items": ["TypeScript", "JavaScript", "C# / .NET", "Bash", "HTML & CSS"]
+    },
+    {
+      "group": "Tools & Craft",
+      "color": "teal",
+      "items": ["Git & GitHub", "Node.js", "CLI Tooling", "Vim", "GitHub Pages"]
+    }
+  ],
+  "contact": {
+    "heading": "Let's connect!",
+    "subheading": "Always happy to chat about automation, cool side projects, or new opportunities. Drop a note or check out what I'm tinkering with on GitHub.",
+    "footerNote": "Built to grow — one project at a time."
+  }
+}
