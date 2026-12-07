@@ -184,21 +184,26 @@ button {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--coral), var(--amber));
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.95rem;
-  box-shadow: 0 6px 16px rgba(249, 109, 75, 0.28);
-  transition: transform 0.25s ease;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(28, 25, 23, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .brand:hover .brand-mark {
-  transform: rotate(-6deg) scale(1.06);
+  transform: rotate(-4deg) scale(1.05);
+  box-shadow: 0 6px 14px rgba(28, 25, 23, 0.18);
 }
 
 .brand-name {

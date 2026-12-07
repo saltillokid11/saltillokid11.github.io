@@ -67,7 +67,8 @@
       descMeta.setAttribute("content", meta.description);
     }
 
-    $("brand-short").textContent = profile.shortName || "TL.";
+    const brandShort = $("brand-short");
+    if (brandShort) brandShort.textContent = profile.shortName || "TL.";
     $("brand-name").textContent = profile.name;
     $("hero-greeting").textContent = profile.greeting;
     $("hero-headline-start").textContent = profile.headlineStart + " ";

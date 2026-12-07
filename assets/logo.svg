@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="TL Logo">
+  <defs>
+    <clipPath id="badge-clip">
+      <rect width="64" height="64" rx="15" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#badge-clip)">
+    <!-- Warm charcoal retro badge -->
+    <rect width="64" height="64" fill="#1C1917" />
+
+    <!-- Subtle 80s-inspired flat tri-stripe accent along the bottom (matte, no glow) -->
+    <rect x="0" y="52.5" width="64" height="3.8" fill="#F96D4B" />
+    <rect x="0" y="56.3" width="64" height="3.8" fill="#F59E0B" />
+    <rect x="0" y="60.1" width="64" height="3.9" fill="#14B8A6" />
+
+    <!-- Clean geometric TL monogram in warm cream -->
+    <!-- T: top crossbar + vertical stem -->
+    <path d="M12 16 H35 V22.5 H26.75 V43 H20.25 V22.5 H12 Z" fill="#FAF9F5" />
+
+    <!-- L: vertical stem + bottom foot, slightly tucked for tight geometric balance -->
+    <path d="M35.5 16 H42 V36.5 H52 V43 H35.5 Z" fill="#FAF9F5" />
+
+    <!-- Subtle retro stepped corner notch / geometric dot -->
+    <rect x="46.5" y="16" width="5.5" height="5.5" rx="1" fill="#F96D4B" />
+  </g>
+</svg>
