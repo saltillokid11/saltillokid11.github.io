@@ -95,6 +95,11 @@
       ghLink.href = `https://github.com/${meta.githubUsername}`;
       ghLink.textContent = `@${meta.githubUsername}`;
     }
+
+    const navGhLink = $("nav-github-link");
+    if (navGhLink && meta?.githubUsername) {
+      navGhLink.href = `https://github.com/${meta.githubUsername}`;
+    }
   }
 
   function renderAbout(about) {

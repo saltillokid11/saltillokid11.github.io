@@ -213,16 +213,17 @@ button {
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .primary-nav a {
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: var(--radius-pill);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--ink-secondary);
-  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .primary-nav a:hover,
@@ -231,8 +232,26 @@ button {
   background: rgba(28, 25, 23, 0.05);
 }
 
+.primary-nav a.nav-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.primary-nav a.nav-github:hover {
+  background: var(--surface);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
 .primary-nav a.nav-cta {
-  margin-left: 6px;
+  margin-left: 4px;
   background: var(--ink);
   color: #fff;
   font-weight: 600;
@@ -1650,6 +1669,31 @@ button {
 
 /* Responsive */
 @media (max-width: 960px) {
+  .nav-inner {
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+  }
+
+  .primary-nav {
+    gap: 2px;
+  }
+
+  .primary-nav a {
+    padding: 6px 8px;
+    font-size: 0.84rem;
+  }
+
+  .primary-nav a.nav-github {
+    padding: 6px 10px;
+  }
+
+  .primary-nav a.nav-cta {
+    padding: 7px 12px;
+  }
+
   .hero-grid,
   .bento-about {
     grid-template-columns: 1fr;
@@ -1706,8 +1750,10 @@ button {
     transform: translateY(0);
   }
 
+  .primary-nav a.nav-github,
   .primary-nav a.nav-cta {
     margin-left: 0;
+    justify-content: center;
     text-align: center;
   }
 
