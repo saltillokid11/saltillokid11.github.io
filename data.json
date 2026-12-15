@@ -64,7 +64,7 @@
       "items": [
         {
           "label": "Building",
-          "value": "AI-assisted Playwright automation patterns & Sound Transit tools"
+          "value": "TraceGuard AI agent eval harness, Playwright AI patterns & Sound Transit tools"
         },
         {
           "label": "Exploring",
@@ -193,6 +193,35 @@
       "detailUrl": "./projects/blippar-ar-dev.html",
       "detailLabel": "AR Dev Breakdown & Code",
       "language": "JavaScript"
+    },
+    {
+      "name": "traceguard",
+      "title": "TraceGuard — AI Agent Eval Harness & CI Release Gate",
+      "category": "Automation",
+      "codeOrigin": "ai-assisted",
+      "status": "Active",
+      "year": "2026",
+      "featured": true,
+      "accent": "violet",
+      "description": "Zero-dependency Python evaluation harness and 2-tier GitHub Actions CI release gate for tool-calling AI agents—grading single-turn & multi-turn trajectories, strict argument types, WorldState side effects, prompt-injection guardrails, and statistical reliability (pass@k, pass^k, 95% Wilson CIs).",
+      "highlights": [
+        "Architecture: Bounded ReAct agent & multi-turn runner across mock CI + live Ollama/Anthropic/OpenAI backends",
+        "6-layer deterministic grader (safety, precedence order, strict types, WorldState, steps, response) + P0 prompt-injection blocker",
+        "Statistical gate (pass@k, pass^k, Wilson 95% CI, z-test baseline diffs) + standalone HTML eval dashboard & PR comments"
+      ],
+      "tags": [
+        "Python",
+        "AI Evals",
+        "GitHub Actions",
+        "LLM Testing",
+        "Prompt Injection",
+        "CI/CD"
+      ],
+      "repoUrl": "https://github.com/saltillokid11/traceguard",
+      "demoUrl": "",
+      "pushedAt": "2026-12-15T07:14:13Z",
+      "stars": 0,
+      "language": "Python"
     },
     {
       "name": "soundtransitseeker",
