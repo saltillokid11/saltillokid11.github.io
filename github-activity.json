@@ -1,13 +1,30 @@
 {
-  "syncedAt": "2026-12-14T04:47:21.036Z",
+  "syncedAt": "2026-12-15T11:07:20.646Z",
   "username": "saltillokid11",
   "profile": {
     "name": "Tanner Lancaster",
-    "publicRepos": 12,
+    "publicRepos": 13,
     "followers": 1,
     "htmlUrl": "https://github.com/saltillokid11"
   },
   "currentlyWorkingOn": [
+    {
+      "name": "traceguard",
+      "title": "TraceGuard — AI Agent Eval Harness & CI Release Gate",
+      "description": "Zero-dependency Python evaluation harness and 2-tier GitHub Actions CI release gate for tool-calling AI agents—grading single-turn & multi-turn trajectories, strict argument types, WorldState side effects, prompt-injection guardrails, and statistical reliability (pass@k, pass^k, 95% Wilson CIs).",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-15T07:29:15Z",
+      "htmlUrl": "https://github.com/saltillokid11/traceguard",
+      "homepage": "",
+      "topics": [],
+      "latestCommit": {
+        "sha": "a55fdc5",
+        "message": "Merge pull request #2 from saltillokid11/feat/multi-turn-evals",
+        "date": "2026-12-15T07:29:15Z",
+        "url": "https://github.com/saltillokid11/traceguard/commit/a55fdc59c9e0c525582e13cbb7b0857edcf09415"
+      }
+    },
     {
       "name": "bodega",
       "title": "Bodega",
@@ -58,26 +75,41 @@
         "date": "2026-12-07T05:51:10Z",
         "url": "https://github.com/saltillokid11/soundtransitseeker/commit/0482e5112ce9213fa4242ef7051490f84c23330f"
       }
-    },
-    {
-      "name": "bash_profile",
-      "title": "Dotfiles & Terminal Setup",
-      "description": "My personal shell environment configuration featuring Vim + Janus setup and custom prompt theming for a comfortable daily terminal.",
-      "language": "Shell",
-      "stars": 0,
-      "pushedAt": "2026-12-07T03:15:50Z",
-      "htmlUrl": "https://github.com/saltillokid11/bash_profile",
-      "homepage": "",
-      "topics": [],
-      "latestCommit": {
-        "sha": "0a5d5c7",
-        "message": "updated local copy to latest",
-        "date": "2026-12-07T03:15:46Z",
-        "url": "https://github.com/saltillokid11/bash_profile/commit/0a5d5c745ad80009f829b140d8c4380669fae460"
-      }
     }
   ],
   "recentUpdates": [
+    {
+      "type": "PR",
+      "repo": "traceguard",
+      "fullRepo": "saltillokid11/traceguard",
+      "summary": "Merged PR: pull request",
+      "url": "https://github.com/saltillokid11/traceguard",
+      "createdAt": "2026-12-15T07:29:16Z"
+    },
+    {
+      "type": "PR",
+      "repo": "traceguard",
+      "fullRepo": "saltillokid11/traceguard",
+      "summary": "Labeled PR: pull request",
+      "url": "https://github.com/saltillokid11/traceguard",
+      "createdAt": "2026-12-15T06:56:25Z"
+    },
+    {
+      "type": "PR",
+      "repo": "traceguard",
+      "fullRepo": "saltillokid11/traceguard",
+      "summary": "Opened PR: pull request",
+      "url": "https://github.com/saltillokid11/traceguard",
+      "createdAt": "2026-12-15T06:56:25Z"
+    },
+    {
+      "type": "Push",
+      "repo": "saltillokid11.github.io",
+      "fullRepo": "saltillokid11/saltillokid11.github.io",
+      "summary": "Pushed 1 commit",
+      "url": "https://github.com/saltillokid11/saltillokid11.github.io",
+      "createdAt": "2026-12-14T06:44:37Z"
+    },
     {
       "type": "Push",
       "repo": "bodega",
@@ -109,41 +141,20 @@
       "summary": "Created branch (main)",
       "url": "https://github.com/saltillokid11/bodega",
       "createdAt": "2026-12-07T16:45:50Z"
-    },
-    {
-      "type": "Push",
-      "repo": "4948lakesidedr",
-      "fullRepo": "saltillokid11/4948lakesidedr",
-      "summary": "Pushed 1 commit",
-      "url": "https://github.com/saltillokid11/4948lakesidedr",
-      "createdAt": "2026-12-07T16:41:08Z"
-    },
-    {
-      "type": "Push",
-      "repo": "saltillokid11.github.io",
-      "fullRepo": "saltillokid11/saltillokid11.github.io",
-      "summary": "Pushed 1 commit",
-      "url": "https://github.com/saltillokid11/saltillokid11.github.io",
-      "createdAt": "2026-12-07T06:25:28Z"
-    },
-    {
-      "type": "Push",
-      "repo": "soundtransitseeker",
-      "fullRepo": "saltillokid11/soundtransitseeker",
-      "summary": "Pushed 1 commit",
-      "url": "https://github.com/saltillokid11/soundtransitseeker",
-      "createdAt": "2026-12-07T06:09:11Z"
-    },
-    {
-      "type": "Push",
-      "repo": "ChokePoint",
-      "fullRepo": "saltillokid11/ChokePoint",
-      "summary": "Pushed 1 commit",
-      "url": "https://github.com/saltillokid11/ChokePoint",
-      "createdAt": "2026-12-07T02:02:29Z"
     }
   ],
   "repos": [
+    {
+      "name": "traceguard",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-15T07:29:15Z",
+      "htmlUrl": "https://github.com/saltillokid11/traceguard",
+      "homepage": "",
+      "topics": []
+    },
     {
       "name": "bodega",
       "description": "home server",
