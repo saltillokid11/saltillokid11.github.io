@@ -64,7 +64,7 @@
       "items": [
         {
           "label": "Building",
-          "value": "TraceGuard AI agent eval harness, Playwright AI patterns & Sound Transit tools"
+          "value": "BeetleBench hardware/AOSP QA workbench, SquelchAI offline RF RAG & TraceGuard evals"
         },
         {
           "label": "Exploring",
@@ -193,6 +193,64 @@
       "detailUrl": "./projects/blippar-ar-dev.html",
       "detailLabel": "AR Dev Breakdown & Code",
       "language": "JavaScript"
+    },
+    {
+      "name": "BeetleBench",
+      "title": "BeetleBench — Hardware, Firmware & Embedded Android QA Workbench",
+      "category": "CLI & Tools",
+      "codeOrigin": "ai-assisted",
+      "status": "Active",
+      "year": "2026",
+      "featured": true,
+      "accent": "coral",
+      "description": "Zero-dependency local QA workbench for testing hardware, firmware, and embedded Android (AOSP) devices—combining live ADB thermal/CPU/GPU/RAM/FPS soak telemetry, a video-editor timeline scrubber synced to logcat/dmesg, locked retail bugreport .zip analysis, and PVT multi-unit variance comparison.",
+      "highlights": [
+        "Architecture: Zero-dependency Python 3 stdlib backend + 10-section web workbench (live ADB, offline DVT demo modes & saved .zip runs)",
+        "Synchronized timeline scrubber pairing thermals, CPU/GPU clocks, PSS/Native Heap & p99 FPS with live logcat/dmesg + locked bugreport analyzer",
+        "Hardware gate workflows (EVT/DVT/PVT, OTA Slot A/B, HDMI/Wi-Fi/BT/Cam) with PVT multi-unit outlier detection & Go/Hold Jira reports"
+      ],
+      "tags": [
+        "Python",
+        "Android / AOSP",
+        "ADB",
+        "Hardware QA",
+        "Firmware",
+        "Zero-Dep"
+      ],
+      "repoUrl": "https://github.com/saltillokid11/BeetleBench",
+      "demoUrl": "",
+      "pushedAt": "2026-12-18T08:23:59Z",
+      "stars": 0,
+      "language": "Python"
+    },
+    {
+      "name": "SquelchAI",
+      "title": "SquelchAI — 100% Offline GMRS, FRS & RF Radio RAG Assistant",
+      "category": "CLI & Tools",
+      "codeOrigin": "ai-assisted",
+      "status": "Active",
+      "year": "2026",
+      "featured": true,
+      "accent": "sky",
+      "description": "100% offline GMRS, FRS, and RF radio knowledge base and local RAG pipeline powered by Ollama (Llama 3.1/3.2/3.3) and ChromaDB—delivering citation-backed radio programming, FCC Part 95 rules, offline repeater lookup, and a push-to-talk Whisper voice copilot with zero Wi-Fi or cell signal.",
+      "highlights": [
+        "Architecture: Curated Markdown + YAML knowledge base (16 radio models, 16 RF/FCC guides) -> heading/table-aware chunker -> Ollama + ChromaDB",
+        "Anti-hallucination metadata filtering (--radio / --category), PDF manual extraction & offline MyGMRS/RepeaterBook CSV repeater imports",
+        "Offline Push-to-Talk Voice Copilot (local Whisper STT + TTS) plus CLI and Open WebUI / AnythingLLM compatibility"
+      ],
+      "tags": [
+        "Python",
+        "Ollama",
+        "RAG",
+        "ChromaDB",
+        "Whisper STT",
+        "GMRS / RF"
+      ],
+      "repoUrl": "https://github.com/saltillokid11/SquelchAI",
+      "demoUrl": "",
+      "pushedAt": "2026-12-18T08:18:25Z",
+      "stars": 0,
+      "language": "Python"
     },
     {
       "name": "traceguard",
