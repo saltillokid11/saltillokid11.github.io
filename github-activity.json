@@ -1,13 +1,47 @@
 {
-  "syncedAt": "2026-12-17T18:48:02.135Z",
+  "syncedAt": "2026-12-18T18:34:44.749Z",
   "username": "saltillokid11",
   "profile": {
     "name": "Tanner Lancaster",
-    "publicRepos": 13,
+    "publicRepos": 15,
     "followers": 1,
     "htmlUrl": "https://github.com/saltillokid11"
   },
   "currentlyWorkingOn": [
+    {
+      "name": "BeetleBench",
+      "title": "BeetleBench — Hardware, Firmware & Embedded Android QA Workbench",
+      "description": "Data capture and reporting tool for android hardware/firmware devices",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushedAt": "2026-12-18T08:24:03Z",
+      "htmlUrl": "https://github.com/saltillokid11/BeetleBench",
+      "homepage": "",
+      "topics": [],
+      "latestCommit": {
+        "sha": "412b3cf",
+        "message": "added hdmi display data capture, audio capture, gpu clock, boot time, unit variance comparator",
+        "date": "2026-12-18T08:23:59Z",
+        "url": "https://github.com/saltillokid11/BeetleBench/commit/412b3cf148bb17a161d1d7d5b70dc743c2d25ceb"
+      }
+    },
+    {
+      "name": "SquelchAI",
+      "title": "SquelchAI — 100% Offline GMRS, FRS & RF Radio RAG Assistant",
+      "description": "Your 100% offline GMRS, FRS & RF radio expert — a curated radio knowledge base and local Ollama + Llama RAG pipeline for field troubleshooting, repeaters, and programming.",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-18T08:18:30Z",
+      "htmlUrl": "https://github.com/saltillokid11/SquelchAI",
+      "homepage": "",
+      "topics": [],
+      "latestCommit": {
+        "sha": "6a047c4",
+        "message": "offline push to talk whisper stt + tts",
+        "date": "2026-12-18T08:18:25Z",
+        "url": "https://github.com/saltillokid11/SquelchAI/commit/6a047c4ade1dd9b4243973430560f0d7e674fe39"
+      }
+    },
     {
       "name": "traceguard",
       "title": "TraceGuard — AI Agent Eval Harness & CI Release Gate",
@@ -41,43 +75,17 @@
         "date": "2026-12-12T06:26:03Z",
         "url": "https://github.com/saltillokid11/bodega/commit/d8b07afb549270893045763ed41d04269603be48"
       }
-    },
-    {
-      "name": "4948lakesidedr",
-      "title": "4948lakesidedr",
-      "description": "house information",
-      "language": "",
-      "stars": 0,
-      "pushedAt": "2026-12-07T16:41:07Z",
-      "htmlUrl": "https://github.com/saltillokid11/4948lakesidedr",
-      "homepage": "",
-      "topics": [],
-      "latestCommit": {
-        "sha": "a13fee6",
-        "message": "added readme",
-        "date": "2026-12-07T16:41:01Z",
-        "url": "https://github.com/saltillokid11/4948lakesidedr/commit/a13fee6d5a318464a414eed107bb0ca92fc82725"
-      }
-    },
-    {
-      "name": "soundtransitseeker",
-      "title": "Sound Transit Seeker",
-      "description": "let's see what we can do with the ferry and train",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushedAt": "2026-12-07T06:09:11Z",
-      "htmlUrl": "https://github.com/saltillokid11/soundtransitseeker",
-      "homepage": "",
-      "topics": [],
-      "latestCommit": {
-        "sha": "0482e51",
-        "message": "Build Sound Transit Seeker Whidbey-Seattle live commuter PWA",
-        "date": "2026-12-07T05:51:10Z",
-        "url": "https://github.com/saltillokid11/soundtransitseeker/commit/0482e5112ce9213fa4242ef7051490f84c23330f"
-      }
     }
   ],
   "recentUpdates": [
+    {
+      "type": "Push",
+      "repo": "SquelchAI",
+      "fullRepo": "saltillokid11/SquelchAI",
+      "summary": "Pushed 1 commit",
+      "url": "https://github.com/saltillokid11/SquelchAI",
+      "createdAt": "2026-12-18T08:18:31Z"
+    },
     {
       "type": "Push",
       "repo": "traceguard",
@@ -133,17 +141,31 @@
       "summary": "Pushed 1 commit",
       "url": "https://github.com/saltillokid11/bodega",
       "createdAt": "2026-12-12T06:26:05Z"
-    },
-    {
-      "type": "Create",
-      "repo": "saltillokid11.github.io",
-      "fullRepo": "saltillokid11/saltillokid11.github.io",
-      "summary": "Created branch (codesection)",
-      "url": "https://github.com/saltillokid11/saltillokid11.github.io",
-      "createdAt": "2026-12-07T05:44:12Z"
     }
   ],
   "repos": [
+    {
+      "name": "BeetleBench",
+      "description": "Data capture and reporting tool for android hardware/firmware devices",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-18T08:24:03Z",
+      "htmlUrl": "https://github.com/saltillokid11/BeetleBench",
+      "homepage": "",
+      "topics": []
+    },
+    {
+      "name": "SquelchAI",
+      "description": "Your 100% offline GMRS, FRS & RF radio expert — a curated radio knowledge base and local Ollama + Llama RAG pipeline for field troubleshooting, repeaters, and programming.",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-18T08:18:30Z",
+      "htmlUrl": "https://github.com/saltillokid11/SquelchAI",
+      "homepage": "",
+      "topics": []
+    },
     {
       "name": "traceguard",
       "description": "",
