@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-20T18:07:08.362Z",
+  "syncedAt": "2026-12-21T21:55:38.405Z",
   "username": "saltillokid11",
   "profile": {
     "name": "Tanner Lancaster",
@@ -8,6 +8,23 @@
     "htmlUrl": "https://github.com/saltillokid11"
   },
   "currentlyWorkingOn": [
+    {
+      "name": "BeetleBench",
+      "title": "BeetleBench — Hardware, Firmware & Embedded Android QA Workbench",
+      "description": "Data capture and reporting tool for android hardware/firmware devices",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushedAt": "2026-12-21T04:44:48Z",
+      "htmlUrl": "https://github.com/saltillokid11/BeetleBench",
+      "homepage": "",
+      "topics": [],
+      "latestCommit": {
+        "sha": "bc1fe6e",
+        "message": "Add rolling gfxinfo bucket auto-reset and sustained vs isolated FPS dip detection",
+        "date": "2026-12-21T04:44:46Z",
+        "url": "https://github.com/saltillokid11/BeetleBench/commit/bc1fe6e07d3c29b0d31c466217fdb97886b127ac"
+      }
+    },
     {
       "name": "bodega",
       "title": "Bodega",
@@ -23,23 +40,6 @@
         "message": "added komga and other rules",
         "date": "2026-12-19T05:53:36Z",
         "url": "https://github.com/saltillokid11/bodega/commit/92fb71ba93efe95afc8fc4bd6ae88f5890e50ccb"
-      }
-    },
-    {
-      "name": "BeetleBench",
-      "title": "BeetleBench — Hardware, Firmware & Embedded Android QA Workbench",
-      "description": "Data capture and reporting tool for android hardware/firmware devices",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2026-12-18T08:24:03Z",
-      "htmlUrl": "https://github.com/saltillokid11/BeetleBench",
-      "homepage": "",
-      "topics": [],
-      "latestCommit": {
-        "sha": "412b3cf",
-        "message": "added hdmi display data capture, audio capture, gpu clock, boot time, unit variance comparator",
-        "date": "2026-12-18T08:23:59Z",
-        "url": "https://github.com/saltillokid11/BeetleBench/commit/412b3cf148bb17a161d1d7d5b70dc743c2d25ceb"
       }
     },
     {
@@ -145,6 +145,17 @@
   ],
   "repos": [
     {
+      "name": "BeetleBench",
+      "description": "Data capture and reporting tool for android hardware/firmware devices",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-21T04:44:48Z",
+      "htmlUrl": "https://github.com/saltillokid11/BeetleBench",
+      "homepage": "",
+      "topics": []
+    },
+    {
       "name": "bodega",
       "description": "home server",
       "language": "Shell",
@@ -152,17 +163,6 @@
       "forks": 0,
       "pushedAt": "2026-12-19T05:53:41Z",
       "htmlUrl": "https://github.com/saltillokid11/bodega",
-      "homepage": "",
-      "topics": []
-    },
-    {
-      "name": "BeetleBench",
-      "description": "Data capture and reporting tool for android hardware/firmware devices",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-18T08:24:03Z",
-      "htmlUrl": "https://github.com/saltillokid11/BeetleBench",
       "homepage": "",
       "topics": []
     },
